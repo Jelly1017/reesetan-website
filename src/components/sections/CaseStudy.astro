@@ -1,0 +1,379 @@
+---
+// src/components/sections/CaseStudy.astro
+// One detailed case study as social proof for the "70% content time saved"
+// claim. Uses [TEMPLATE] placeholders so the user can drop in a real client
+// story. Sits between Training (the programme) and PastTraining (the gallery).
+
+export interface Props {
+  locale: 'en' | 'zh';
+}
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+
+// Starter case study — REPLACE the [BRACKETS] with your real client data.
+// Below is a realistic example structure showing what each field should hold.
+const study = isZh ? {
+  // Client identity
+  company: '[客户公司名称]',
+  industry: '行业 / 细分领域',
+  teamSize: '团队人数',
+  location: '城市, 州属',
+
+  // Before
+  problemLead: '客户当时最大的痛点是什么?',
+  problemBody: '3 人营销团队每周花 15+ 小时写社交内容、博客大纲和客户邮件,产出速度跟不上业务增长。',
+
+  // What we did
+  solution: '派出 5 小时 Mastering AI 工作坊,涵盖 Gemini、NotebookLM、Canva AI、Gamma、AI Agents。团队带走 5 项具体成果:',
+  deliverables: [
+    '10 个针对 [行业] 的提示模板',
+    '调校好品牌语气的 Gemini Gem 个人助手',
+    '社交内容 Canva 模板',
+    '客户提案 Gamma 模板',
+    '第 1 周 5 任务 AI 行动计划',
+  ],
+
+  // After
+  resultLead: '30 天后:',
+  resultBody: '3 人团队现在每周只需 4-5 小时就能产出同样数量的内容,腾出时间承接 2 个新客户,无需招聘。',
+
+  // Client quote
+  quote: '"[客户原话 — 关于他们如何实际使用培训成果的 1-2 句真话]"',
+  quoteCite: '— [姓名],[职位] @ [公司]',
+} : {
+  // Client identity
+  company: '[CLIENT COMPANY NAME]',
+  industry: 'Industry / vertical',
+  teamSize: 'Team size',
+  location: 'City, State',
+
+  // Before
+  problemLead: 'The problem',
+  problemBody: 'Their 3-person marketing team was spending 15+ hours/week on social content, blog outlines, and client emails — output was falling behind growth.',
+
+  // What we did
+  solution: 'We ran the 5-hour "Mastering AI" workshop. The team left with 5 deliverables:',
+  deliverables: [
+    '10 prompt templates tailored to their industry',
+    'A personal Gemini Gem tuned to their brand voice',
+    'A reusable Canva template for social posts',
+    'A Gamma deck template for client proposals',
+    'A 5-task action plan for week 1',
+  ],
+
+  // After
+  resultLead: '30 days later',
+  resultBody: 'The 3-person team now produces the same volume of content in 4-5 hours/week instead of 15+. They took on 2 new clients without hiring anyone new.',
+
+  // Client quote
+  quote: '"[CLIENT QUOTE — 1-2 sentences in their actual words about how they used the training in the real world]"',
+  quoteCite: '— [NAME], [ROLE] at [COMPANY]',
+};
+
+// Hero image for the case study — uses an existing training photo
+const heroImage = '/images/training-funnel-coral.jpg';
+---
+
+<section class="section section--case-study" id="case-study">
+  <div class="container-2xl">
+    <!-- Header -->
+    <div style="text-align: center; max-width: 640px; margin: 0 auto 56px;">
+      <span class="badge badge--outlined" style="margin-bottom: 12px;">
+        {isZh ? '客户案例' : 'Case Study'}
+      </span>
+      <h2 style="margin: 0 0 12px;">
+        {isZh ? (
+          <>一家 [行业] 公司<br/>如何用 <span class="text-coral">30 天</span> 砍掉 70% 内容时间</>
+        ) : (
+          <>How one <span class="text-coral">[INDUSTRY]</span> team<br/>cut content time by 70% in 30 days</>
+        )}
+      </h2>
+      <p style="color: var(--muted-foreground); font-size: 1.0625rem;">
+        {isZh
+          ? '一家公司,3 人团队,5 小时工作坊,30 天后看到的效果。'
+          : 'One company, 3-person team, 5-hour workshop, the result 30 days later.'}
+      </p>
+    </div>
+
+    <div class="case-grid">
+      <!-- LEFT: the story -->
+      <div class="case-narrative">
+        <!-- Client identity block -->
+        <div class="case-identity">
+          <div class="case-identity__avatar" aria-hidden="true">
+            <span>{study.company.charAt(0)}</span>
+          </div>
+          <div>
+            <div class="case-identity__company">{study.company}</div>
+            <div class="case-identity__meta">
+              {study.industry} · {study.teamSize} · {study.location}
+            </div>
+          </div>
+        </div>
+
+        <!-- The problem -->
+        <div class="case-block">
+          <div class="case-block__label">{study.problemLead}</div>
+          <p class="case-block__body">{study.problemBody}</p>
+        </div>
+
+        <!-- What we did -->
+        <div class="case-block">
+          <div class="case-block__label">{isZh ? '培训内容' : 'What we did'}</div>
+          <p class="case-block__body">{study.solution}</p>
+          <ul class="case-list">
+            {study.deliverables.map(d => <li>{d}</li>)}
+          </ul>
+        </div>
+
+        <!-- The result -->
+        <div class="case-block case-block--highlight">
+          <div class="case-block__label">{study.resultLead}</div>
+          <p class="case-block__body">{study.resultBody}</p>
+        </div>
+
+        <!-- Pull quote -->
+        <blockquote class="case-quote">
+          <p>{study.quote}</p>
+          <cite>{study.quoteCite}</cite>
+        </blockquote>
+      </div>
+
+      <!-- RIGHT: the stat card with the hero image -->
+      <aside class="case-aside">
+        <div class="case-photo">
+          <img
+            src={heroImage}
+            alt={isZh ? '培训现场' : 'Training in session'}
+            style="width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center 30%;"
+            loading="lazy"
+            width="1920"
+            height="1440"
+          />
+        </div>
+
+        <div class="case-stat-card">
+          <div class="case-stat-card__main">
+            <div class="case-stat-card__num">70<span>%</span></div>
+            <div class="case-stat-card__label">
+              {isZh ? '内容创作时间减少' : 'less time on content creation'}
+            </div>
+          </div>
+          <div class="case-stat-card__divider" aria-hidden="true"></div>
+          <div class="case-stat-card__row">
+            <div>
+              <div class="case-stat-card__small">10+</div>
+              <div class="case-stat-card__small-label">{isZh ? '小时/周节省' : 'hours / week saved'}</div>
+            </div>
+            <div>
+              <div class="case-stat-card__small">30</div>
+              <div class="case-stat-card__small-label">{isZh ? '天到 ROI' : 'days to ROI'}</div>
+            </div>
+            <div>
+              <div class="case-stat-card__small">2</div>
+              <div class="case-stat-card__small-label">{isZh ? '新接客户' : 'new clients added'}</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section--case-study {
+    background: var(--card);
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  @media (min-width: 1024px) {
+    .case-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: start;
+    }
+  }
+
+  /* Client identity */
+  .case-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .case-identity__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .case-identity__company {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--foreground);
+    line-height: 1.2;
+  }
+  .case-identity__meta {
+    font-size: 13px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+
+  /* Story blocks */
+  .case-block {
+    margin-bottom: 28px;
+  }
+  .case-block__label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .case-block__body {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--foreground);
+    margin: 0;
+  }
+  .case-block--highlight {
+    background: var(--primary-wash);
+    border-left: 3px solid var(--primary);
+    padding: 20px 24px;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+  .case-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    display: grid;
+    gap: 8px;
+  }
+  .case-list li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--foreground);
+  }
+  .case-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* Pull quote */
+  .case-quote {
+    margin: 36px 0 0;
+    padding: 24px 28px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    position: relative;
+  }
+  .case-quote p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--foreground);
+  }
+  .case-quote cite {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    font-style: normal;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Right side: photo + stat card */
+  .case-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .case-photo {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .case-photo img {
+    display: block;
+  }
+  .case-stat-card {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+  }
+  .case-stat-card__main {
+    text-align: center;
+    padding-bottom: 28px;
+  }
+  .case-stat-card__num {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 8vw + 1rem, 7rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .case-stat-card__num span {
+    font-size: 0.5em;
+    vertical-align: top;
+    margin-left: 4px;
+  }
+  .case-stat-card__label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 8px;
+    opacity: 0.9;
+  }
+  .case-stat-card__divider {
+    height: 1px;
+    background: oklch(99% 0 0 / 0.2);
+    margin: 0 0 24px;
+  }
+  .case-stat-card__row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    text-align: center;
+  }
+  .case-stat-card__small {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .case-stat-card__small-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+    opacity: 0.85;
+  }
+</style>
