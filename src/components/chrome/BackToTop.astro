@@ -1,0 +1,173 @@
+---
+// src/components/chrome/BackToTop.astro
+// Fixed bottom-left "back to top" button.
+// Appears when the user has scrolled past the hero (i.e. into the
+// lower portion of the page). Clicking it smoothly scrolls back
+// to the #hero section. Vanilla JS, no library, no framework runtime.
+//
+// Design notes
+// - Sits on the OPPOSITE side from the WhatsApp float (which is
+//   bottom-right) so the two never collide.
+// - Slightly above the WhatsApp float height on small screens so
+//   it's not trapped under the OS gesture bar.
+// - Coral icon on a dark circular chip — matches the site's
+//   dark/coral/cream palette without competing with the hero CTA.
+---
+
+<button
+  type="button"
+  id="back-to-top"
+  class="btt"
+  aria-label="Back to top"
+  hidden
+>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <line x1="12" y1="19" x2="12" y2="5"></line>
+    <polyline points="5 12 12 5 19 12"></polyline>
+  </svg>
+  <span class="btt__label">Top</span>
+</button>
+
+<style>
+  .btt {
+    /* Position */
+    position: fixed;
+    left: max(20px, env(safe-area-inset-left, 0px) + 20px);
+    bottom: max(20px, env(safe-area-inset-bottom, 0px) + 20px);
+    z-index: 40;
+
+    /* Size + shape */
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: oklch(20% 0.01 60 / 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--primary);
+    box-shadow: 0 8px 24px oklch(0% 0 0 / 0.18);
+
+    /* Reset + interaction */
+    cursor: pointer;
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+
+    /* Animation */
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    transition: opacity 220ms ease, transform 220ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  /* Visible state — JS toggles this */
+  .btt.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Hover/focus */
+  .btt:hover {
+    background: oklch(15% 0.01 60 / 0.96);
+    box-shadow: 0 10px 28px oklch(0% 0 0 / 0.24);
+  }
+  .btt:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+  .btt:active { transform: translateY(0) scale(0.97); }
+
+  .btt__label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--card);
+  }
+
+  /* Respect reduced motion: no slide, just fade */
+  @media (prefers-reduced-motion: reduce) {
+    .btt { transition: opacity 120ms ease; transform: none; }
+    .btt.is-visible { transform: none; }
+  }
+
+  /* On narrow screens, collapse the label — icon-only is enough */
+  @media (max-width: 480px) {
+    .btt { padding: 12px; }
+    .btt__label { display: none; }
+  }
+</style>
+
+<script>
+  // Show the button when the user has scrolled past the hero AND
+  // is in the lower portion of the page (≈ past 55% of the doc
+  // height — i.e. well past the hero, into the long-form content).
+  // Hides again when they scroll back above the threshold.
+  //
+  // Why scroll-position + not IntersectionObserver on a sentinel?
+  // The hero is the first section, so an IntersectionObserver on
+  // the hero would re-show the button as soon as the user scrolls
+  // up even slightly. A scroll-position rule gives a stable
+  // "we're past the hero" check that matches the user's intent.
+  (() => {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+
+    // The button ships with the `hidden` HTML attribute so SSR /
+    // no-JS users don't see a flash. Remove it now that JS is up.
+    btn.removeAttribute('hidden');
+
+    let ticking = false;
+    const SHOW_AFTER_RATIO = 0.55; // 55% of the page
+
+    const update = () => {
+      ticking = false;
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop;
+      const viewport = window.innerHeight;
+      const fullHeight = doc.scrollHeight;
+      const scrollable = Math.max(fullHeight - viewport, 1);
+      const progress = scrollTop / scrollable;
+
+      if (progress >= SHOW_AFTER_RATIO) {
+        btn.classList.add('is-visible');
+      } else {
+        btn.classList.remove('is-visible');
+      }
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    // Initial state
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    // Click: smooth scroll to the hero. Falls back to instant jump
+    // if the browser doesn't support smooth scrolling.
+    btn.addEventListener('click', () => {
+      const hero = document.getElementById('hero');
+      if (!hero) return;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      hero.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      // Move keyboard focus to the hero heading so screen readers
+      // and keyboard users land somewhere sensible. Done after a
+      // tick so the smooth scroll has started.
+      setTimeout(() => {
+        const heading = hero.querySelector('h1, h2');
+        if (heading instanceof HTMLElement) {
+          heading.setAttribute('tabindex', '-1');
+          heading.focus({ preventScroll: true });
+        }
+      }, prefersReduced ? 0 : 400);
+    });
+  })();
+</script>
