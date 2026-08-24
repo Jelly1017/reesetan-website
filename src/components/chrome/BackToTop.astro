@@ -19,7 +19,6 @@
   id="back-to-top"
   class="btt"
   aria-label="Back to top"
-  hidden
 >
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <line x1="12" y1="19" x2="12" y2="5"></line>
@@ -98,50 +97,49 @@
   }
 </style>
 
-<script>
+<script is:inline>
   // Show the button when the user has scrolled past the hero AND
   // is in the lower portion of the page (≈ past 55% of the doc
   // height — i.e. well past the hero, into the long-form content).
   // Hides again when they scroll back above the threshold.
   //
-  // Why scroll-position + not IntersectionObserver on a sentinel?
-  // The hero is the first section, so an IntersectionObserver on
-  // the hero would re-show the button as soon as the user scrolls
-  // up even slightly. A scroll-position rule gives a stable
-  // "we're past the hero" check that matches the user's intent.
-  (() => {
-    const btn = document.getElementById('back-to-top');
+  // is:inline keeps this in the HTML rather than bundled into a
+  // module — guarantees it runs synchronously and never races
+  // with the visibility toggle.
+  (function () {
+    var btn = document.getElementById('back-to-top');
     if (!btn) return;
 
-    // The button ships with the `hidden` HTML attribute so SSR /
-    // no-JS users don't see a flash. Remove it now that JS is up.
-    btn.removeAttribute('hidden');
+    var ticking = false;
+    var SHOW_AFTER_RATIO = 0.55; // 55% of the page
 
-    let ticking = false;
-    const SHOW_AFTER_RATIO = 0.55; // 55% of the page
-
-    const update = () => {
+    function update() {
       ticking = false;
-      const doc = document.documentElement;
-      const scrollTop = window.scrollY || doc.scrollTop;
-      const viewport = window.innerHeight;
-      const fullHeight = doc.scrollHeight;
-      const scrollable = Math.max(fullHeight - viewport, 1);
-      const progress = scrollTop / scrollable;
+      var doc = document.documentElement;
+      var body = document.body;
+      var scrollTop = window.scrollY || doc.scrollTop || body.scrollTop || 0;
+      var viewport = window.innerHeight || doc.clientHeight || 0;
+      var fullHeight = Math.max(
+        doc.scrollHeight, body.scrollHeight,
+        doc.offsetHeight, body.offsetHeight,
+        doc.clientHeight, body.clientHeight
+      );
+      var scrollable = Math.max(fullHeight - viewport, 1);
+      var progress = scrollTop / scrollable;
 
       if (progress >= SHOW_AFTER_RATIO) {
         btn.classList.add('is-visible');
       } else {
         btn.classList.remove('is-visible');
       }
-    };
+    }
 
-    const onScroll = () => {
+    function onScroll() {
       if (!ticking) {
         ticking = true;
-        requestAnimationFrame(update);
+        window.requestAnimationFrame(update);
       }
-    };
+    }
 
     // Initial state
     update();
@@ -150,20 +148,25 @@
 
     // Click: smooth scroll to the hero. Falls back to instant jump
     // if the browser doesn't support smooth scrolling.
-    btn.addEventListener('click', () => {
-      const hero = document.getElementById('hero');
+    btn.addEventListener('click', function () {
+      var hero = document.getElementById('hero');
       if (!hero) return;
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      hero.scrollIntoView({
-        behavior: prefersReduced ? 'auto' : 'smooth',
-        block: 'start',
-      });
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        hero.scrollIntoView({
+          behavior: prefersReduced ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      } catch (e) {
+        // Old browsers without options object
+        hero.scrollIntoView();
+      }
       // Move keyboard focus to the hero heading so screen readers
       // and keyboard users land somewhere sensible. Done after a
       // tick so the smooth scroll has started.
-      setTimeout(() => {
-        const heading = hero.querySelector('h1, h2');
-        if (heading instanceof HTMLElement) {
+      setTimeout(function () {
+        var heading = hero.querySelector('h1, h2');
+        if (heading && typeof heading.focus === 'function') {
           heading.setAttribute('tabindex', '-1');
           heading.focus({ preventScroll: true });
         }
