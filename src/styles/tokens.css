@@ -21,15 +21,17 @@
    Without these overrides, CJK pages shift ~12px on font load (Tier 6 item 30).
    ============================================================================= */
 
-/* Inter — Latin body, variable 100–900 */
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/Inter-VF.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0020-007F, U+00A0-00FF, U+0100-017F, U+2000-206F;
-}
+/* Variable fonts are loaded from the Google Fonts CDN via a <link> in Base.astro.
+   These local @font-face blocks previously pointed at /fonts/*.woff2 but those
+   files were never committed to public/fonts, so every request 404'd and the
+   browser was falling through to the system sans (Helvetica on Mac, Segoe UI
+   on Windows, Roboto on Android, etc.) — which is why the site looked
+   different on every device. The Google Fonts <link> fixes that for everyone.
+
+   The two `* Fallback` declarations below stay: they map the OS's local Arial
+   (Latin) and PingFang SC / Microsoft YaHei (CJK) to Inter / Noto Sans SC's
+   metrics, so the page does not visibly shift while the CDN font loads. */
+
 /* Inter fallback metric override */
 @font-face {
   font-family: 'Inter Fallback';
@@ -40,25 +42,7 @@
   size-adjust: 107.4%;
 }
 
-/* Fraunces — Latin display, variable (wght, opsz, SOFT axes) */
-@font-face {
-  font-family: 'Fraunces';
-  src: url('/fonts/Fraunces-VF.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0020-007F, U+00A0-00FF;
-}
-
 /* Noto Sans SC — CJK body, metric override matches Inter */
-@font-face {
-  font-family: 'Noto Sans SC';
-  src: url('/fonts/NotoSansSC-VF.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+4E00-9FFF, U+3000-303F, U+FF00-FFEF;
-}
 @font-face {
   font-family: 'Noto Sans SC Fallback';
   src: local('PingFang SC'), local('Microsoft YaHei');
@@ -66,26 +50,6 @@
   descent-override: 22.43%;
   line-gap-override: 0%;
   size-adjust: 107.4%;
-}
-
-/* Noto Serif SC — CJK display */
-@font-face {
-  font-family: 'Noto Serif SC';
-  src: url('/fonts/NotoSerifSC-VF.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+4E00-9FFF, U+3000-303F, U+FF00-FFEF;
-}
-
-/* JetBrains Mono — Latin mono, variable */
-@font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/fonts/JetBrainsMono-VF.woff2') format('woff2-variations');
-  font-weight: 100 800;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0020-007F, U+00A0-00FF;
 }
 
 :root {
