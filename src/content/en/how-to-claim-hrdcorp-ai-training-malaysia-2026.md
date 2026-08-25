@@ -17,6 +17,11 @@ keywords:
 canonical: https://reesetan.com/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026
 ---
 
+> **TL;DR** — Malaysian employers registered with HRD Corp can recover 80–100% of approved AI training fees in 30–45 working days — pick an HRDC-registered trainer, lodge the course in e-TRiS ≥ 7 days before, and file the claim within 6 months.
+> - 3 claimable conditions: HRDC AT trainer, approved course category (Soft Skills or Digital Skills), 4+ hour live delivery
+> - Clean-claim approval rate is 95%+ — the #1 rejection reason is incomplete attendance signatures
+> - 5-step flow: check balance → pick trainer → lodge in e-TRiS → run training → file claim
+
 > ### 🎯 THE 30-SECOND VERSION
 >
 > ```

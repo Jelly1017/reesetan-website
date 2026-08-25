@@ -18,12 +18,15 @@ keywords:
 canonical: https://reesetan.com/insights/i-let-ai-plan-my-penang-trip
 ---
 
+> **TL;DR** — I asked AI to plan a 3-day Penang trip, actually took it, and found AI nails the skeleton (food, neighbourhood, daily pace) but misses the live data (queue times, drive times, the *feel* of a place) — treat AI as a first draft, not a final answer.
+> - AI cuts 2–3 hours of reading Penang blog posts down to about 30 minutes of editing
+> - AI is great at scaffolding (where to stay, what to eat, daily order) — bad at real-time queues, drive times, and atmosphere
+> - The winning pattern: 3 prompts (skeleton → specifics → reality check), then 20 min of human editing on top
+
 **Key takeaways**
-- A 3-line prompt to Gemini or ChatGPT can replace 2–3 hours of reading Penang blog posts — but only if you give it the right constraints (group size, pace, food priorities, walking tolerance).
-- AI is great at the **scaffolding** of a trip: which neighbourhood to stay in, which 2–3 attractions per day fit a sensible route, which hawker stalls are famous for a specific dish.
-- AI is genuinely bad at three things: real-time queue times, the difference between a 9am hawker queue and an 11am one, and the *feeling* of a place (a sunset spot isn't just "go here at 6:43pm").
-- The trick that made the whole trip work: I treated the AI output as a **first draft**, not a final itinerary. I then spent 30 minutes layering in three things only a human knows — what's closed on Mondays, which stalls skip the line, and where my friend wanted to eat *asam laksa* on Day 2.
-- You can use the exact prompt and the exact 3-day itinerary from this article for your own Penang trip — copy the prompt, paste it in, edit the constraints, done.
+- A 3-line prompt can replace 2–3 hours of reading Penang blog posts — **if** you give it the right constraints (group size, pace, food priorities, walking tolerance).
+- AI is genuinely bad at three things: real-time queue times, day-of-week stall closures, and the *feeling* of a place (a sunset spot isn't just "go here at 6:43pm").
+- The exact prompt and 3-day itinerary in this article are copy-paste ready — paste, edit the constraints, done.
 
 > **This article is for:** Malaysians and regional travellers planning a Penang trip, and anyone curious about whether AI can actually replace travel-blog reading. No coding required. No subscription needed (Gemini free tier works fine). A working sense of humour helps.
 

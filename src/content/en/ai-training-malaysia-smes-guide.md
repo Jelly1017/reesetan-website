@@ -17,11 +17,15 @@ keywords:
 canonical: https://reesetan.com/insights/ai-training-malaysia-smes-guide
 ---
 
+> **TL;DR** — Malaysian SMEs can claim HRD Corp levy to fully cover Reese Tan's 5-hour *Mastering AI* workshop, where 6 free AI tools (Gemini, NotebookLM, Canva AI, AI Agents, Gamma, Perplexity) replace 6–10 hours of weekly marketing work — payback in under 6 weeks for a 3-person marketing team.
+> - 5-hour hands-on workshop (not a webinar, not a 3-day course) — every participant leaves with a working AI artefact they use the next Monday
+> - Real estate agents also earn 5 LPPEH CPD Hours on top of the HRD Corp claim
+> - Zero paid subscriptions needed to start — the whole programme runs on free tiers
+
 **Key takeaways**
-- Malaysian SMEs can now claim HRD Corp levy to fully cover approved AI training programmes, including Reese Tan's 5-hour *Mastering AI* workshop (HRDC Accredited, LPPEH Approved, 5 CPD Hours).
-- Six free AI tools — Gemini, NotebookLM, Canva AI, AI Agents, Gamma, and a research stack — can replace 6–10 hours of weekly marketing and admin work for a 5–15 person SME.
-- The fastest ROI comes from a 5-hour hands-on workshop (not a 3-day course): participants leave with a personal AI assistant, 10 prompt templates, a Canva template, a Gamma deck, and a 5-task action plan they can use the next Monday.
-- Real estate agents can claim 5 LPPEH CPD Hours by attending — fully HRD Corp claimable for agency firms registered in Malaysia.
+- 5-hour hands-on workshop (not a 3-day course, not a 90-min webinar): every participant leaves with a real artefact they use the next Monday.
+- The 6 free tools (Gemini, NotebookLM, Canva AI, AI Agents, Gamma, Perplexity) cover 11–19 hours/week of marketing + admin work.
+- Real estate agents earn 5 LPPEH CPD Hours on top of the HRD Corp claim — same workshop, double the return.
 
 > **This article is for:** SME owners, marketing managers, HR and L&D managers, and real estate agency principals in Malaysia who are evaluating AI training for their team in 2026.
 

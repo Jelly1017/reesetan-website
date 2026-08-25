@@ -17,6 +17,11 @@ keywords:
 canonical: https://reesetan.com/zh/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026
 ---
 
+> **TL;DR** — 在 HRDCorp 注册的马来西亚雇主,30–45 个工作天可拿回 80–100% 获批 AI 培训费 —— 选 HRDC 注册培训师、培训前 ≥ 7 天在 e-TRiS 备案、6 个月内提交报销。
+> - 3 个可报销条件:HRDC AT 培训师、课程在 Soft Skills 或 Digital Skills 类别、4 小时以上现场授课
+> - 干净申请通过率 95%+;第一大退回原因:签到表不完整
+> - 5 步流程:查户头 → 选培训师 → e-TRiS 备案 → 培训 → 提交报销
+
 > ### 🎯 30 秒看完版
 >
 > ```

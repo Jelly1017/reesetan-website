@@ -17,11 +17,15 @@ keywords:
 canonical: https://reesetan.com/zh/insights/ai-training-malaysia-smes-guide
 ---
 
+> **TL;DR** — 马来西亚中小企业可用 HRD Corp 培训 levy 全额报销 Reese 的 5 小时 *Mastering AI* 工作坊。6 个免费 AI 工具(Gemini、NotebookLM、Canva AI、AI Agents、Gamma、Perplexity)每周替营销团队省 6–10 小时,3 人团队 6 周内回本。
+> - 5 小时实战工作坊(不是 webinar、不是 3 天课程) — 学员周一就有一个能用的产出物
+> - 房地产代理可额外拿 5 个 LPPEH CPD 学时
+> - 零付费订阅起步,全程基于免费工具
+
 **核心要点**
-- 在马来西亚,注册 HRD Corp 的公司可以用培训 levy 报销获批的 AI 培训项目,包括 Reese Tan 的 5 小时 *Mastering AI* 工作坊(HRDC 认证、LPPEH 批准、5 CPD 学时)。
-- 6 个免费 AI 工具 — Gemini、NotebookLM、Canva AI、AI Agents、Gamma、加上研究组合 — 可以帮一个 5–15 人的中小企业团队每周省下 6–10 小时的营销与行政时间。
-- 投资回报最快的方式是 5 小时实战工作坊(不是 3 天课程):学员当天带走一个搭好的个人 AI 助手、10 套提示模板、一套 Canva 模板、一份 Gamma 简报,以及下周一就能用的 5 任务行动计划。
-- 房地产代理参加可获 5 个 LPPEH CPD 学时,公司如果在马来西亚注册了 HRD Corp 还能报销培训费。
+- 5 小时实战工作坊(不是 3 天课程、不是 90 分钟 webinar):每位学员带走一个真实产出物,周一就能用。
+- 6 个免费工具(Gemini、NotebookLM、Canva AI、AI Agents、Gamma、Perplexity)每周替营销 + 行政省 11–19 小时。
+- 房地产代理可额外拿 5 个 LPPEH CPD 学时 — 同一个工作坊,双重回报。
 
 > **本文适合谁:** 在马来西亚评估 2026 年 AI 培训的中小企业主、营销经理、HR/LD 负责人,以及房地产中介公司负责人。
 

@@ -17,12 +17,15 @@ keywords:
 canonical: https://reesetan.com/insights/ai-for-real-estate-professionals-malaysia-2026
 ---
 
+> **TL;DR** — Real estate pros in Malaysia (agents, property managers, valuers) can save 10+ hours a week with 3 free AI tools — and the training is both LPPEH-approved (5 CPD Hours) and HRD Corp-claimable, so agencies recover most of the cost.
+> - Agents use AI for property descriptions + client follow-up; property managers for tenant comms + owner reports; valuers for comp research + report drafts
+> - 3 free tools cover 90% of the work: Gemini (writing), NotebookLM (research), Canva AI (visuals)
+> - 5-hour learning curve for working professionals — not a 2-week coding bootcamp
+
 **Key takeaways**
-- Real estate pros in Malaysia (agents, property managers, valuers) can save 10+ hours a week with 3 free AI tools — no coding, no subscription required.
-- The 3 verticals each have specific high-leverage workflows: agents use AI for property descriptions + client follow-up; property managers use it for tenant comms + owner reports; valuers use it for comp research + report drafts.
-- 3 free tools cover 90% of the work: Gemini (with Gems) for drafting, NotebookLM for research, Canva AI for visual content.
-- The training is LPPEH-approved (5 CPD Hours) AND HRDCorp-claimable, so agencies can recover most or all of the cost.
-- Free AI tools are a 5-hour learning curve for working professionals — not a 2-week coding bootcamp.
+- 3 verticals, 3 free tools, 5 role-specific workflows each: agents (property descriptions + follow-ups), property managers (tenant comms + owner reports), valuers (comp research + report drafts).
+- The 3 tools cover 90% of the work: write with Gemini, research with NotebookLM, design with Canva AI.
+- 5-hour learning curve, not a 2-week coding bootcamp — and the training is LPPEH-approved (5 CPD Hours) + HRD Corp-claimable.
 
 > **This article is for:** Real estate agents, negotiators, property managers, valuers, and real estate agency principals in Malaysia who want to use free AI tools to save time, win more clients, and stay competitive in 2026. No coding background required.
 
