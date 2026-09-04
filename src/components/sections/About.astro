@@ -48,6 +48,29 @@ const isZh = locale === 'zh';
             ? '已培训 500+ 专业人士,覆盖中小企业、企业团队、地产代理和营销部门。'
             : '500+ professionals trained across SMEs, corporate teams, real estate agencies, and marketing departments.'}
         </p>
+
+        <!-- HRDC accreditation badge — links to redacted public cert -->
+        <a
+          href="/certifications/hrdc-cert-redacted.pdf"
+          target="_blank"
+          rel="noopener"
+          aria-label={isZh ? '查看 HRDC 认证证书(PDF)' : 'View HRDC accreditation certificate (PDF)'}
+          style="display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 10px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: var(--foreground); font-size: 0.9375rem; font-weight: 500; transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out);"
+          onmouseover="this.style.borderColor='var(--primary)'; this.style.transform='translateY(-1px)';"
+          onmouseout="this.style.borderColor='var(--border)'; this.style.transform='translateY(0)';"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L4 6v6c0 5.5 3.5 10.5 8 12 4.5-1.5 8-6.5 8-12V6l-8-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          <span>
+            <span style="color: var(--primary); font-weight: 600;">{isZh ? 'HRDC 认证培训师' : 'HRDC Accredited Trainer'}</span>
+            <span style="color: var(--muted-foreground); margin-left: 6px;">{isZh ? '· 查看证书' : '· View certificate'}</span>
+          </span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted-foreground)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H7M17 7v10"/>
+          </svg>
+        </a>
       </div>
 
       <!-- Photo grid (portrait + 3 training photos — the portrait supports the story, the workshop shots prove it) -->
