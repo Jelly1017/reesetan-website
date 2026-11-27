@@ -251,3 +251,17 @@ export function breadcrumbSchema(items: Array<{ name: string; url: string }>) {
     })),
   };
 }
+/** VideoObject schema for the Codex × ChatCut content-workflow video (YouTube Short). */
+export function contentWorkflowVideoSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: 'One Recording, a Month of Content — Codex × ChatCut AI Editing for Property Agents',
+    description: 'Reese Tan edits a talking-head video with Codex × ChatCut in 15 minutes: false starts cut, Chinese subtitles added, background blurred, key lines highlighted.',
+    thumbnailUrl: 'https://i.ytimg.com/vi/Ppf8KtVjnjg/hqdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/Ppf8KtVjnjg',
+    uploadDate: '2026-11-27',
+    duration: 'PT1M45S',
+    inLanguage: 'zh',
+  };
+}
