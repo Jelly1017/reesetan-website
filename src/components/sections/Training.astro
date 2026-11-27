@@ -168,5 +168,52 @@ const usps = isZh ? [
         </a>
       </div>
     </div>
+
+    <!-- Video demo 2: Codex × ChatCut content workflow. Mirrored on desktop (copy left, video right). -->
+    <div class="video-demo video-demo-2" style="margin-top: 64px;">
+      <style>
+        @media (min-width: 1024px) {
+          .video-demo-2 { grid-template-columns: 1fr minmax(0, 360px) !important; }
+          .video-demo-2 .video-demo-copy { order: -1; }
+        }
+      </style>
+      <div style="position: relative; aspect-ratio: 9/16; max-width: 360px; border-radius: var(--radius-xl); overflow: hidden; box-shadow: 0 2px 4px oklch(0% 0 0 / 0.04), 0 8px 24px oklch(0% 0 0 / 0.12); background: #000;">
+        <iframe
+          src="https://www.youtube.com/embed/Ppf8KtVjnjg?rel=0"
+          title={isZh ? '一次录制，发满一个月 — Codex × ChatCut AI 剪片' : 'One Recording, a Month of Content — Codex × ChatCut AI Editing'}
+          style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+      <div class="video-demo-copy">
+        <h3 style="margin: 0 0 12px;">
+          {isZh ? '一次录制，发满一个月' : 'One Recording, a Month of Content'}
+        </h3>
+        <p style="color: var(--muted-foreground); margin: 0 0 20px; font-size: 1rem;">
+          {isZh
+            ? '这支视频我用 Codex × ChatCut 15 分钟剪好:AI 剪掉口误、加上中文字幕、虚化背景、标出重点句。这就是我教房产经纪人的内容系统。'
+            : 'I edited this video with Codex × ChatCut in 15 minutes. AI cut the false starts, added Chinese subtitles, blurred the background and highlighted the key lines. It\'s the content system I teach property agents.'}
+        </p>
+        <ul style="margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 10px;">
+          <li style="display: flex; align-items: start; gap: 10px; font-size: 14px; color: var(--foreground);">
+            <span style="color: var(--primary); font-weight: 700; flex-shrink: 0;">✓</span>
+            {isZh ? '8 个买家常问的问题,一次录完' : 'Eight buyer questions, one recording session'}
+          </li>
+          <li style="display: flex; align-items: start; gap: 10px; font-size: 14px; color: var(--foreground);">
+            <span style="color: var(--primary); font-weight: 700; flex-shrink: 0;">✓</span>
+            {isZh ? '怕上镜?用语音配房产画面' : 'Camera shy? Pair voice notes with property footage'}
+          </li>
+          <li style="display: flex; align-items: start; gap: 10px; font-size: 14px; color: var(--foreground);">
+            <span style="color: var(--primary); font-weight: 700; flex-shrink: 0;">✓</span>
+            {isZh ? '每周发 2 支,一个月的内容一次搞定' : 'Two posts a week: a month of content, done'}
+          </li>
+        </ul>
+        <a href="https://www.youtube.com/shorts/Ppf8KtVjnjg" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-weight: 600; font-size: 14px;">
+          {isZh ? '在 YouTube 上观看 →' : 'Watch on YouTube →'}
+        </a>
+      </div>
+    </div>
   </div>
 </section>
