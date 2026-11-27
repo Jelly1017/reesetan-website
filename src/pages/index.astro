@@ -12,7 +12,7 @@ import PastTraining from '../components/sections/PastTraining.astro';
 import FAQ from '../components/sections/FAQ.astro';
 import Contact from '../components/sections/Contact.astro';
 import Booking from '../components/sections/Booking.astro';
-import { personSchema, courseSchema, faqSchema, breadcrumbSchema, videoSchema } from '../lib/seo';
+import { personSchema, courseSchema, faqSchema, breadcrumbSchema, videoSchema, contentWorkflowVideoSchema } from '../lib/seo';
 
 const en = 'en';
 const enFAQs = [
@@ -34,6 +34,7 @@ const enFAQs = [
     personSchema(),
     courseSchema(),
     videoSchema(),
+    contentWorkflowVideoSchema(),
     faqSchema(enFAQs),
     breadcrumbSchema([
       { name: 'Home', url: 'https://reesetan.com/' },
