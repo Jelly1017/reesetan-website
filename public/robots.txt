@@ -31,4 +31,4 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
-Sitemap: https://reesetan.com/sitemap.xml
+Sitemap: https://www.reesetan.com/sitemap.xml

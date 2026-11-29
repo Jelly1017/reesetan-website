@@ -17,7 +17,7 @@ keywords:
   - 房产经纪 WhatsApp AI
   - AI 房地产客户 马来西亚
   - 2026 房地产 WhatsApp 自动化
-canonical: https://reesetan.com/zh/insights/ai-whatsapp-lead-qualification-malaysian-real-estate-2026
+canonical: https://www.reesetan.com/zh/insights/ai-whatsapp-lead-qualification-malaysian-real-estate-2026
 ---
 
 > TL;DR — 马来西亚房地产经纪因为无法在 5 分钟内回覆,损失高达 80% 的入站客户。AI WhatsApp 客户筛选解决这个问题:自动回覆、筛选预算和时间线、给冷热评分、24/7 路由给经纪。WATI 是马来西亚经纪最简单的工具;每月 RM 99-300。

@@ -10,7 +10,7 @@ keywords:
   - why AI training fails
   - HRD Corp claimable AI training
   - AI for SME teams
-canonical: https://reesetan.com/insights/why-teams-stop-using-ai-malaysia
+canonical: https://www.reesetan.com/insights/why-teams-stop-using-ai-malaysia
 ---
 
 > **TL;DR** — Teams drop AI because they leave training with knowledge, not a working setup. Four things make it stick: saved prompt templates, a personal AI assistant, five named tasks, and finishing the setup during training, not "later".

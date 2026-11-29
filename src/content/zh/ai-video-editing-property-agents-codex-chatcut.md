@@ -14,7 +14,7 @@ keywords:
   - 马来西亚 房产经纪 视频营销
   - 房产经纪 怕上镜
   - AI 视频剪辑 房地产
-canonical: https://reesetan.com/zh/insights/ai-video-editing-property-agents-codex-chatcut
+canonical: https://www.reesetan.com/zh/insights/ai-video-editing-property-agents-codex-chatcut
 ---
 
 > TL;DR — 我用 Codex × ChatCut 15 分钟剪好第一支视频。房产经纪可以照这个流程做：从 WhatsApp 挑出 8 个买家最常问的问题，一次录完，再让 AI 把每个回答剪成一支短视频。每周发 2 支，就是一个月的内容。

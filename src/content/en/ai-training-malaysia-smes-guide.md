@@ -14,7 +14,7 @@ keywords:
   - AI workshop KL
   - LPPEH CPD AI training
   - AI training Petaling Jaya
-canonical: https://reesetan.com/insights/ai-training-malaysia-smes-guide
+canonical: https://www.reesetan.com/insights/ai-training-malaysia-smes-guide
 ---
 
 > **TL;DR** — Malaysian SMEs can claim HRD Corp levy to fully cover Reese Tan's 5-hour *Mastering AI* workshop, where 6 free AI tools (Gemini, NotebookLM, Canva AI, AI Agents, Gamma, Perplexity) replace 6–10 hours of weekly marketing work — payback in under 6 weeks for a 3-person marketing team.

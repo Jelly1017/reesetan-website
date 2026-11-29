@@ -14,7 +14,7 @@ keywords:
   - AI training HRDF claim
   - 1 percent training levy Malaysia
   - HRDCorp claimable workshop 2026
-canonical: https://reesetan.com/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026
+canonical: https://www.reesetan.com/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026
 ---
 
 > **TL;DR** — Malaysian employers registered with HRD Corp can recover 80–100% of approved AI training fees in 30–45 working days — pick an HRDC-registered trainer, lodge the course in e-TRiS ≥ 7 days before, and file the claim within 6 months.

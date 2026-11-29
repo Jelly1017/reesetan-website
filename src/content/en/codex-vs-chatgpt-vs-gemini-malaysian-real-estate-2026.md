@@ -17,7 +17,7 @@ keywords:
   - Gemini for real estate
   - agentic AI real estate Malaysia
   - AI assistant for agents 2026
-canonical: https://reesetan.com/insights/codex-vs-chatgpt-vs-gemini-malaysian-real-estate-2026
+canonical: https://www.reesetan.com/insights/codex-vs-chatgpt-vs-gemini-malaysian-real-estate-2026
 ---
 
 > TL;DR — For Malaysian real estate agents in 2026, Gemini is the best daily driver (free, Google ecosystem, solid writing), ChatGPT is the best for complex reasoning and long documents, and Codex is the best for multi-step tasks that span multiple tools (browser, email, calendar, files). You don't need to pick one — most top agents use 2.

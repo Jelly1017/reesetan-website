@@ -10,7 +10,7 @@ keywords:
   - Codex ChatCut video editing
   - short video ideas for property agents
   - AI content creation real estate
-canonical: https://reesetan.com/insights/ai-video-editing-property-agents-codex-chatcut
+canonical: https://www.reesetan.com/insights/ai-video-editing-property-agents-codex-chatcut
 ---
 
 > **TL;DR** — I edited my first video with Codex and ChatCut in 15 minutes. For property agents, the workflow is simple: answer eight questions buyers already ask you in one recording session, then let AI turn each answer into a short video. Two posts a week gives you a month of content.

@@ -14,7 +14,7 @@ keywords:
   - AI 工作坊 吉隆坡
   - LPPEH CPD AI 培训
   - AI 培训 槟城
-canonical: https://reesetan.com/zh/insights/ai-training-malaysia-smes-guide
+canonical: https://www.reesetan.com/zh/insights/ai-training-malaysia-smes-guide
 ---
 
 > **TL;DR** — 马来西亚中小企业可用 HRD Corp 培训 levy 全额报销 Reese 的 5 小时 *Mastering AI* 工作坊。6 个免费 AI 工具(Gemini、NotebookLM、Canva AI、AI Agents、Gamma、Perplexity)每周替营销团队省 6–10 小时,3 人团队 6 周内回本。

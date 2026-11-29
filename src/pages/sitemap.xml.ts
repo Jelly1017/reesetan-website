@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 
 export const prerender = true;
 
-const SITE = 'https://reesetan.com';
+const SITE = 'https://www.reesetan.com';
 
 const slugOf = (id: string) => id.replace(/\.md$/, '');
 const day = (d: Date) => d.toISOString().slice(0, 10);

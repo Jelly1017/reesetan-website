@@ -14,7 +14,7 @@ keywords:
   - HRDF 培训补助
   - 1% 培训费 马来西亚
   - HRDCorp 2026 工作坊
-canonical: https://reesetan.com/zh/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026
+canonical: https://www.reesetan.com/zh/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026
 ---
 
 > **TL;DR** — 在 HRDCorp 注册的马来西亚雇主,30–45 个工作天可拿回 80–100% 获批 AI 培训费 —— 选 HRDC 注册培训师、培训前 ≥ 7 天在 e-TRiS 备案、6 个月内提交报销。

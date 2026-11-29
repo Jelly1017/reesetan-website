@@ -17,7 +17,7 @@ keywords:
   - property agent WhatsApp AI
   - AI for real estate leads Malaysia
   - 2026 real estate WhatsApp automation
-canonical: https://reesetan.com/insights/ai-whatsapp-lead-qualification-malaysian-real-estate-2026
+canonical: https://www.reesetan.com/insights/ai-whatsapp-lead-qualification-malaysian-real-estate-2026
 ---
 
 > TL;DR — Malaysian real estate agents lose up to 80% of inbound leads because they can't respond within the 5-minute window buyers expect on WhatsApp. AI WhatsApp lead qualification fixes this by auto-responding, qualifying budget and timeline, scoring hot/warm/cold, and routing hot leads to the agent 24/7. WATI is the easiest tool for Malaysian agents; costs RM 99-300/month.

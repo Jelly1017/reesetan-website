@@ -13,7 +13,7 @@ keywords:
   - AI 培训 没效果
   - HRD Corp 可申请 AI 培训
   - 中小企业 AI 工作流程
-canonical: https://reesetan.com/zh/insights/why-teams-stop-using-ai-malaysia
+canonical: https://www.reesetan.com/zh/insights/why-teams-stop-using-ai-malaysia
 ---
 
 > TL;DR — 团队放弃 AI，是因为上完课只带走知识，没有带走一套能用的设置。让 AI 留下来的 4 个方法：存好提示词模板、建一个懂你的 AI 助理、写下 5 个具体任务，以及在课堂上就把设置做完，而不是「之后再说」。
