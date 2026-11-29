@@ -17,7 +17,7 @@ keywords:
   - AI for working professionals Malaysia
   - Codex plugins
   - save time with AI Malaysia
-canonical: https://reesetan.com/insights/10-ai-use-cases-malaysian-office-workers
+canonical: https://www.reesetan.com/insights/10-ai-use-cases-malaysian-office-workers
 ---
 
 > TL;DR — Malaysian office workers can save 10+ hours a week by chaining AI (Codex, Gemini, or Claude) with 5 everyday plugins: Browser, Computer Use, Gmail, Google Calendar, and Google Drive. 10 real use cases below — 5 for work, 5 for life — free tiers only, no coding required.

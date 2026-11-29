@@ -15,7 +15,7 @@ keywords:
   - Penang 3 day itinerary
   - AI travel planning tips
   - how to use AI to plan a trip
-canonical: https://reesetan.com/insights/i-let-ai-plan-my-penang-trip
+canonical: https://www.reesetan.com/insights/i-let-ai-plan-my-penang-trip
 ---
 
 > **TL;DR** — I asked AI to plan a 3-day Penang trip, actually took it, and found AI nails the skeleton (food, neighbourhood, daily pace) but misses the live data (queue times, drive times, the *feel* of a place) — treat AI as a first draft, not a final answer.

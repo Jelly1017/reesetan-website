@@ -19,7 +19,7 @@ const dateFormatter = new Intl.DateTimeFormat('zh-CN', {
 });
 const publishedISO = article.data.date.toISOString();
 const readingMinutes = Math.max(1, Math.round((article.body?.length ?? 0) / 600));
-const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://reesetan.com';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://www.reesetan.com';
 const articleUrl = `${siteUrl}/zh/insights/${slug}`;
 const avatarUrl = `${siteUrl}/images/reese-real-portrait.jpg`;
 

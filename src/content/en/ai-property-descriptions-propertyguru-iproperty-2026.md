@@ -17,7 +17,7 @@ keywords:
   - PropertyGuru SEO
   - iProperty SEO
   - property listing tips Malaysia
-canonical: https://reesetan.com/insights/ai-property-descriptions-propertyguru-iproperty-2026
+canonical: https://www.reesetan.com/insights/ai-property-descriptions-propertyguru-iproperty-2026
 ---
 
 > TL;DR — Malaysian real estate agents can write PropertyGuru and iProperty descriptions that rank in the top 3 search results in about 5 minutes using AI, by following a 5-part structure (title, hook, specs, location, call to action) and a copy-paste prompt template. Listings with optimized descriptions get 2-3x more views than average.

@@ -17,7 +17,7 @@ keywords:
   - 免费 AI 工具 2026
   - 马来西亚房地产 AI
   - 房源 AI 工具
-canonical: https://reesetan.com/zh/insights/7-free-ai-tools-malaysian-real-estate-agents-2026
+canonical: https://www.reesetan.com/zh/insights/7-free-ai-tools-malaysian-real-estate-agents-2026
 ---
 
 > TL;DR — 马来西亚房地产经纪可以用 7 个免费 AI 工具(Gemini、NotebookLM、Canva AI、Gamma、Perplexity、CapCut、ChatGPT)替代每月 RM 280-500 的付费订阅,覆盖日常工作 80-90%。个人经纪完全零成本,等业绩撑得起了再考虑付费升级。

@@ -15,7 +15,7 @@ keywords:
   - 槟城三天两夜
   - AI 旅游规划技巧
   - 如何用 AI 规划旅行
-canonical: https://reesetan.com/zh/insights/i-let-ai-plan-my-penang-trip
+canonical: https://www.reesetan.com/zh/insights/i-let-ai-plan-my-penang-trip
 ---
 
 > **TL;DR** — 我让 AI 排了三天槟城行程,真的去走了一趟。AI 骨架对(美食、住宿区、节奏),实时数据差(排队、开车时间、氛围) — 把它当**初稿**用,别当定稿。

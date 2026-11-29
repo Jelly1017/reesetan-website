@@ -4,7 +4,7 @@
 
 import type { Locale } from './i18n';
 
-const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://reesetan.com';
+const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://www.reesetan.com';
 const SITE_NAME = 'Reese Tan';
 const SITE_DESCRIPTION_EN = 'Reese Tan is a HRDC-accredited AI Trainer and full-time Digital Marketing Strategist. Helping SME owners and corporate teams replace manual tasks with AI — so they can do more in less time. HRD Corp Claimable. LPPEH 5 CPD Hours. Based in Malaysia.';
 const SITE_DESCRIPTION_ZH = 'Reese Tan 是获得 HRDC 认证的 AI 培训师,也是全职数字营销策略顾问。帮助中小企业主和企业团队用 AI 替代重复工作——花更少时间,做更多事。马来西亚 HRD Corp 可报销,LPPEH 5 CPD 学时。';
@@ -36,7 +36,9 @@ export function pageMeta(opts: {
   // same full title that the browser tab shows — not the bare brand name.
   const fullTitle = title === SITE_NAME
     ? `${SITE_NAME} | AI Trainer for SMEs & Corporate Teams | Malaysia`
-    : `${title} · ${SITE_NAME}`;
+    : title.includes(SITE_NAME)
+      ? title // already branded — don't add "· Reese Tan" twice
+      : `${title} · ${SITE_NAME}`;
 
   return {
     title: fullTitle,
@@ -59,8 +61,9 @@ export function pageMeta(opts: {
     },
     alternates: {
       languages: {
-        en: `${SITE_URL}${path.replace(/^\/zh/, '')}`,
-        'zh-Hans': `${SITE_URL}/zh${path.replace(/^\/zh/, '')}`,
+        // Home is "/" (en) and "/zh" (zh, no trailing slash) to match the sitemap.
+        en: `${SITE_URL}${path.replace(/^\/zh/, '') || '/'}`,
+        'zh-Hans': `${SITE_URL}/zh${path.replace(/^\/zh/, '').replace(/^\/$/, '')}`,
       },
     },
   };
@@ -167,7 +170,7 @@ export function courseSchema() {
     name: 'Mastering AI: Smart Prompts, Sharp Writing, Solid Research',
     alternateName: 'Mastering AI Smart Prompts — For Property Practitioners',
     description: 'A 5-hour hands-on AI tools training programme for SME owners, corporate teams, and property professionals. Covers Gemini, NotebookLM, Canva AI, and AI Agents. LPPEH approved for 5 CPD Hours. HRD Corp Claimable. No IT background required.',
-    url: `${SITE_URL}/training`,
+    url: `${SITE_URL}/#training`,
     image: getOgImage(),
     provider: { '@id': `${SITE_URL}#reesetan` },
     educationalCredentialAwarded: 'LPPEH 5 CPD Hours Certificate',

@@ -35,7 +35,7 @@
 - Hours: Mon–Fri 9:00–18:00 MYT
 
 ## Booking
-- Free 15-minute consultation: [cal.com](/#booking) (configure PUBLIC_CAL_COM_LINK to enable)
+- Free 15-minute consultation: [Book on Cal.com](https://cal.com/reesetan/30min) or [booking section](https://www.reesetan.com/#booking)
 
 ## Optional
 - [Privacy](/legal/privacy)

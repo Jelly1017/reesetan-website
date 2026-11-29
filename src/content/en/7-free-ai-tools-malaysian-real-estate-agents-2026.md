@@ -17,7 +17,7 @@ keywords:
   - free AI tools 2026
   - Malaysian real estate AI
   - property listing AI tools
-canonical: https://reesetan.com/insights/7-free-ai-tools-malaysian-real-estate-agents-2026
+canonical: https://www.reesetan.com/insights/7-free-ai-tools-malaysian-real-estate-agents-2026
 ---
 
 > TL;DR — Malaysian real estate agents can replace RM 280-500/month of paid AI subscriptions with 7 free tools (Gemini, NotebookLM, Canva AI, Gamma, Perplexity, CapCut, ChatGPT) that cover 80-90% of daily work. Zero paid subscription needed for solo agents; upgrade only when revenue justifies it.

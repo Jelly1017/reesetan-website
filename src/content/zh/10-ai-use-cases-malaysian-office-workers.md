@@ -17,7 +17,7 @@ keywords:
   - 白领 AI 自动化
   - Codex 插件
   - AI 节省时间
-canonical: https://reesetan.com/zh/insights/10-ai-use-cases-malaysian-office-workers
+canonical: https://www.reesetan.com/zh/insights/10-ai-use-cases-malaysian-office-workers
 ---
 
 > TL;DR — 马来西亚上班族用 AI(Codex、 Gemini、Claude 任一)搭配 5 个日常插件 — 浏览器、Computer Use、Gmail、Google Calendar、Google Drive — 每週可省 10+ 小时。下方 10 个真实案例(5 工作 + 5 生活),免费工具,无需写程式。

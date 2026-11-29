@@ -14,7 +14,7 @@ keywords:
   - 房地产 AI 工作流
   - HRDCorp 房地产培训
   - 免费 AI 工具 房地产
-canonical: https://reesetan.com/zh/insights/ai-for-real-estate-professionals-malaysia-2026
+canonical: https://www.reesetan.com/zh/insights/ai-for-real-estate-professionals-malaysia-2026
 ---
 
 > **TL;DR** — 马来西亚房地产从业者(经纪人、物业经理、估价师)用 3 个免费 AI 工具每周省 10+ 小时。培训同时获 LPPEH 认可(5 CPD 学时)与 HRD Corp 报销,中介公司可拿回大部分费用。

@@ -12,7 +12,7 @@ export default defineConfig({
     react(),
     tailwind({ applyBaseStyles: false }), // We use our own globals.css
   ],
-  site: 'https://reesetan.com',
+  site: 'https://www.reesetan.com',
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'zh'],

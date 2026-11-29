@@ -14,7 +14,7 @@ keywords:
   - real estate AI workflow
   - HRDCorp claimable property training
   - free AI tools real estate
-canonical: https://reesetan.com/insights/ai-for-real-estate-professionals-malaysia-2026
+canonical: https://www.reesetan.com/insights/ai-for-real-estate-professionals-malaysia-2026
 ---
 
 > **TL;DR** — Real estate pros in Malaysia (agents, property managers, valuers) can save 10+ hours a week with 3 free AI tools — and the training is both LPPEH-approved (5 CPD Hours) and HRD Corp-claimable, so agencies recover most of the cost.

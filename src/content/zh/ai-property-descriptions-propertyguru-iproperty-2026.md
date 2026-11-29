@@ -17,7 +17,7 @@ keywords:
   - PropertyGuru SEO
   - iProperty SEO
   - 房源上架技巧 马来西亚
-canonical: https://reesetan.com/zh/insights/ai-property-descriptions-propertyguru-iproperty-2026
+canonical: https://www.reesetan.com/zh/insights/ai-property-descriptions-propertyguru-iproperty-2026
 ---
 
 > TL;DR — 马来西亚房地产经纪用 AI 跟着 5 段式结构(标题、钩子、规格、地点、行动呼吁)和复制贴上提示词,5 分钟就能写出在 PropertyGuru 和 iProperty 排名前 3 的房源描述。优化过的房源浏览量比平均值高 2-3 倍。
