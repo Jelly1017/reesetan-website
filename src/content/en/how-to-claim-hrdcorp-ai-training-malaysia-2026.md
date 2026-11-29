@@ -1,257 +1,128 @@
 ---
-title: "How to Claim HRDCorp for AI Training in Malaysia (2026 Step-by-Step)"
-description: "Step-by-step 2026 infographic guide for Malaysian employers: how to claim HRDCorp for AI training, who qualifies, the 3 conditions, the 5-step e-TRiS process, and the exact amount you can recover."
+title: "HRDC Claimable AI Training: What It Means and How to Claim It"
+description: "HRDC claimable means HRD Corp pays the course fee from your levy. See who qualifies, the 3-day and 14-day rules, and the 5 steps to claim AI training."
 slug: how-to-claim-hrdcorp-ai-training-malaysia-2026
-date: 2026-08-22
+date: 2026-11-29
 author: Reese Tan
 authorRole: HRDC-Accredited AI Trainer
 keywords:
-  - HRDCorp claim AI training Malaysia
-  - HRDCorp claimable AI course
-  - how to claim HRDCorp for training
-  - HRDCorp e-TRiS claim process
-  - HRDC Accredited Trainer Malaysia
-  - AI training HRDF claim
-  - 1 percent training levy Malaysia
-  - HRDCorp claimable workshop 2026
+  - HRDC claimable
+  - HRD Corp claimable course
+  - HRDF claimable course
+  - SBL Khas
+  - how to claim HRDF
+  - HRDC claimable AI training
+  - HRD Corp e-TRiS grant application
 canonical: https://www.reesetan.com/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026
 ---
 
-> **TL;DR** — Malaysian employers registered with HRD Corp can recover 80–100% of approved AI training fees in 30–45 working days — pick an HRDC-registered trainer, lodge the course in e-TRiS ≥ 7 days before, and file the claim within 6 months.
-> - 3 claimable conditions: HRDC AT trainer, approved course category (Soft Skills or Digital Skills), 4+ hour live delivery
-> - Clean-claim approval rate is 95%+ — the #1 rejection reason is incomplete attendance signatures
-> - 5-step flow: check balance → pick trainer → lodge in e-TRiS → run training → file claim
+Your company pays into HRD Corp every month. If nobody spends it, that money just sits there.
 
-> ### 🎯 THE 30-SECOND VERSION
->
-> ```
-> ┌──────────────────────────────────────────────────┐
-> │  ✅  Your company pays 1% to HRDCorp             │
-> │  ✅  Pick a registered AI trainer (HRDC AT)      │
-> │  ✅  Lodge the course in e-TRiS ≥ 7 days before  │
-> │  ✅  Run training with full attendance signatures│
-> │  ✅  File the claim within 6 months             │
-> │  → 💰  Get back 80–100% in 30–45 working days  │
-> └──────────────────────────────────────────────────┘
-> ```
+Here's the good bit: it can pay for your team's AI training, and you don't hand the trainer a single ringgit first.
 
----
+**"HRDC claimable" means the course is registered with HRD Corp, so a registered employer can pay for it from its levy balance.** HRD Corp pays the training provider straight from that balance. Your HR team just applies in e-TRiS before the training: at least 14 days ahead for in-house training, or 3 days ahead for a public class.
 
-## 📊 BY THE NUMBERS (2026)
+**Quick snapshot**
 
-| Stat | Value |
-|------|-------|
-| 🏢 Companies in HRDCorp | 35,000+ Malaysian employers |
-| 💸 Levy rate | 1% of monthly Malaysian wages |
-| ⏱️ Reimbursement time | 30–45 working days (clean claim) |
-| 📅 Filing window | 6 months from training date |
-| 💰 In-house 5-hr workshop | Quoted per group: contact us for a quote |
-| 💰 Open-enrolment 5-hr workshop | RM 338 per seat |
-| ✅ Approval rate on clean claims | 95%+ |
-| ❌ #1 rejection reason | Incomplete attendance signatures |
+- **Who runs it:** HRD Corp (Human Resource Development Corporation), the national training fund. People still call it HRDF.
+- **Old name of the scheme:** SBL Khas. Today it's called HRD Corp Claimable Courses.
+- **Who must register:** employers with 10 or more Malaysian employees in the listed industries. Companies with 5 to 9 can join if they choose.
+- **Who pays the trainer:** HRD Corp, from your levy. A 4% service fee applies.
+- **In-house training:** can start 14 days after you submit the grant (rule in force since 15 June 2026).
+- **Public training:** can start 3 days after you submit (rule runs until 31 December 2027).
+- **Start window:** the training must begin within 90 calendar days of approval.
+- **Claim deadline:** within 6 months of the training's last day.
+- **Minimum length:** 4 hours of training a day.
 
-> **This article is for:** HR managers, finance leads, L&D managers, and Malaysian business owners who have seen "HRDCorp claimable" on a brochure and want to know exactly what it means in 2026. Always confirm details on the [HRDCorp e-TRiS portal](https://www.hrdcorp.gov.my).
+## Why do so many companies leave their HRDC levy unused?
 
----
+Most HR teams aren't lazy. They're just unsure of the rules, and the rules keep moving.
 
-## 🏛️ WHAT IS HRDCORP?
+The scheme used to be called SBL Khas. In 2021 HRD Corp made two big changes. From 1 March 2021, every employer with 10 or more Malaysian staff in the listed industries had to register. Many SMEs joined for the first time. From 1 April 2021, only courses registered with HRD Corp could be claimed.
 
-```
-╔═══════════════════════════════════════════════════╗
-║  HRDCorp = Human Resource Development Corporation ║
-║  • Malaysian gov agency under Ministry of HR      ║
-║  • Collects 1% training levy from employers       ║
-║  • Reimburses approved training costs             ║
-║  • Renamed from HRDF in 2019                      ║
-╚═══════════════════════════════════════════════════╝
-```
+Then the timing rules changed again. Since 15 June 2026, in-house training can only start 14 days after HR applies.
 
-**WHO MUST REGISTER?**
+So the levy builds up, HR waits for the right moment, and nothing gets booked. It's like a gym membership you keep paying for but never use.
 
-| Trigger | Manufacturing | Services & others |
-|---|---|---|
-| Paid-up capital | RM 2.5M+ | **RM 500K+** |
-| OR Malaysian employees | 75+ | **10+** ⚡ |
+## How does an HRDC claimable course work?
 
-⚡ The **10-employee rule** is the most common SME trigger.
+### 1. Can your company use it?
 
-**Levy formula:** `1% × monthly wages of Malaysian employees` → sits in your company HRDCorp account.
+- You must be a registered HRD Corp employer.
+- You can't apply if you owe levy or levy interest.
+- Your levy balance must cover the course fee.
+- Check all three in e-TRiS, HRD Corp's online portal, before you plan anything.
 
----
+### 2. How do you know a course is really claimable?
 
-## ✅ THE 3 CONDITIONS FOR A CLAIMABLE AI COURSE
+- It must be run by an HRD Corp registered training provider.
+- The course itself must be registered with HRD Corp. Ask for its programme number.
+- The trainer needs an HRD Corp Train-the-Trainer (TTT) certificate or exemption.
+- The course title on your application must match the approved title exactly.
 
-```
-┌─ 1. TRAINER ───────────────────────────────────┐
-│  ✅ Must be HRDCorp-registered                  │
-│  🔍 Look for the HRDC AT credential            │
-└─────────────────────────────────────────────────┘
-┌─ 2. CATEGORY ──────────────────────────────────┐
-│  ✅ Course must sit in a claimable category     │
-│  📂 Usually "Soft Skills" or "Digital Skills"   │
-└─────────────────────────────────────────────────┘
-┌─ 3. DELIVERY ──────────────────────────────────┐
-│  ✅ 4+ hour duration                           │
-│  🏢 In-person OR 💻 live online (with logs)    │
-│  ❌ Pre-recorded video = NOT claimable          │
-└─────────────────────────────────────────────────┘
-```
+### 3. What are the steps to claim?
 
-> 💡 **Before you sign anything** — ask the trainer for two pieces of evidence: their **HRDC AT number** and the **course code** in HRDCorp's registered course list. If they can't produce both, the course is not claimable.
+1. **Check your balance** in e-TRiS.
+2. **Agree the details** with the trainer: date, group size and outline. Ask for the quotation, course schedule and trainer profile.
+3. **Submit the grant application** in e-TRiS with those three documents, before the training date.
+4. **Wait, then train.** In-house training can start 14 days after you submit; public training, 3 days after. It must start within 90 days. Keep attendance records for every person.
+5. **Claim within 6 months.** The training provider claims the course fee from HRD Corp. You claim any allowances, such as meals or travel.
 
----
+### 4. What else can you claim besides the course fee?
 
-## 🚀 THE 5-STEP CLAIM FLOW
+- Meal and daily allowances.
+- Consumable training materials.
+- Venue or hotel package.
+- Airfare or transport.
+- The exact limits are in HRD Corp's [Allowable Cost Matrix](https://hrdcorp.gov.my/employer-guidelines#ACM).
 
-```
-  ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐
-  │  STEP 1  │▶▶▶│  STEP 2  │▶▶▶│  STEP 3  │▶▶▶│  STEP 4  │▶▶▶│  STEP 5  │
-  │  Check   │   │   Pick   │   │  Lodge   │   │   Run    │   │   File   │
-  │ balance  │   │ trainer  │   │ in e-TRiS│   │ training │   │  claim   │
-  └──────────┘   └──────────┘   └──────────┘   └──────────┘   └──────────┘
-      💰             🎓              📋              📸              💸
-    e-TRiS         HRDC AT        ≥ 7 days        Sign-in        < 6 months
-    login          verified       before           logs         to 30-45 days
-                                                                    payout
-```
+### 5. What gets a claim stuck?
 
-| Step | What you do | Time it takes |
-|---|---|---|
-| **1. Check balance** | Log in to [e-TRiS](https://www.hrdcorp.gov.my) → see your available training fund | 5 minutes |
-| **2. Pick trainer** | Verify trainer (HRDC AT) + course on the registered list. E.g. Reese Tan's 5-hour *Mastering AI for Business* is registered. | 1 day |
-| **3. Lodge in e-TRiS** | Submit course title, dates, venue/link, participant list **≥ 7 working days before** training | Approval in 3–5 days |
-| **4. Run + document** | Sign-in sheet (or live-online join/logout logs) + invoice + payment proof + Certificate of Completion per participant | 1 day of training |
-| **5. File claim** | Submit all docs in e-TRiS within **6 months** of training date | 💸 Paid in 30–45 working days |
+- Starting the training before the 14-day or 3-day wait is up.
+- A course title that doesn't match the approved one.
+- Levy arrears, or not enough balance.
+- Missing attendance records.
+- Filing after the 6-month deadline.
 
----
+## Isn't HRDC too much paperwork for a one-day AI course?
 
-## 💰 HOW MUCH CAN YOUR COMPANY RECOVER?
+It looks heavy from the outside. It isn't once you know what's needed.
 
-| Workshop type | Typical cost | Reimbursement | Time to pay |
-|---|---|---|---|
-| 🏢 In-house 5-hr | Quoted per group | 80 – 100% | 30–45 days |
-| 🎓 Open-enrolment 5-hr (1 pax) | RM 338 / seat | 80 – 100% | 30–45 days |
-| 🏘️ Real estate vertical + LPPEH CPD | RM 338 / seat | 80 – 100% | 30–45 days |
+The grant needs three documents: a quotation, a course schedule and a trainer profile. A good trainer sends all three in one email. Your HR team submits them and keeps the attendance sheet on the day. That's it.
 
-> 💡 **Check your exact cap** → log in to e-TRiS or call the HRDCorp employer service desk.
+The real cost is not the paperwork. It's the levy you don't use, and a team still doing by hand what AI can do in minutes.
 
----
+## What should you do next?
 
-## ❌ TOP 5 REASONS CLAIMS GET REJECTED (AND HOW TO DODGE THEM)
+- ✅ **Log in to e-TRiS this week** and check your balance.
+- 📅 **Count back from your training date.** In-house needs 14 days, public needs 3.
+- 🔍 **Ask any trainer for their programme number** before you sign.
+- 📁 **Keep attendance records** and diary the 6-month claim deadline.
 
-| # | ❌ Why it gets rejected | ✅ How to avoid it |
-|---|---|---|
-| 1 | Incomplete attendance signatures | Print names clearly, double-check dates |
-| 2 | Course not pre-approved in e-TRiS | Lodge **≥ 7 working days** before training |
-| 3 | Wrong claim category | Trainer files under correct sub-category |
-| 4 | Late submission (> 6 months) | Calendar reminder for the filing deadline |
-| 5 | Trainer not HRDCorp-registered | Verify **HRDC AT number** BEFORE booking |
+Planning AI training for your team? Reese Tan runs hands-on, in-house AI workshops for Malaysian teams, in English or Mandarin, using free tools only. Minimum 10 people, half or full day. [See corporate AI training →](/corporate-ai-training)
 
-> A good HRDCorp-registered trainer will help you avoid all 5 of these. Ask before you pay any deposit.
+Only a few people? Join a public Mastering AI class instead. [See the public course →](/training)
 
----
+## FAQ
 
-## 🎯 HOW REESE TAN MAKES HRDCORP AI TRAINING SIMPLE
+**What does HRDC claimable mean?**
+It means the course is registered with HRD Corp. A registered employer can pay for it from its HRD Corp levy, and HRD Corp pays the training provider directly.
 
-```
-┌──────────────────────────────────────────────────┐
-│  👩‍🏫  REESE TAN — HRDC-ACCREDITED AI TRAINER     │
-├──────────────────────────────────────────────────┤
-│  📚  5-hour hands-on AI workshop                 │
-│  💰  Fully HRDCorp-claimable                     │
-│  ✅  LPPEH-approved (5 CPD hours)                │
-│  📋  Handles ALL e-TRiS paperwork for you        │
-│  ⏱️   Your HR team only signs off                │
-│  🎯  Teams typically save 10+ hours / week       │
-└──────────────────────────────────────────────────┘
-```
+**Is HRDC the same as HRDF and HRD Corp?**
+Yes. HRDF is the old name, and people still use it. The official name today is HRD Corp.
 
-**▶ NEXT STEPS**
+**What is SBL Khas?**
+SBL Khas is the old name of the HRD Corp Claimable Courses scheme. The rules on this page are for the current scheme.
 
-| What | Where |
-|---|---|
-| 📖 Read the full SME AI training guide | [AI Training for SMEs in Malaysia](/insights/ai-training-malaysia-smes-guide) |
-| 🛠️ See what a 5-hour session actually covers | [Services & training format](/corporate-ai-training) |
-| 📸 Browse past cohorts & outcomes | [Past training gallery](/#past-training) |
-| 📞 Book a free 15-min call | [Contact & booking](/#contact) |
+**How many days before training must we apply?**
+For in-house training, 14 days before. For public training, 3 days before (until 31 December 2027).
 
----
+**Do we pay the trainer first and claim it back later?**
+No. Under HRD Corp Claimable Courses, HRD Corp pays the course fee straight from your levy balance. You only claim allowances such as meals or travel.
 
-## ❓ FAQ — QUICK ANSWERS
+**Is AI training HRDC claimable?**
+Yes, if the training provider and the course are both registered with HRD Corp, and the course runs at least 4 hours a day.
 
-**Q1. Is AI training claimable under HRDCorp in 2026?**
-✅ **Yes** — if the trainer is HRDCorp-registered, the course sits in Soft Skills or Digital Skills, and it's pre-approved in e-TRiS.
+*Sources: [HRD Corp Claimable Courses](https://hrdcorp.gov.my/hrdcorp-claimable-courses), [HRD Corp Claimable Courses FAQ](https://hrdcorp.gov.my/wp-content/uploads/2021/10/FAQ-HRD-Corp-Claimable-Courses-Scheme-reviewed.pdf) and [Expansion of the PSMB Act 2001](https://hrdcorp.gov.my/expansion-of-psmb-act-2001/), read 29 November 2026. Rules change, so always confirm on HRD Corp's site before you apply.*
 
-**Q2. How long until I get paid?**
-⏱️ **30–45 working days** for clean claims. 60+ days if anything is missing or wrong.
-
-**Q3. Do I have to use a specific trainer?**
-🎓 **No** — any HRDCorp-registered trainer works. Always ask for the **HRDC AT number** and the course code before booking.
-
-**Q4. Can I claim for online AI training?**
-💻 **Yes** — live interactive online sessions with attendance logs are claimable. Pure pre-recorded video courses are usually not.
-
-**Q5. What if my claim gets rejected?**
-🔄 **Resubmit** within the 6-month window after fixing the rejection reason (usually signature, timing, or category). A good HRDCorp-registered trainer will help you for free.
-
-**Q6. Does HRDCorp cover AI training for real estate agents?**
-🏘️ **Yes** — the same HRDCorp process applies, and an LPPEH-approved course gives attending agents **5 LPPEH CPD hours** on top of the claimable fee.
-
----
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is AI training claimable under HRDCorp in 2026?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. AI productivity, AI-for-business, and AI tools training delivered by an HRDCorp-registered trainer in a Soft Skills or Digital Skills sub-category is reimbursable through your company's 1% levy account. The course must be pre-approved in e-TRiS before the training date."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How long does an HRDCorp claim take to be paid?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Clean claims — complete attendance, valid invoice, and correct category — are typically processed and paid within 30 to 45 working days of submission. Claims with missing documents or late filings can take 60+ working days or be rejected entirely."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I have to use a specific trainer?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You can use any HRDCorp-registered trainer, but the trainer and the specific course must both appear on the registered list. Always ask for the trainer's HRDC AT number and the course code before booking. Both are verifiable on the HRDCorp portal."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I claim for online AI training?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, if the trainer is HRDCorp-registered, the course is in a claimable category, and the training meets the minimum duration. Live, interactive online sessions with attendance logs are claimable; pre-recorded video courses are usually not."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens if my HRDCorp claim gets rejected?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You can resubmit within the 6-month window after fixing the rejection reason — usually a missing signature, late filing, or wrong category. A good HRDCorp-registered trainer will help you with the resubmission at no extra cost."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does HRDCorp cover AI training for real estate agents?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The same HRDCorp claim process applies, and a course that is also LPPEH-approved gives attending agents 5 LPPEH CPD Hours on top of the HRDCorp-claimable fee."
-      }
-    }
-  ]
-}
-</script>
+Your levy is already paid. The only question is whether your team gets anything back for it.
