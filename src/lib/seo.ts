@@ -130,7 +130,7 @@ export function personSchema() {
         url: SITE_URL,
         telephone: '+60163356790',
         image: getOgImage(),
-        priceRange: 'RM338 – RM12,000', // RM338 public seat; up to RM12,000 for an in-house workshop
+        priceRange: 'From RM338', // RM338 public seat; in-house workshops are quoted per group
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Level 13, Block A, Menara Prima, Jalan PJU 1/37, Dataran Prima',

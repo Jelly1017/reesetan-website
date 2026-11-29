@@ -42,7 +42,7 @@ const en: Record<ServiceKey, ServiceCopy> = {
       { label: 'Format', value: 'In-house, half day or full day' },
       { label: 'Group size', value: 'Minimum 10 participants' },
       { label: 'Language', value: 'English or Mandarin' },
-      { label: 'Typical fee', value: 'RM 6,000–RM 12,000 for a 5-hour workshop, up to 20 people' },
+      { label: 'Fee', value: 'Quoted per group: contact us for a quote' },
       { label: 'Funding', value: 'HRD Corp claimable' },
       { label: 'Tools', value: 'Free tools only: Gemini, NotebookLM, Canva AI, Gamma' },
     ],
@@ -103,7 +103,7 @@ const en: Record<ServiceKey, ServiceCopy> = {
     ],
     faqs: [
       { q: 'Is this corporate AI training HRD Corp claimable?', a: 'Yes. Reese Tan is an HRDC Accredited Trainer and the workshop is HRD Corp claimable. HRD Corp registered companies can typically claim back 80–100% of the fee after filing a clean claim.' },
-      { q: 'How much does in-house AI training cost?', a: 'A typical 5-hour in-house workshop for up to 20 participants costs RM 6,000–RM 12,000. The exact fee depends on group size, length and how much the content is tailored to your team.' },
+      { q: 'How much does in-house AI training cost?', a: 'In-house workshops are quoted per group. The fee depends on group size, length and how much the content is tailored to your team, so contact us for a quote.' },
       { q: 'What is the minimum group size?', a: 'The minimum is 10 participants. Sessions run as a half day or a full day, at your office.' },
       { q: 'Can the training be in Chinese?', a: 'Yes. Reese teaches in English or Mandarin, so you can pick the language that suits your team.' },
       { q: 'Does my team need paid AI tools?', a: 'No. The training uses free tools only, such as Gemini, NotebookLM, Canva AI and Gamma. Participants just bring a laptop or phone.' },
@@ -274,7 +274,7 @@ const zh: Record<ServiceKey, ServiceCopy> = {
       { label: '形式', value: '企业内训,半天或全天' },
       { label: '人数', value: '最少 10 人' },
       { label: '语言', value: '中文或英文' },
-      { label: '参考费用', value: '5 小时内训(最多 20 人)RM 6,000–RM 12,000' },
+      { label: '费用', value: '按团队报价,欢迎联系索取' },
       { label: '资助', value: 'HRD Corp 可报销' },
       { label: '工具', value: '全部免费工具:Gemini、NotebookLM、Canva AI、Gamma' },
     ],
@@ -335,7 +335,7 @@ const zh: Record<ServiceKey, ServiceCopy> = {
     ],
     faqs: [
       { q: '这个企业 AI 培训可以 HRD Corp 报销吗?', a: '可以。Reese Tan 是 HRDC 认证培训师,工作坊可向 HRD Corp 报销。已注册 HRD Corp 的公司提交完整申请后,通常可拿回 80–100% 费用。' },
-      { q: '企业内训 AI 课程多少钱?', a: '5 小时企业内训(最多 20 人)一般为 RM 6,000–RM 12,000,具体视人数、时长和定制程度而定。' },
+      { q: '企业内训 AI 课程多少钱?', a: '企业内训按团队报价,视人数、时长和定制程度而定,欢迎联系索取报价。' },
       { q: '最少要多少人?', a: '最少 10 人。可在您公司进行半天或全天培训。' },
       { q: '可以用中文上课吗?', a: '可以。Reese 可用中文或英文授课。' },
       { q: '团队需要付费 AI 工具吗?', a: '不需要。课程只用免费工具,如 Gemini、NotebookLM、Canva AI 和 Gamma。带笔记本电脑或手机即可。' },
@@ -494,8 +494,6 @@ const zh: Record<ServiceKey, ServiceCopy> = {
 };
 
 // [CHECK] Not used on the pages because the site gives conflicting or no figures:
-//   - In-house fee: homepage FAQ, HRDCorp article and these pages say RM 6,000–12,000
-//     for a 5-hour workshop (up to 20 pax); the SME guide says RM 4,000–8,000 for a half day.
 //   - Next public session date and venue.
 //   - Google review count and a link to the Google Business Profile.
 

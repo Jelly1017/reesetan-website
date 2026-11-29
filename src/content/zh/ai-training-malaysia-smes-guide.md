@@ -115,7 +115,7 @@ canonical: https://www.reesetan.com/zh/insights/ai-training-malaysia-smes-guide
 
 ### 在马来西亚,中小企业 AI 培训多少钱?
 
-公开工作坊个人报名,5 小时 HRD Corp 可报销项目,收费 **RM 338/人**。内训企业项目(10 人起)按场次报价,半天定制场典型落在 **RM 4,000–RM 8,000** 区间。注册了 HRD Corp 的公司可以用培训 levy 报销大部分或全部费用。
+公开工作坊个人报名,5 小时 HRD Corp 可报销项目,收费 **RM 338/人**。内训企业项目(10 人起)按场次报价,欢迎联系索取报价。注册了 HRD Corp 的公司可以用培训 levy 报销大部分或全部费用。
 
 ### 完全不懂技术的中小企业主,5 小时内真的能学会 AI 吗?
 
