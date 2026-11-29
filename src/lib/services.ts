@@ -1,0 +1,505 @@
+// src/lib/services.ts
+// Copy for the three service landing pages, in English and Chinese.
+// Every fact here is already stated elsewhere on the site (homepage, FAQ,
+// Course schema or the HRDCorp / real-estate articles). Anything we could not
+// confirm is left out of the page and marked [CHECK] in a comment instead.
+
+import type { Locale } from './i18n';
+
+export type ServiceKey = 'corporate' | 'property' | 'course';
+
+export interface ServiceFaq { q: string; a: string }
+export interface ServiceBlock { heading: string; intro?: string; items?: string[]; ordered?: boolean }
+export interface ServiceLink { label: string; href: string }
+
+export interface ServiceCopy {
+  path: string;              // locale-less path, e.g. "/training"
+  title: string;             // <title> (" · Reese Tan" is added by pageMeta)
+  description: string;       // meta description, ~150 chars
+  eyebrow: string;
+  h1: string;
+  lead: string;              // 2–3 sentences: the quotable direct answer
+  badges: string[];
+  facts: Array<{ label: string; value: string }>;
+  blocks: ServiceBlock[];
+  faqs: ServiceFaq[];
+  related: ServiceLink[];    // internal links to articles and sister pages
+  breadcrumb: string;
+}
+
+const WA = 'https://wa.me/60163356790';
+
+const en: Record<ServiceKey, ServiceCopy> = {
+  corporate: {
+    path: '/corporate-ai-training',
+    title: 'Corporate AI Training Malaysia, HRDC Claimable | Reese Tan',
+    description: 'Hands-on, in-house AI training for Malaysian SME and corporate teams. HRDC accredited trainer, HRD Corp claimable, in English or Chinese. Min 10 pax.',
+    eyebrow: 'SME & Corporate Training',
+    h1: 'Corporate AI Training in Malaysia, HRDC Claimable',
+    lead: 'A hands-on AI workshop run at your office, for your team, on your real work. Reese Tan is an HRDC Accredited Trainer, so HRD Corp registered companies can claim the fee. Teams leave with prompts, an AI assistant and a 5-task action plan they use the next day.',
+    badges: ['HRD Corp Claimable', 'HRDC Accredited', 'Min 10 pax', 'Half / Full day', 'EN / 中文'],
+    facts: [
+      { label: 'Format', value: 'In-house, half day or full day' },
+      { label: 'Group size', value: 'Minimum 10 participants' },
+      { label: 'Language', value: 'English or Mandarin' },
+      { label: 'Fee', value: 'Quoted per group: contact us for a quote' },
+      { label: 'Funding', value: 'HRD Corp claimable' },
+      { label: 'Tools', value: 'Free tools only: Gemini, NotebookLM, Canva AI, Gamma' },
+    ],
+    blocks: [
+      {
+        heading: 'Who is this training for?',
+        items: [
+          'SME owners who want their team to do more with the same headcount.',
+          'HR and L&D managers looking for an HRD Corp claimable AI course.',
+          'Marketing, sales and admin teams who spend hours on writing, research and reports.',
+          'Teams with no tech background. If you can use WhatsApp, you can do this.',
+        ],
+      },
+      {
+        heading: 'What will your team learn?',
+        intro: 'The workshop follows the Mastering AI programme, adapted to your industry and daily tasks.',
+        ordered: true,
+        items: [
+          'AI foundations and mindset: how AI tools actually work.',
+          'AI prompting basics: the RTOF formula, plus 10 ready-made prompts for your work.',
+          'Smart prompting: research competitors, trends and customers in minutes.',
+          'AI workflow set-up: pick 5 daily tasks you will never do by hand again.',
+          'Canva + AI design: graphics, social posts and ad visuals without a designer.',
+          'AI agents and skills: build an assistant that knows your work and brand voice.',
+        ],
+      },
+      {
+        heading: 'What does your team walk out with?',
+        items: [
+          '10 copy-paste AI prompt templates for daily work tasks.',
+          'A personal AI assistant (Gemini Gem), set up and tested.',
+          'A Canva visual template ready to reuse.',
+          'A Gamma presentation built from your own content.',
+          'A written 5-task AI action plan for the week ahead.',
+          'A certificate of completion for every participant.',
+        ],
+      },
+      {
+        heading: 'How does the HRD Corp claim work?',
+        intro: 'If your company pays the HRD Corp levy, you can usually claim back most or all of the fee. Reese handles the e-TRiS paperwork; your HR team signs off.',
+        ordered: true,
+        items: [
+          'Check your HRD Corp balance in e-TRiS.',
+          'Agree the date, group size and outline with Reese.',
+          'Your HR team submits the grant application before the training date.',
+          'Run the training, with attendance records for every participant.',
+          'File the claim with the invoice and attendance documents.',
+        ],
+      },
+      {
+        heading: 'Does it work?',
+        items: [
+          '500+ professionals trained across SMEs, corporate teams, real estate agencies and marketing departments.',
+          'One SME marketing team cut content creation time by 70% within 30 days of training, with the same output quality.',
+          'Rated 4.8/5 on Google Reviews.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Is this corporate AI training HRD Corp claimable?', a: 'Yes. Reese Tan is an HRDC Accredited Trainer and the workshop is HRD Corp claimable. HRD Corp registered companies can typically claim back 80–100% of the fee after filing a clean claim.' },
+      { q: 'How much does in-house AI training cost?', a: 'In-house workshops are quoted per group. The fee depends on group size, length and how much the content is tailored to your team, so contact us for a quote.' },
+      { q: 'What is the minimum group size?', a: 'The minimum is 10 participants. Sessions run as a half day or a full day, at your office.' },
+      { q: 'Can the training be in Chinese?', a: 'Yes. Reese teaches in English or Mandarin, so you can pick the language that suits your team.' },
+      { q: 'Does my team need paid AI tools?', a: 'No. The training uses free tools only, such as Gemini, NotebookLM, Canva AI and Gamma. Participants just bring a laptop or phone.' },
+    ],
+    related: [
+      { label: 'How to claim HRDCorp for AI training', href: '/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026' },
+      { label: 'AI training for SMEs in Malaysia: the practical guide', href: '/insights/ai-training-malaysia-smes-guide' },
+      { label: 'Why teams stop using AI, and how to stop it', href: '/insights/why-teams-stop-using-ai-malaysia' },
+      { label: '10 AI use cases for Malaysian office workers', href: '/insights/10-ai-use-cases-malaysian-office-workers' },
+      { label: 'The Mastering AI course outline', href: '/training' },
+    ],
+    breadcrumb: 'Corporate AI Training',
+  },
+
+  property: {
+    path: '/ai-training-real-estate-agents',
+    title: 'AI Course for Real Estate Agents, LPPEH CPD | Reese Tan',
+    description: 'Hands-on AI course for Malaysian property agents, negotiators and valuers. LPPEH approved for 5 CPD hours and HRD Corp claimable. Free tools only.',
+    eyebrow: 'For Property Professionals',
+    h1: 'AI Training for Real Estate Agents in Malaysia (LPPEH 5 CPD Hours)',
+    lead: 'A 5-hour, hands-on AI course for property agents, negotiators, property managers and valuers. It is LPPEH approved for 5 CPD hours and HRD Corp claimable, so you renew your CPD and your agency can claim the fee. You leave with AI workflows for listings, leads and content.',
+    badges: ['LPPEH 5 CPD Hours', 'HRD Corp Claimable', '5 hours', 'EN / 中文'],
+    facts: [
+      { label: 'CPD', value: 'LPPEH approved, 5 CPD hours' },
+      { label: 'Funding', value: 'HRD Corp claimable for your agency' },
+      { label: 'Length', value: '5 hours, hands-on' },
+      { label: 'Language', value: 'English or Mandarin' },
+      { label: 'Public seat', value: 'RM 338 per person' },
+      { label: 'Venue', value: 'Hartamas Training Centre, Menara Prima, Petaling Jaya, or in-house at your agency' },
+      { label: 'Tools', value: 'Free tools only: Gemini, NotebookLM, Canva AI, Gamma, CapCut' },
+    ],
+    blocks: [
+      {
+        heading: 'Who is this course for?',
+        items: [
+          'Real estate agents and negotiators who want more listings and faster replies.',
+          'Agency principals who want their team on the same AI workflow.',
+          'Property managers and valuers who spend hours on reports and emails.',
+          'Agents who need CPD hours for their annual renewal.',
+        ],
+      },
+      {
+        heading: 'What will you be able to do?',
+        items: [
+          'Write property descriptions for PropertyGuru and iProperty in minutes.',
+          'Qualify WhatsApp leads with AI, so you call the serious buyers first.',
+          'Turn one recording session into a month of short videos.',
+          'Create listing graphics and social posts with Canva AI, no designer needed.',
+          'Research an area, a project or a market trend in seconds with Gemini and NotebookLM.',
+          'Build a personal AI assistant that writes in your own voice.',
+        ],
+      },
+      {
+        heading: 'How do the CPD hours and HRD Corp claim work together?',
+        intro: 'The course is both LPPEH approved and HRD Corp claimable. You record 5 CPD hours on your renewal, and your agency claims the fee from its HRD Corp levy. Past attendees used one day to tick their CPD box and get a tool they use every day.',
+      },
+      {
+        heading: 'Which property workshops have run before?',
+        items: [
+          'AI for Real Estate, Hartamas, August 2025.',
+          'Real Estate AI Tools, Hartamas, May 2025.',
+          'Sales Funnel Workshop, Petaling Jaya, January 2025.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Is this AI course approved for LPPEH CPD hours?', a: 'Yes. The course is LPPEH approved for 5 CPD hours, recorded on your renewal.' },
+      { q: 'How much does the course cost?', a: 'A seat at a public session costs RM 338 per person. In-house sessions for your agency are quoted separately.' },
+      { q: 'Can my agency claim the fee from HRD Corp?', a: 'Yes. The course is HRD Corp claimable, so an agency registered with HRD Corp can claim the fee while you earn your CPD hours.' },
+      { q: 'Do I need to be good with technology?', a: 'No. The course is designed for people with no tech background. Bring a laptop or phone; every tool is free.' },
+      { q: 'Can you run it in-house for my agency?', a: 'Yes. In-house sessions need a minimum of 10 participants and can run as a half day or full day, in English or Mandarin.' },
+      { q: 'Which AI tools will I learn?', a: 'Free tools such as Gemini, NotebookLM, Canva AI, Gamma, CapCut and ChatGPT, applied to listings, leads and content.' },
+    ],
+    related: [
+      { label: 'AI for real estate professionals in Malaysia: 2026 guide', href: '/insights/ai-for-real-estate-professionals-malaysia-2026' },
+      { label: '7 free AI tools every Malaysian real estate agent needs', href: '/insights/7-free-ai-tools-malaysian-real-estate-agents-2026' },
+      { label: 'How to write AI property descriptions that rank on PropertyGuru and iProperty', href: '/insights/ai-property-descriptions-propertyguru-iproperty-2026' },
+      { label: 'AI WhatsApp lead qualification for real estate agents', href: '/insights/ai-whatsapp-lead-qualification-malaysian-real-estate-2026' },
+      { label: 'AI video editing for property agents with Codex and ChatCut', href: '/insights/ai-video-editing-property-agents-codex-chatcut' },
+      { label: 'Codex vs ChatGPT vs Gemini for real estate agents', href: '/insights/codex-vs-chatgpt-vs-gemini-malaysian-real-estate-2026' },
+    ],
+    breadcrumb: 'AI Training for Real Estate Agents',
+  },
+
+  course: {
+    path: '/training',
+    title: 'Mastering AI Course, 5 Hours, HRDC Claimable | Reese Tan',
+    description: 'Mastering AI: Smart Prompts, Sharp Writing, Solid Research. A 5-hour hands-on AI course with 6 modules and 5 deliverables. HRD Corp claimable, LPPEH 5 CPD hours.',
+    eyebrow: 'Flagship Programme',
+    h1: 'Mastering AI: Smart Prompts, Sharp Writing, Solid Research',
+    lead: 'Mastering AI is a 5-hour, hands-on AI course for working professionals. In one session you build real AI workflows with free tools, and leave with 5 finished deliverables. It is HRD Corp claimable and LPPEH approved for 5 CPD hours.',
+    badges: ['5 hours', 'HRD Corp Claimable', 'LPPEH 5 CPD Hours', 'EN / 中文', 'Laptop or phone'],
+    facts: [
+      { label: 'Length', value: '5 hours (half day), or a full day' },
+      { label: 'Modules', value: '6 hands-on modules' },
+      { label: 'Deliverables', value: '5, built in the room' },
+      { label: 'Language', value: 'English or Mandarin' },
+      { label: 'Venue', value: 'Hartamas Training Centre, Menara Prima, Petaling Jaya, or in-house' },
+      { label: 'Public seat', value: 'RM 338 per person' },
+      { label: 'Certificate', value: 'Completion certificate for every participant' },
+    ],
+    blocks: [
+      {
+        heading: 'What are the 6 modules?',
+        ordered: true,
+        items: [
+          'AI Foundations & Mindset: understand how AI tools actually work.',
+          'AI Prompting Basics: learn the RTOF formula and leave with 10 ready-made prompts.',
+          'Smart Prompting Techniques: research competitors, trends and customers faster.',
+          'AI Workflow Setup: pick 5 daily tasks you will never do by hand again.',
+          'Canva + AI Design: graphics, social posts and ad visuals without a designer.',
+          'AI Agents & Skills: build an AI assistant that remembers how you work.',
+        ],
+      },
+      {
+        heading: 'What do you take home?',
+        ordered: true,
+        items: [
+          '10 copy-paste AI prompt templates for daily work tasks.',
+          'A personal AI assistant (Gemini Gem), set up and tested.',
+          'A Canva visual template ready to reuse for your business.',
+          'A Gamma presentation built from your own content.',
+          'A written 5-task AI action plan for the week ahead.',
+        ],
+      },
+      {
+        heading: 'Who teaches it?',
+        intro: 'Reese Tan, an HRDC Accredited Trainer with 15+ years in SME growth, corporate marketing, digital advertising and content strategy. Reese is a full-time marketer, not a tech consultant, and has trained 500+ professionals.',
+      },
+      {
+        heading: 'How can you join?',
+        items: [
+          'In-house for your company: minimum 10 participants, HRD Corp claimable.',
+          'For property agencies: the same course with 5 LPPEH CPD hours.',
+          'Public sessions at Hartamas Training Centre, Petaling Jaya: RM 338 per person. WhatsApp Reese for the next date.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'How long is the Mastering AI course?', a: 'The core course is 5 hours, run as a half day. It can also run as a full day for in-house groups.' },
+      { q: 'Is the Mastering AI course HRD Corp claimable?', a: 'Yes. It is HRD Corp claimable, and it is LPPEH approved for 5 CPD hours for property professionals.' },
+      { q: 'Do I need any paid AI subscriptions?', a: 'No. Every exercise uses free tools such as Gemini, NotebookLM, Canva AI and Gamma. Bring a laptop or phone.' },
+      { q: 'Is the course taught in Chinese?', a: 'It is available in English or Mandarin.' },
+      { q: 'How much is a public seat on the Mastering AI course?', a: 'A seat at a public session costs RM 338 per person. In-house workshops for your team are quoted separately.' },
+      { q: 'Will I get a certificate?', a: 'Yes. Every participant receives a certificate of completion and a personal AI action plan.' },
+    ],
+    related: [
+      { label: 'Corporate AI training for your team', href: '/corporate-ai-training' },
+      { label: 'AI training for real estate agents (LPPEH CPD)', href: '/ai-training-real-estate-agents' },
+      { label: 'How to claim HRDCorp for AI training', href: '/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026' },
+      { label: '10 AI use cases for Malaysian office workers', href: '/insights/10-ai-use-cases-malaysian-office-workers' },
+      { label: 'I let AI plan my Penang trip', href: '/insights/i-let-ai-plan-my-penang-trip' },
+    ],
+    breadcrumb: 'Mastering AI Course',
+  },
+};
+
+const zh: Record<ServiceKey, ServiceCopy> = {
+  corporate: {
+    path: '/corporate-ai-training',
+    title: '马来西亚企业 AI 培训,HRDC 可报销 | Reese Tan',
+    description: '为马来西亚中小企业和企业团队提供实操 AI 内训。HRDC 认证培训师,HRD Corp 可报销,中文或英文授课,10 人起。',
+    eyebrow: '中小企业 & 企业培训',
+    h1: '马来西亚企业 AI 培训(HRDC 可报销)',
+    lead: '在您的公司、为您的团队、用您真实的工作内容进行的实操 AI 工作坊。Reese Tan 是 HRDC 认证培训师,已注册 HRD Corp 的公司可以报销费用。学员带走提示模板、AI 助手和 5 任务行动计划,第二天就能用。',
+    badges: ['HRD Corp 可报销', 'HRDC 认证', '10 人起', '半天 / 全天', 'EN / 中文'],
+    facts: [
+      { label: '形式', value: '企业内训,半天或全天' },
+      { label: '人数', value: '最少 10 人' },
+      { label: '语言', value: '中文或英文' },
+      { label: '费用', value: '按团队报价,欢迎联系索取' },
+      { label: '资助', value: 'HRD Corp 可报销' },
+      { label: '工具', value: '全部免费工具:Gemini、NotebookLM、Canva AI、Gamma' },
+    ],
+    blocks: [
+      {
+        heading: '这个培训适合谁?',
+        items: [
+          '想让团队用同样人手做更多事的中小企业老板。',
+          '在找 HRD Corp 可报销 AI 课程的 HR 和培训经理。',
+          '每天花大量时间写文案、做研究、写报告的营销、销售和行政团队。',
+          '没有技术背景的团队。会用 WhatsApp,就学得会。',
+        ],
+      },
+      {
+        heading: '团队会学到什么?',
+        intro: '工作坊以 Mastering AI 课程为基础,按您的行业和日常任务调整。',
+        ordered: true,
+        items: [
+          'AI 基础与思维:理解 AI 工具真正的工作原理。',
+          'AI 提示基础:RTOF 公式,加上 10 个现成提示词。',
+          '智能提示技巧:几分钟内研究竞品、趋势和客户。',
+          'AI 工作流搭建:挑出 5 个不再手动做的日常任务。',
+          'Canva + AI 设计:无需设计师也能做图、社交帖和广告视觉。',
+          'AI 智能体与技能:搭建懂您工作和品牌语气的 AI 助手。',
+        ],
+      },
+      {
+        heading: '团队会带走什么?',
+        items: [
+          '10 个日常任务的复制即用 AI 提示模板。',
+          '一个搭建并测试好的个人 AI 助手(Gemini Gem)。',
+          '一个可重复使用的 Canva 视觉模板。',
+          '一份用自己内容搭建的 Gamma 演示。',
+          '一份下周的 5 任务 AI 行动计划。',
+          '每位学员一份完成证书。',
+        ],
+      },
+      {
+        heading: 'HRD Corp 报销怎么做?',
+        intro: '如果公司有缴交 HRD Corp 税,通常可以拿回大部分甚至全部费用。e-TRiS 文件由 Reese 处理,HR 只需签批。',
+        ordered: true,
+        items: [
+          '在 e-TRiS 查看公司的 HRD Corp 余额。',
+          '和 Reese 确认日期、人数和课程大纲。',
+          'HR 在培训日期前提交资助申请。',
+          '进行培训,并保留每位学员的出席记录。',
+          '提交发票和出席文件,申请报销。',
+        ],
+      },
+      {
+        heading: '效果如何?',
+        items: [
+          '已培训 500+ 位来自中小企业、企业团队、房地产公司和营销部门的专业人士。',
+          '一个中小企业营销团队在培训后 30 天内把内容制作时间缩短 70%,质量不变。',
+          'Google 评价 4.8/5。',
+        ],
+      },
+    ],
+    faqs: [
+      { q: '这个企业 AI 培训可以 HRD Corp 报销吗?', a: '可以。Reese Tan 是 HRDC 认证培训师,工作坊可向 HRD Corp 报销。已注册 HRD Corp 的公司提交完整申请后,通常可拿回 80–100% 费用。' },
+      { q: '企业内训 AI 课程多少钱?', a: '企业内训按团队报价,视人数、时长和定制程度而定,欢迎联系索取报价。' },
+      { q: '最少要多少人?', a: '最少 10 人。可在您公司进行半天或全天培训。' },
+      { q: '可以用中文上课吗?', a: '可以。Reese 可用中文或英文授课。' },
+      { q: '团队需要付费 AI 工具吗?', a: '不需要。课程只用免费工具,如 Gemini、NotebookLM、Canva AI 和 Gamma。带笔记本电脑或手机即可。' },
+    ],
+    related: [
+      { label: '如何为 AI 培训申请 HRDCorp 报销', href: '/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026' },
+      { label: '马来西亚中小企业 AI 培训实战指南', href: '/insights/ai-training-malaysia-smes-guide' },
+      { label: '为什么团队用了 AI 又放弃', href: '/insights/why-teams-stop-using-ai-malaysia' },
+      { label: '马来西亚上班族的 10 个 AI 效率案例', href: '/insights/10-ai-use-cases-malaysian-office-workers' },
+      { label: 'Mastering AI 课程大纲', href: '/training' },
+    ],
+    breadcrumb: '企业 AI 培训',
+  },
+
+  property: {
+    path: '/ai-training-real-estate-agents',
+    title: '房地产经纪 AI 培训,LPPEH 5 CPD 学时 | Reese Tan',
+    description: '为马来西亚房地产经纪、物业经理和估价师设计的实操 AI 课程。LPPEH 认可 5 CPD 学时,HRD Corp 可报销,只用免费工具。',
+    eyebrow: '地产从业者专属',
+    h1: '马来西亚房地产经纪 AI 培训(LPPEH 5 CPD 学时)',
+    lead: '为房地产经纪、物业经理和估价师设计的 5 小时实操 AI 课程。课程获 LPPEH 认可 5 CPD 学时,并可向 HRD Corp 报销:您完成 CPD,公司报销费用。学完就有用于房源、客户和内容的 AI 工作流。',
+    badges: ['LPPEH 5 CPD 学时', 'HRD Corp 可报销', '5 小时', 'EN / 中文'],
+    facts: [
+      { label: 'CPD', value: 'LPPEH 认可,5 CPD 学时' },
+      { label: '资助', value: '公司可向 HRD Corp 报销' },
+      { label: '时长', value: '5 小时实操' },
+      { label: '语言', value: '中文或英文' },
+      { label: '公开班', value: '每人 RM 338' },
+      { label: '地点', value: '八打灵再也 Menara Prima 的 Hartamas 培训中心,或到公司内训' },
+      { label: '工具', value: '全部免费:Gemini、NotebookLM、Canva AI、Gamma、CapCut' },
+    ],
+    blocks: [
+      {
+        heading: '这门课适合谁?',
+        items: [
+          '想拿更多房源、更快回复客户的房地产经纪。',
+          '想让整个团队用同一套 AI 工作流的公司负责人。',
+          '每天花大量时间写报告和邮件的物业经理和估价师。',
+          '需要 CPD 学时完成年度续期的经纪。',
+        ],
+      },
+      {
+        heading: '学完您能做什么?',
+        items: [
+          '几分钟写好 PropertyGuru 和 iProperty 的房源描述。',
+          '用 AI 筛选 WhatsApp 客户,先打给认真的买家。',
+          '一次录制,做出一个月的短视频。',
+          '用 Canva AI 做房源图和社交帖,无需设计师。',
+          '用 Gemini 和 NotebookLM 几秒内研究地区、项目或市场趋势。',
+          '搭建一个用您自己语气写作的 AI 助手。',
+        ],
+      },
+      {
+        heading: 'CPD 学时和 HRD Corp 报销可以同时拿吗?',
+        intro: '可以。课程同时获 LPPEH 认可和 HRD Corp 可报销。您在续期记录上拿到 5 CPD 学时,公司用 HRD Corp 税报销费用。往届学员用一天时间完成 CPD,还带走每天都用的工具。',
+      },
+      {
+        heading: '以往办过哪些相关工作坊?',
+        items: [
+          'AI for Real Estate,Hartamas,2025 年 8 月。',
+          'Real Estate AI Tools,Hartamas,2025 年 5 月。',
+          'Sales Funnel Workshop(销售漏斗工作坊),八打灵再也,2025 年 1 月。',
+        ],
+      },
+    ],
+    faqs: [
+      { q: '这门 AI 课程有 LPPEH CPD 学时吗?', a: '有。课程获 LPPEH 认可,可记录 5 CPD 学时。' },
+      { q: '课程费用多少?', a: '公开班每人 RM 338。到公司内训另行报价。' },
+      { q: '公司可以向 HRD Corp 报销吗?', a: '可以。课程可向 HRD Corp 报销,已注册 HRD Corp 的公司可报销费用,您同时拿到 CPD 学时。' },
+      { q: '不擅长科技也能学吗?', a: '可以。课程专为没有技术背景的人设计。带笔记本电脑或手机即可,所有工具都免费。' },
+      { q: '可以到我们公司内训吗?', a: '可以。内训最少 10 人,可安排半天或全天,中文或英文授课。' },
+      { q: '会学哪些 AI 工具?', a: '免费工具如 Gemini、NotebookLM、Canva AI、Gamma、CapCut 和 ChatGPT,应用在房源、客户和内容上。' },
+    ],
+    related: [
+      { label: 'AI 房地产从业者指南(2026)', href: '/insights/ai-for-real-estate-professionals-malaysia-2026' },
+      { label: '马来西亚房地产经纪必备 7 个免费 AI 工具', href: '/insights/7-free-ai-tools-malaysian-real-estate-agents-2026' },
+      { label: '用 AI 写出 PropertyGuru 和 iProperty 排名靠前的房源描述', href: '/insights/ai-property-descriptions-propertyguru-iproperty-2026' },
+      { label: 'AI WhatsApp 客户筛选实战指南', href: '/insights/ai-whatsapp-lead-qualification-malaysian-real-estate-2026' },
+      { label: '房产经纪用 Codex × ChatCut 剪片', href: '/insights/ai-video-editing-property-agents-codex-chatcut' },
+      { label: 'Codex vs ChatGPT vs Gemini:房地产经纪该选哪个?', href: '/insights/codex-vs-chatgpt-vs-gemini-malaysian-real-estate-2026' },
+    ],
+    breadcrumb: '房地产经纪 AI 培训',
+  },
+
+  course: {
+    path: '/training',
+    title: 'Mastering AI 课程,5 小时 HRDC 可报销 | Reese Tan',
+    description: '掌握 AI:聪明的提示、锋利的写作、扎实的研究。5 小时实操 AI 课程,6 个模块、5 项成果。HRD Corp 可报销,LPPEH 5 CPD 学时。',
+    eyebrow: '旗舰课程',
+    h1: '掌握 AI:聪明的提示、锋利的写作、扎实的研究',
+    lead: 'Mastering AI 是为职场人士设计的 5 小时实操 AI 课程。一次课用免费工具搭建真实的 AI 工作流,带走 5 项完成的成果。课程可向 HRD Corp 报销,并获 LPPEH 认可 5 CPD 学时。',
+    badges: ['5 小时', 'HRD Corp 可报销', 'LPPEH 5 CPD 学时', 'EN / 中文', '笔记本或手机'],
+    facts: [
+      { label: '时长', value: '5 小时(半天),或全天' },
+      { label: '模块', value: '6 个实操模块' },
+      { label: '成果', value: '5 项,课堂内完成' },
+      { label: '语言', value: '中文或英文' },
+      { label: '地点', value: '八打灵再也 Menara Prima 的 Hartamas 培训中心,或企业内训' },
+      { label: '公开班', value: '每人 RM 338' },
+      { label: '证书', value: '每位学员获得完成证书' },
+    ],
+    blocks: [
+      {
+        heading: '6 个模块是什么?',
+        ordered: true,
+        items: [
+          'AI 基础与思维:理解 AI 工具真正的工作原理。',
+          'AI 提示基础:学会 RTOF 公式,带走 10 个现成提示词。',
+          '智能提示技巧:更快研究竞品、趋势和客户。',
+          'AI 工作流搭建:挑出 5 个不再手动做的日常任务。',
+          'Canva + AI 设计:无需设计师也能做图、社交帖和广告视觉。',
+          'AI 智能体与技能:搭建记得您工作方式的 AI 助手。',
+        ],
+      },
+      {
+        heading: '您会带走什么?',
+        ordered: true,
+        items: [
+          '10 个日常任务的复制即用 AI 提示模板。',
+          '一个搭建并测试好的个人 AI 助手(Gemini Gem)。',
+          '一个可用于业务的 Canva 视觉模板。',
+          '一份用您自己内容搭建的 Gamma 演示。',
+          '一份下周的 5 任务 AI 行动计划。',
+        ],
+      },
+      {
+        heading: '谁来教?',
+        intro: 'Reese Tan,HRDC 认证培训师,拥有 15 年以上中小企业增长、企业营销、数字广告和内容策略经验。Reese 是全职营销人,不是技术顾问,已培训 500+ 位专业人士。',
+      },
+      {
+        heading: '怎么参加?',
+        items: [
+          '企业内训:最少 10 人,HRD Corp 可报销。',
+          '房地产公司:同一课程,附 5 LPPEH CPD 学时。',
+          '公开课在八打灵再也 Hartamas 培训中心举行,每人 RM 338。WhatsApp Reese 询问下一期日期。',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Mastering AI 课程多长?', a: '核心课程 5 小时,以半天进行。企业内训也可安排全天。' },
+      { q: 'Mastering AI 课程可以 HRD Corp 报销吗?', a: '可以。课程可向 HRD Corp 报销,并为地产从业者提供 LPPEH 认可的 5 CPD 学时。' },
+      { q: '需要付费 AI 订阅吗?', a: '不需要。所有练习都用免费工具,如 Gemini、NotebookLM、Canva AI 和 Gamma。带笔记本电脑或手机即可。' },
+      { q: '课程用中文教吗?', a: '可选中文或英文授课。' },
+      { q: 'Mastering AI 公开班多少钱?', a: '公开班每人 RM 338。企业内训另行报价。' },
+      { q: '有证书吗?', a: '有。每位学员获得完成证书和个人 AI 行动计划。' },
+    ],
+    related: [
+      { label: '为团队安排企业 AI 培训', href: '/corporate-ai-training' },
+      { label: '房地产经纪 AI 培训(LPPEH CPD)', href: '/ai-training-real-estate-agents' },
+      { label: '如何为 AI 培训申请 HRDCorp 报销', href: '/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026' },
+      { label: '马来西亚上班族的 10 个 AI 效率案例', href: '/insights/10-ai-use-cases-malaysian-office-workers' },
+      { label: '我让 AI 帮我规划槟城行程', href: '/insights/i-let-ai-plan-my-penang-trip' },
+    ],
+    breadcrumb: 'Mastering AI 课程',
+  },
+};
+
+// [CHECK] Not used on the pages because the site gives conflicting or no figures:
+//   - Next public session date and venue.
+//   - Google review count and a link to the Google Business Profile.
+
+export function getService(locale: Locale, key: ServiceKey): ServiceCopy {
+  return (locale === 'zh' ? zh : en)[key];
+}
+
+export const SERVICE_PATHS = Object.values(en).map((s) => s.path);
+export const WHATSAPP_URL = WA;

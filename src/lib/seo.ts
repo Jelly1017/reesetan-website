@@ -130,7 +130,7 @@ export function personSchema() {
         url: SITE_URL,
         telephone: '+60163356790',
         image: getOgImage(),
-        priceRange: 'RM338 – RM2,500',
+        priceRange: 'From RM338', // RM338 public seat; in-house workshops are quoted per group
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Level 13, Block A, Menara Prima, Jalan PJU 1/37, Dataran Prima',
@@ -166,11 +166,11 @@ export function courseSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Course',
-    '@id': `${SITE_URL}#mastering-ai-course`,
+    '@id': `${SITE_URL}/training#course`,
     name: 'Mastering AI: Smart Prompts, Sharp Writing, Solid Research',
     alternateName: 'Mastering AI Smart Prompts — For Property Practitioners',
     description: 'A 5-hour hands-on AI tools training programme for SME owners, corporate teams, and property professionals. Covers Gemini, NotebookLM, Canva AI, and AI Agents. LPPEH approved for 5 CPD Hours. HRD Corp Claimable. No IT background required.',
-    url: `${SITE_URL}/#training`,
+    url: `${SITE_URL}/training`,
     image: getOgImage(),
     provider: { '@id': `${SITE_URL}#reesetan` },
     educationalCredentialAwarded: 'LPPEH 5 CPD Hours Certificate',
@@ -266,5 +266,26 @@ export function contentWorkflowVideoSchema() {
     uploadDate: '2026-11-27',
     duration: 'PT1M45S',
     inLanguage: 'zh',
+  };
+}
+
+/** Service schema — for the corporate and property training landing pages. */
+export function serviceSchema(opts: { name: string; description: string; url: string; audience: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${opts.url}#service`,
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    serviceType: 'AI training',
+    audience: { '@type': 'Audience', audienceType: opts.audience },
+    areaServed: { '@type': 'Country', name: 'Malaysia' },
+    provider: { '@id': `${SITE_URL}#training-business` },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'AI training',
+      itemListElement: [{ '@type': 'Offer', itemOffered: { '@id': `${SITE_URL}/training#course` } }],
+    },
   };
 }

@@ -95,7 +95,7 @@ canonical: https://www.reesetan.com/zh/insights/ai-for-real-estate-professionals
 - 要**设计**东西 → Canva AI
 - 要做**客户 deck** → Gamma(也免费)
 
-5 小时完整工作坊涵盖这三个工具,加上 10 个岗位专属提示词模板、一个自定义 Gem、一个 5 任务行动计划。[查看培训形式 →](/zh/#training)
+5 小时完整工作坊涵盖这三个工具,加上 10 个岗位专属提示词模板、一个自定义 Gem、一个 5 任务行动计划。[查看培训形式 →](/zh/training)
 
 ---
 
@@ -141,7 +141,7 @@ canonical: https://www.reesetan.com/zh/insights/ai-for-real-estate-professionals
 
 如果您是在马来西亚的房地产从业者,准备把这些工作流用起来,[预约 15 分钟免费咨询](/zh/#contact)。我们会看您当前一周的工作,识别您岗位上 3 个最高杠杆的 AI 工作流,并告诉您您的中介公司是否符合 HRDCorp 资助培训的条件。
 
-想更深入了解培训形式(5 小时、实操、岗位专属模板),[查看服务页面](/zh/#services)。想了解完整报销流程,[阅读 HRDCorp 指南](/zh/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026)。
+想更深入了解培训形式(5 小时、实操、岗位专属模板),[查看服务页面](/zh/ai-training-real-estate-agents)。想了解完整报销流程,[阅读 HRDCorp 指南](/zh/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026)。
 
 ---
 

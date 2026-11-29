@@ -45,8 +45,8 @@ canonical: https://www.reesetan.com/insights/how-to-claim-hrdcorp-ai-training-ma
 | 💸 Levy rate | 1% of monthly Malaysian wages |
 | ⏱️ Reimbursement time | 30–45 working days (clean claim) |
 | 📅 Filing window | 6 months from training date |
-| 💰 In-house 5-hr workshop | RM 6,000 – RM 12,000 (up to 20 pax) |
-| 💰 Open-enrolment 5-hr workshop | RM 800 – RM 1,500 per seat |
+| 💰 In-house 5-hr workshop | Quoted per group: contact us for a quote |
+| 💰 Open-enrolment 5-hr workshop | RM 338 per seat |
 | ✅ Approval rate on clean claims | 95%+ |
 | ❌ #1 rejection reason | Incomplete attendance signatures |
 
@@ -129,9 +129,9 @@ canonical: https://www.reesetan.com/insights/how-to-claim-hrdcorp-ai-training-ma
 
 | Workshop type | Typical cost | Reimbursement | Time to pay |
 |---|---|---|---|
-| 🏢 In-house 5-hr (up to 20 pax) | RM 6,000 – RM 12,000 | 80 – 100% | 30–45 days |
-| 🎓 Open-enrolment 5-hr (1 pax) | RM 800 – RM 1,500 / seat | 80 – 100% | 30–45 days |
-| 🏘️ Real estate vertical + LPPEH CPD | RM 1,000 – RM 1,800 / seat | 80 – 100% | 30–45 days |
+| 🏢 In-house 5-hr | Quoted per group | 80 – 100% | 30–45 days |
+| 🎓 Open-enrolment 5-hr (1 pax) | RM 338 / seat | 80 – 100% | 30–45 days |
+| 🏘️ Real estate vertical + LPPEH CPD | RM 338 / seat | 80 – 100% | 30–45 days |
 
 > 💡 **Check your exact cap** → log in to e-TRiS or call the HRDCorp employer service desk.
 
@@ -171,7 +171,7 @@ canonical: https://www.reesetan.com/insights/how-to-claim-hrdcorp-ai-training-ma
 | What | Where |
 |---|---|
 | 📖 Read the full SME AI training guide | [AI Training for SMEs in Malaysia](/insights/ai-training-malaysia-smes-guide) |
-| 🛠️ See what a 5-hour session actually covers | [Services & training format](/#services) |
+| 🛠️ See what a 5-hour session actually covers | [Services & training format](/corporate-ai-training) |
 | 📸 Browse past cohorts & outcomes | [Past training gallery](/#past-training) |
 | 📞 Book a free 15-min call | [Contact & booking](/#contact) |
 

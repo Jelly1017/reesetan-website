@@ -45,8 +45,8 @@ canonical: https://www.reesetan.com/zh/insights/how-to-claim-hrdcorp-ai-training
 | 💸 培训费税率 | 本地员工月薪的 1% |
 | ⏱️ 拨款时间 | 30–45 个工作天(资料齐全) |
 | 📅 报销期限 | 培训日起 6 个月内 |
-| 💰 企业内训 5 小时 | RM 6,000 – RM 12,000(最多 20 人) |
-| 💰 公开班 5 小时 | 每人 RM 800 – RM 1,500 |
+| 💰 企业内训 5 小时 | 按团队报价,欢迎联系索取 |
+| 💰 公开班 5 小时 | 每人 RM 338 |
 | ✅ 干净申请通过率 | 95% 以上 |
 | ❌ 第一大退回原因 | 签到表不完整 |
 
@@ -128,9 +128,9 @@ canonical: https://www.reesetan.com/zh/insights/how-to-claim-hrdcorp-ai-training
 
 | 工作坊类型 | 一般费用 | 报销比例 | 到账时间 |
 |---|---|---|---|
-| 🏢 企业内训 5 小时(最多 20 人) | RM 6,000 – RM 12,000 | 80 – 100% | 30–45 天 |
-| 🎓 公开班 5 小时(单人) | 每人 RM 800 – RM 1,500 | 80 – 100% | 30–45 天 |
-| 🏘️ 房地产垂直 + LPPEH CPD | 每人 RM 1,000 – RM 1,800 | 80 – 100% | 30–45 天 |
+| 🏢 企业内训 5 小时 | 按团队报价 | 80 – 100% | 30–45 天 |
+| 🎓 公开班 5 小时(单人) | 每人 RM 338 | 80 – 100% | 30–45 天 |
+| 🏘️ 房地产垂直 + LPPEH CPD | 每人 RM 338 | 80 – 100% | 30–45 天 |
 
 > 💡 **查贵公司精确额度** → 登入 e-TRiS,或拨打 HRDCorp 雇主服务热线。
 
@@ -170,7 +170,7 @@ canonical: https://www.reesetan.com/zh/insights/how-to-claim-hrdcorp-ai-training
 | 动作 | 链接 |
 |---|---|
 | 📖 阅读完整中小企业 AI 培训指南 | [马来西亚中小企业 AI 培训](/zh/insights/ai-training-malaysia-smes-guide) |
-| 🛠️ 查看 5 小时工作坊实际内容 | [服务与培训形式](/zh/#services) |
+| 🛠️ 查看 5 小时工作坊实际内容 | [服务与培训形式](/zh/corporate-ai-training) |
 | 📸 浏览历届学员与成果 | [过往培训页面](/zh/#past-training) |
 | 📞 预约 15 分钟免费咨询 | [联系与预约](/zh/#contact) |
 

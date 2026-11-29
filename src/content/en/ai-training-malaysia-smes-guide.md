@@ -80,7 +80,7 @@ If your company is registered with **HRD Corp** (formerly HRDF), AI training is 
 4. **Attend and document.** Get the certificate of attendance, attendance list, and training materials — HRD Corp may audit within 24 months.
 5. **File the claim within the window.** Most schemes require claim submission within 30 days of the training end date.
 
-For companies **not** registered with HRD Corp, the training can still be paid out of operating budget at a typical fee of RM 399–RM 559 per participant for a public workshop, or quoted per-session for in-house programmes (minimum 10 pax).
+For companies **not** registered with HRD Corp, the training can still be paid out of operating budget at a fee of RM 338 per participant for a public workshop, or quoted per-session for in-house programmes (minimum 10 pax).
 
 ---
 
@@ -115,7 +115,7 @@ This combination — LPPEH CPD + HRD Corp claim + 5-hour practical format — is
 
 ### How much does AI training cost in Malaysia for a small business?
 
-Public workshops for individuals typically run **RM 399–RM 559 per participant** for a 5-hour HRD Corp claimable programme. In-house corporate training (10+ pax) is quoted per session and typically lands in the **RM 4,000–RM 8,000** range for a half-day, fully tailored session. Companies registered with HRD Corp can recover most or all of the cost through their training levy.
+Public workshops for individuals cost **RM 338 per participant** for a 5-hour HRD Corp claimable programme. In-house corporate training (10+ pax) is quoted per session: contact us for a quote. Companies registered with HRD Corp can recover most or all of the cost through their training levy.
 
 ### Can a non-technical SME owner really learn AI in 5 hours?
 

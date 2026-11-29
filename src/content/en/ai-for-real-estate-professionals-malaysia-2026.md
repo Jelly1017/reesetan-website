@@ -95,7 +95,7 @@ You don't need 10 AI tools. You need 3.
 - Need to **design** something → Canva AI
 - Need a **client deck** → Gamma (also free)
 
-The full 5-hour workshop covers all three plus 10 role-specific prompt templates, a custom Gem, and a 5-task action plan. [See the training format →](/#training)
+The full 5-hour workshop covers all three plus 10 role-specific prompt templates, a custom Gem, and a 5-task action plan. [See the training format →](/training)
 
 ---
 
@@ -141,7 +141,7 @@ Yes. The Mastering AI workshop is approved by LPPEH (Lembaga Penilai, Pentaksir,
 
 If you're a real estate professional in Malaysia ready to put these workflows to work, [book a free 15-minute consultation](/#contact). We'll look at your current week, identify the 3 highest-leverage AI workflows for your role, and tell you whether your agency qualifies for HRDCorp-funded training.
 
-For a deeper look at the training format (5 hours, hands-on, role-specific templates), [see the services section](/#services). For the full claim process, [read the HRDCorp guide](/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026).
+For a deeper look at the training format (5 hours, hands-on, role-specific templates), [see the AI training for property agents page](/ai-training-real-estate-agents). For the full claim process, [read the HRDCorp guide](/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026).
 
 ---
 
