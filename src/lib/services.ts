@@ -131,6 +131,7 @@ const en: Record<ServiceKey, ServiceCopy> = {
       { label: 'Funding', value: 'HRD Corp claimable for your agency' },
       { label: 'Length', value: '5 hours, hands-on' },
       { label: 'Language', value: 'English or Mandarin' },
+      { label: 'Public seat', value: 'RM 338 per person' },
       { label: 'Venue', value: 'Hartamas Training Centre, Menara Prima, Petaling Jaya, or in-house at your agency' },
       { label: 'Tools', value: 'Free tools only: Gemini, NotebookLM, Canva AI, Gamma, CapCut' },
     ],
@@ -170,6 +171,7 @@ const en: Record<ServiceKey, ServiceCopy> = {
     ],
     faqs: [
       { q: 'Is this AI course approved for LPPEH CPD hours?', a: 'Yes. The course is LPPEH approved for 5 CPD hours, recorded on your renewal.' },
+      { q: 'How much does the course cost?', a: 'A seat at a public session costs RM 338 per person. In-house sessions for your agency are quoted separately.' },
       { q: 'Can my agency claim the fee from HRD Corp?', a: 'Yes. The course is HRD Corp claimable, so an agency registered with HRD Corp can claim the fee while you earn your CPD hours.' },
       { q: 'Do I need to be good with technology?', a: 'No. The course is designed for people with no tech background. Bring a laptop or phone; every tool is free.' },
       { q: 'Can you run it in-house for my agency?', a: 'Yes. In-house sessions need a minimum of 10 participants and can run as a half day or full day, in English or Mandarin.' },
@@ -200,6 +202,7 @@ const en: Record<ServiceKey, ServiceCopy> = {
       { label: 'Deliverables', value: '5, built in the room' },
       { label: 'Language', value: 'English or Mandarin' },
       { label: 'Venue', value: 'Hartamas Training Centre, Menara Prima, Petaling Jaya, or in-house' },
+      { label: 'Public seat', value: 'RM 338 per person' },
       { label: 'Certificate', value: 'Completion certificate for every participant' },
     ],
     blocks: [
@@ -235,7 +238,7 @@ const en: Record<ServiceKey, ServiceCopy> = {
         items: [
           'In-house for your company: minimum 10 participants, HRD Corp claimable.',
           'For property agencies: the same course with 5 LPPEH CPD hours.',
-          'Public sessions run at Hartamas Training Centre, Petaling Jaya. WhatsApp Reese for the next date.',
+          'Public sessions at Hartamas Training Centre, Petaling Jaya: RM 338 per person. WhatsApp Reese for the next date.',
         ],
       },
     ],
@@ -244,6 +247,7 @@ const en: Record<ServiceKey, ServiceCopy> = {
       { q: 'Is the Mastering AI course HRD Corp claimable?', a: 'Yes. It is HRD Corp claimable, and it is LPPEH approved for 5 CPD hours for property professionals.' },
       { q: 'Do I need any paid AI subscriptions?', a: 'No. Every exercise uses free tools such as Gemini, NotebookLM, Canva AI and Gamma. Bring a laptop or phone.' },
       { q: 'Is the course taught in Chinese?', a: 'It is available in English or Mandarin.' },
+      { q: 'How much is a public seat on the Mastering AI course?', a: 'A seat at a public session costs RM 338 per person. In-house workshops for your team are quoted separately.' },
       { q: 'Will I get a certificate?', a: 'Yes. Every participant receives a certificate of completion and a personal AI action plan.' },
     ],
     related: [
@@ -359,6 +363,7 @@ const zh: Record<ServiceKey, ServiceCopy> = {
       { label: '资助', value: '公司可向 HRD Corp 报销' },
       { label: '时长', value: '5 小时实操' },
       { label: '语言', value: '中文或英文' },
+      { label: '公开班', value: '每人 RM 338' },
       { label: '地点', value: '八打灵再也 Menara Prima 的 Hartamas 培训中心,或到公司内训' },
       { label: '工具', value: '全部免费:Gemini、NotebookLM、Canva AI、Gamma、CapCut' },
     ],
@@ -398,6 +403,7 @@ const zh: Record<ServiceKey, ServiceCopy> = {
     ],
     faqs: [
       { q: '这门 AI 课程有 LPPEH CPD 学时吗?', a: '有。课程获 LPPEH 认可,可记录 5 CPD 学时。' },
+      { q: '课程费用多少?', a: '公开班每人 RM 338。到公司内训另行报价。' },
       { q: '公司可以向 HRD Corp 报销吗?', a: '可以。课程可向 HRD Corp 报销,已注册 HRD Corp 的公司可报销费用,您同时拿到 CPD 学时。' },
       { q: '不擅长科技也能学吗?', a: '可以。课程专为没有技术背景的人设计。带笔记本电脑或手机即可,所有工具都免费。' },
       { q: '可以到我们公司内训吗?', a: '可以。内训最少 10 人,可安排半天或全天,中文或英文授课。' },
@@ -428,6 +434,7 @@ const zh: Record<ServiceKey, ServiceCopy> = {
       { label: '成果', value: '5 项,课堂内完成' },
       { label: '语言', value: '中文或英文' },
       { label: '地点', value: '八打灵再也 Menara Prima 的 Hartamas 培训中心,或企业内训' },
+      { label: '公开班', value: '每人 RM 338' },
       { label: '证书', value: '每位学员获得完成证书' },
     ],
     blocks: [
@@ -463,7 +470,7 @@ const zh: Record<ServiceKey, ServiceCopy> = {
         items: [
           '企业内训:最少 10 人,HRD Corp 可报销。',
           '房地产公司:同一课程,附 5 LPPEH CPD 学时。',
-          '公开课在八打灵再也 Hartamas 培训中心举行。WhatsApp Reese 询问下一期日期。',
+          '公开课在八打灵再也 Hartamas 培训中心举行,每人 RM 338。WhatsApp Reese 询问下一期日期。',
         ],
       },
     ],
@@ -472,6 +479,7 @@ const zh: Record<ServiceKey, ServiceCopy> = {
       { q: 'Mastering AI 课程可以 HRD Corp 报销吗?', a: '可以。课程可向 HRD Corp 报销,并为地产从业者提供 LPPEH 认可的 5 CPD 学时。' },
       { q: '需要付费 AI 订阅吗?', a: '不需要。所有练习都用免费工具,如 Gemini、NotebookLM、Canva AI 和 Gamma。带笔记本电脑或手机即可。' },
       { q: '课程用中文教吗?', a: '可选中文或英文授课。' },
+      { q: 'Mastering AI 公开班多少钱?', a: '公开班每人 RM 338。企业内训另行报价。' },
       { q: '有证书吗?', a: '有。每位学员获得完成证书和个人 AI 行动计划。' },
     ],
     related: [
@@ -486,8 +494,8 @@ const zh: Record<ServiceKey, ServiceCopy> = {
 };
 
 // [CHECK] Not used on the pages because the site gives conflicting or no figures:
-//   - Public (open-enrolment) seat price: Course schema says RM 338, the business
-//     schema says RM 338–RM 2,500, the HRDCorp article says RM 800–1,500 per seat.
+//   - In-house fee: homepage FAQ, HRDCorp article and these pages say RM 6,000–12,000
+//     for a 5-hour workshop (up to 20 pax); the SME guide says RM 4,000–8,000 for a half day.
 //   - Next public session date and venue.
 //   - Google review count and a link to the Google Business Profile.
 
