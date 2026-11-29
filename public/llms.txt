@@ -8,12 +8,13 @@
 > Flagship programme: "Mastering AI: Smart Prompts, Sharp Writing, Solid Research" — 5 hours, hands-on, HRD Corp Claimable, LPPEH 5 CPD Hours.
 
 ## Services
-- [SME & Corporate Training](/#services) — Custom AI workshops for teams of 10+. HRD Corp Claimable.
+- [Corporate AI Training](/corporate-ai-training) — In-house AI workshops for SME and corporate teams of 10+. HRD Corp Claimable. EN / 中文.
+- [AI Training for Real Estate Agents](/ai-training-real-estate-agents) — 5-hour AI course for property agents, managers and valuers. LPPEH 5 CPD Hours, HRD Corp Claimable.
 - [Hourly Consultation](/#services) — Focused deep-dive on AI workflow, productivity, or marketing strategy.
 - [Digital Marketing Strategy Review](/#services) — Audit + actionable roadmap for current campaigns.
 
 ## Training Programme
-- [Mastering AI: Smart Prompts, Sharp Writing, Solid Research](/#training) — 5-hour hands-on workshop. 6 modules covering Gemini, NotebookLM, Canva AI, AI Agents, and Gamma. 5 deliverables: prompt templates, personal AI assistant, Canva template, Gamma deck, 5-task action plan.
+- [Mastering AI: Smart Prompts, Sharp Writing, Solid Research](/training) — 5-hour hands-on workshop. 6 modules covering Gemini, NotebookLM, Canva AI, AI Agents, and Gamma. 5 deliverables: prompt templates, personal AI assistant, Canva template, Gamma deck, 5-task action plan.
 
 ## Audience
 - SME owners & business founders

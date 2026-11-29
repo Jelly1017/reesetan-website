@@ -41,10 +41,11 @@ const t = (en: string, zh: string) => locale === 'zh' ? zh : en;
       <div class="footer__col">
         <h4>{t('Services', '服务')}</h4>
         <ul>
-          <li><a href={localizedPath(locale, '/#services')}>{t('SME & Corporate Training', '中小企业培训')}</a></li>
+          <li><a href={localizedPath(locale, '/corporate-ai-training')}>{t('Corporate AI Training', '企业 AI 培训')}</a></li>
+          <li><a href={localizedPath(locale, '/ai-training-real-estate-agents')}>{t('AI Training for Property Agents', '房地产经纪 AI 培训')}</a></li>
           <li><a href={localizedPath(locale, '/#services')}>{t('Hourly Consultation', '小时咨询')}</a></li>
           <li><a href={localizedPath(locale, '/#services')}>{t('Strategy Review', '营销策略审核')}</a></li>
-          <li><a href={localizedPath(locale, '/#training')}>{t('Mastering AI Programme', 'Mastering AI 课程')}</a></li>
+          <li><a href={localizedPath(locale, '/training')}>{t('Mastering AI Course', 'Mastering AI 课程')}</a></li>
         </ul>
       </div>
 

@@ -70,6 +70,12 @@ const usps = isZh ? [
       </p>
     </div>
 
+    <p style="text-align: center; margin: -8px 0 24px;">
+      <a href={isZh ? '/zh/training' : '/training'} style="color: var(--primary); font-weight: 600;">{isZh ? '查看完整课程介绍 →' : 'See the full course page →'}</a>
+      <span style="color: var(--muted-foreground);"> · </span>
+      <a href={isZh ? '/zh/ai-training-real-estate-agents' : '/ai-training-real-estate-agents'} style="color: var(--primary); font-weight: 600;">{isZh ? '房地产经纪版(LPPEH CPD)→' : 'For property agents (LPPEH CPD) →'}</a>
+    </p>
+
     <!-- Format strip -->
     <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 64px;">
       <span class="badge badge--subtle">⏱ {isZh ? '半天 / 全天' : 'Half-Day / Full-Day'}</span>

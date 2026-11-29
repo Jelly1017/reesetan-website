@@ -1,0 +1,125 @@
+---
+// src/components/service/ServiceLanding.astro
+// Shared layout for the three service landing pages
+// (/corporate-ai-training, /ai-training-real-estate-agents, /training and /zh mirrors).
+// Content lives in src/lib/services.ts. Booking links to the homepage calendar
+// instead of embedding Cal.com, which keeps these pages light and fast.
+import Base from '../../layouts/Base.astro';
+import { getService, WHATSAPP_URL, type ServiceKey } from '../../lib/services';
+import { localizedPath, type Locale } from '../../lib/i18n';
+import { faqSchema, breadcrumbSchema, serviceSchema, courseSchema, getSiteUrl } from '../../lib/seo';
+
+export interface Props { locale: Locale; service: ServiceKey }
+const { locale, service } = Astro.props;
+const isZh = locale === 'zh';
+const s = getService(locale, service);
+const site = getSiteUrl();
+const path = localizedPath(locale, s.path);
+const homeUrl = `${site}${localizedPath(locale, '/')}`;
+
+const jsonLd = [
+  service === 'course' ? courseSchema() : serviceSchema({ name: s.h1, description: s.description, url: `${site}${path}`, audience: s.eyebrow }),
+  faqSchema(s.faqs),
+  breadcrumbSchema([
+    { name: isZh ? '首页' : 'Home', url: homeUrl },
+    { name: s.breadcrumb, url: `${site}${path}` },
+  ]),
+];
+
+const waText = encodeURIComponent(isZh ? `你好 Reese,我想了解:${s.breadcrumb}` : `Hi Reese, I'm interested in: ${s.breadcrumb}`);
+---
+
+<Base title={s.title} description={s.description} path={path} jsonLd={jsonLd}>
+  <!-- Hero: H1 + the direct answer -->
+  <section class="section section--hero">
+    <div class="container-narrow" style="max-width: 860px;">
+      <nav aria-label={isZh ? '路径' : 'Breadcrumb'} style="font-size: 13px; color: var(--muted-foreground); margin-bottom: 16px;">
+        <a href={localizedPath(locale, '/')}>{isZh ? '首页' : 'Home'}</a> / <span>{s.breadcrumb}</span>
+      </nav>
+      <span class="badge badge--outlined" style="margin-bottom: 12px;">{s.eyebrow}</span>
+      <h1 style="margin: 0 0 20px; font-size: clamp(2rem, 3.5vw + 1rem, 3.25rem);">{s.h1}</h1>
+      <p style="font-size: 1.125rem; color: var(--muted-foreground); max-width: 65ch; margin: 0 0 24px;">{s.lead}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px;">
+        {s.badges.map((b) => <span class="badge badge--subtle">{b}</span>)}
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a href={localizedPath(locale, '/#booking')} class="btn btn--primary btn--lg">{isZh ? '预约 15 分钟免费咨询' : 'Book a free 15-min call'}</a>
+        <a href={`${WHATSAPP_URL}?text=${waText}`} class="btn btn--secondary btn--lg" target="_blank" rel="noopener">{isZh ? 'WhatsApp 询问' : 'WhatsApp me'}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick facts -->
+  <section class="section section--alt section--tight">
+    <div class="container-narrow" style="max-width: 860px;">
+      <h2 style="margin: 0 0 20px; font-size: 1.5rem;">{isZh ? '一览' : 'At a glance'}</h2>
+      <dl class="svc-facts">
+        {s.facts.map((f) => (
+          <div class="card" style="padding: 16px;">
+            <dt style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-foreground); margin-bottom: 4px;">{f.label}</dt>
+            <dd style="margin: 0; font-weight: 600;">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Body sections -->
+  <section class="section">
+    <div class="container-narrow" style="max-width: 860px;">
+      {s.blocks.map((b) => (
+        <div style="margin-bottom: 48px;">
+          <h2 style="margin: 0 0 16px; font-size: clamp(1.5rem, 1.5vw + 1rem, 2rem);">{b.heading}</h2>
+          {b.intro && <p style="color: var(--muted-foreground); margin: 0 0 16px; max-width: 65ch;">{b.intro}</p>}
+          {b.items && (b.ordered ? (
+            <ol class="svc-list">{b.items.map((i) => <li>{i}</li>)}</ol>
+          ) : (
+            <ul class="svc-list">{b.items.map((i) => <li>{i}</li>)}</ul>
+          ))}
+        </div>
+      ))}
+
+      <!-- FAQ (also marked up as FAQPage) -->
+      <div style="margin-bottom: 48px;">
+        <h2 style="margin: 0 0 16px; font-size: clamp(1.5rem, 1.5vw + 1rem, 2rem);">{isZh ? '常见问题' : 'Frequently asked questions'}</h2>
+        <div style="border-top: 1px solid var(--border);">
+          {s.faqs.map((f) => (
+            <details style="border-bottom: 1px solid var(--border); padding: 16px 0;">
+              <summary style="cursor: pointer; font-weight: 600;">{f.q}</summary>
+              <p style="margin: 12px 0 0; color: var(--muted-foreground);">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <!-- Internal links -->
+      <div>
+        <h2 style="margin: 0 0 16px; font-size: clamp(1.25rem, 1vw + 1rem, 1.5rem);">{isZh ? '相关阅读' : 'Related guides'}</h2>
+        <ul class="svc-list">
+          {s.related.map((r) => <li><a href={localizedPath(locale, r.href)} style="color: var(--primary); font-weight: 500;">{r.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="section section--alt">
+    <div class="container-narrow" style="max-width: 860px; text-align: center;">
+      <h2 style="margin: 0 0 12px;">{isZh ? '想为团队安排培训?' : 'Ready to plan your session?'}</h2>
+      <p style="color: var(--muted-foreground); margin: 0 auto 24px; max-width: 55ch;">
+        {isZh ? '15 分钟免费通话,了解您团队的需要。周一至周五 9:00–18:00 (MYT)。' : "A free 15-minute call to talk through your team's needs. Mon–Fri, 9:00–18:00 MYT."}
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+        <a href={localizedPath(locale, '/#booking')} class="btn btn--primary">{isZh ? '预约免费咨询' : 'Book a free call'}</a>
+        <a href={`${WHATSAPP_URL}?text=${waText}`} class="btn btn--secondary" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .svc-facts { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0; }
+  @media (min-width: 640px) { .svc-facts { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .svc-facts { grid-template-columns: 1fr 1fr 1fr; } }
+  .svc-list { margin: 0; padding-left: 1.25rem; display: grid; gap: 10px; line-height: 1.6; }
+</style>

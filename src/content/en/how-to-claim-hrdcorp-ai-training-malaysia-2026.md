@@ -171,7 +171,7 @@ canonical: https://www.reesetan.com/insights/how-to-claim-hrdcorp-ai-training-ma
 | What | Where |
 |---|---|
 | 📖 Read the full SME AI training guide | [AI Training for SMEs in Malaysia](/insights/ai-training-malaysia-smes-guide) |
-| 🛠️ See what a 5-hour session actually covers | [Services & training format](/#services) |
+| 🛠️ See what a 5-hour session actually covers | [Services & training format](/corporate-ai-training) |
 | 📸 Browse past cohorts & outcomes | [Past training gallery](/#past-training) |
 | 📞 Book a free 15-min call | [Contact & booking](/#contact) |
 

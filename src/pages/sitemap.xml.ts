@@ -4,10 +4,12 @@
 // public/sitemap.xml, which only listed the two home pages.
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { SERVICE_PATHS } from '../lib/services';
 
 export const prerender = true;
 
 const SITE = 'https://www.reesetan.com';
+const SERVICES_UPDATED = '2026-11-29';
 
 const slugOf = (id: string) => id.replace(/\.md$/, '');
 const day = (d: Date) => d.toISOString().slice(0, 10);
@@ -29,6 +31,12 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/insights`, lastmod: newest, en: `${SITE}/insights`, zh: `${SITE}/zh/insights` },
     { loc: `${SITE}/zh/insights`, lastmod: newest, en: `${SITE}/insights`, zh: `${SITE}/zh/insights` },
   ];
+
+  // Service landing pages (EN + ZH).
+  for (const p of SERVICE_PATHS) {
+    entries.push({ loc: `${SITE}${p}`, lastmod: SERVICES_UPDATED, en: `${SITE}${p}`, zh: `${SITE}/zh${p}` });
+    entries.push({ loc: `${SITE}/zh${p}`, lastmod: SERVICES_UPDATED, en: `${SITE}${p}`, zh: `${SITE}/zh${p}` });
+  }
 
   for (const a of en) {
     const s = slugOf(a.id);

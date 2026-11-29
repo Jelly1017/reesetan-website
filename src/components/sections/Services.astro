@@ -44,8 +44,8 @@ const isZh = locale === 'zh';
               <span class="badge" style="background: oklch(99% 0 0 / 0.18); color: var(--primary-foreground); border: 1px solid oklch(99% 0 0 / 0.3);">EN / 中文</span>
             </div>
           </div>
-          <a href="#training" class="btn" style="background: white; color: var(--primary); align-self: flex-start;">
-            {isZh ? '了解课程' : 'Explore Training'}
+          <a href={isZh ? '/zh/corporate-ai-training' : '/corporate-ai-training'} class="btn" style="background: white; color: var(--primary); align-self: flex-start;">
+            {isZh ? '了解企业 AI 培训' : 'Explore corporate AI training'}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>

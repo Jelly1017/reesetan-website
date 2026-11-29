@@ -170,7 +170,7 @@ canonical: https://www.reesetan.com/zh/insights/how-to-claim-hrdcorp-ai-training
 | 动作 | 链接 |
 |---|---|
 | 📖 阅读完整中小企业 AI 培训指南 | [马来西亚中小企业 AI 培训](/zh/insights/ai-training-malaysia-smes-guide) |
-| 🛠️ 查看 5 小时工作坊实际内容 | [服务与培训形式](/zh/#services) |
+| 🛠️ 查看 5 小时工作坊实际内容 | [服务与培训形式](/zh/corporate-ai-training) |
 | 📸 浏览历届学员与成果 | [过往培训页面](/zh/#past-training) |
 | 📞 预约 15 分钟免费咨询 | [联系与预约](/zh/#contact) |
 
