@@ -40,6 +40,8 @@ Fill in the four required values:
 - `RESEND_API_KEY` — from Resend
 - `PUBLIC_CAL_COM_LINK` — your Cal.com event link
 
+Optional: `PUBLIC_GA_MEASUREMENT_ID` — GA4 web stream ID. When it is set, every page loads the Google tag and records a page view. When it is unset, the tag is omitted.
+
 ### 6) Run locally
 ```bash
 npm run dev
@@ -58,7 +60,7 @@ Open http://localhost:4321
 1. Push this folder to a GitHub repo
 2. Go to https://vercel.com/new → import the repo
 3. Framework preset: **Astro** (auto-detected)
-4. Add the 4 env vars (same as your `.env`)
+4. Add the 4 required env vars (same as your `.env`). To measure page views, also set `PUBLIC_GA_MEASUREMENT_ID` on Production (and Preview if you want those hits) and redeploy.
 5. Click **Deploy** — you're live in ~60 seconds
 
 Once deployed:
@@ -220,7 +222,7 @@ The site currently uses Google Fonts via `<link>` in `Base.astro`. For best perf
 - `training.astro` standalone page with full curriculum
 - Pricing page (public RM prices for SME training)
 - Lead magnet: "10 AI Prompts PDF" download gated by email
-- Meta Pixel + Google Tag + CAPI
+- Meta Pixel + CAPI (GA4 page views ship when `PUBLIC_GA_MEASUREMENT_ID` is set)
 - Cal.com webhook → `public.bookings` table (currently bookings are not synced back)
 
 ---
@@ -232,7 +234,7 @@ The site currently uses Google Fonts via `<link>` in `Base.astro`. For best perf
 - Supabase RLS: only authenticated users can read/update/delete leads; anyone can INSERT (for the public form)
 - Every admin action is recorded in `audit_log`
 - Passwords are managed by Supabase Auth (bcrypt) — never stored in this app
-- No third-party trackers; the only external script is Cal.com (loaded only when booking section is in viewport)
+- No cookie banner. The only third-party scripts are Cal.com (loaded only when the booking section is in view) and, when `PUBLIC_GA_MEASUREMENT_ID` is set, the Google tag for GA4 page views
 
 ---
 
