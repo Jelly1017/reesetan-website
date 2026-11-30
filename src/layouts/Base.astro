@@ -6,6 +6,7 @@
 //   - <head> meta + SEO
 //   - skip link, Nav, slot, Footer, WhatsApp float, theme script
 //   - JSON-LD structured data (passed in or built from props)
+//   - GA4 page views, only when PUBLIC_GA_MEASUREMENT_ID is set
 
 import '../styles/globals.css';
 import Nav from '../components/chrome/Nav.astro';
@@ -38,11 +39,30 @@ const siteUrl = getSiteUrl();
 // fullTitle now comes from pageMeta so it matches og:title and twitter:title
 const fullTitle = meta.title;
 const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
+// GA4 measurement IDs look like G-XXXXXXXX. Anything else (unset, blank,
+// or not an ID) skips the tag so a bad env value cannot be written into the page.
+const rawGaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const gaId = typeof rawGaId === 'string' && /^G-[A-Z0-9]+$/.test(rawGaId.trim())
+  ? rawGaId.trim()
+  : '';
 ---
 
 <!doctype html>
 <html lang={locale === 'zh' ? 'zh-Hans' : 'en'}>
   <head>
+    {gaId && (
+      <>
+        <!-- Google tag (gtag.js) — page_view is sent by the config call below -->
+        <script async is:inline src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', gaId);
+        </script>
+      </>
+    )}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
