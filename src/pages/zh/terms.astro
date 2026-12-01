@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import TermsOfUse from '../../components/legal/TermsOfUse.astro';
+
+export const prerender = true;
+---
+
+<Base
+  title="使用条款"
+  description="reesetan.com 使用条款。Reese Tan 的 AI 培训与咨询网站，涵盖咨询、30 分钟免费通话和网站内容。"
+  path="/zh/terms"
+  sectionClass="article-page"
+>
+  <TermsOfUse locale="zh" />
+</Base>

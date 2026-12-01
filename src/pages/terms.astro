@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import TermsOfUse from '../components/legal/TermsOfUse.astro';
+
+export const prerender = true;
+---
+
+<Base
+  title="Terms of Use"
+  description="Terms of use for reesetan.com, the AI training and consulting site of Reese Tan, including enquiries and the free 30-minute call."
+  path="/terms"
+  sectionClass="article-page"
+>
+  <TermsOfUse locale="en" />
+</Base>

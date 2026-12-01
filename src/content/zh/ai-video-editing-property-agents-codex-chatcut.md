@@ -75,7 +75,7 @@ canonical: https://www.reesetan.com/zh/insights/ai-video-editing-property-agents
 
 ## 我可以在哪里学这个流程？
 
-这就是我课程里会教的流程。想知道开课时间，或想带到你的经纪公司，可以 [WhatsApp 我](https://wa.me/60163356790)，或[预约 15 分钟免费咨询](https://www.reesetan.com/zh#booking)。
+这就是我课程里会教的流程。想知道开课时间，或想带到你的经纪公司，可以 [WhatsApp 我](https://wa.me/60163356790)，或[预约 30 分钟免费咨询](https://www.reesetan.com/zh#booking)。
 
 ## 你的第一支视频，从一个问题开始
 

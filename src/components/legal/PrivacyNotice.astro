@@ -1,0 +1,293 @@
+---
+import LegalShell from './LegalShell.astro';
+import { localizedPath, type Locale } from '../../lib/i18n';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+const termsHref = localizedPath(locale, '/terms');
+---
+
+<LegalShell
+  locale={locale}
+  kicker={isZh ? '法律' : 'Legal'}
+  title={isZh ? '隐私声明' : 'Privacy Notice'}
+  lede={isZh
+    ? '本声明说明 Reese Tan 如何处理 reesetan.com 上的个人资料，包括联系表单、通话预约，以及网站上的分析标签。'
+    : 'How Reese Tan handles personal data on reesetan.com, including the contact form, call bookings, and the analytics tags on the site.'}
+>
+  {isZh ? (
+    <>
+      <p>
+        本声明说明 Reese Tan（「我」）如何处理 <a href="https://www.reesetan.com">www.reesetan.com</a> 上的个人资料。本网站以 Reese Tan AI Training 的名义提供 AI 培训与咨询。声明依据马来西亚《2010年个人资料保护法令》（Personal Data Protection Act 2010，简称 PDPA）撰写。
+      </p>
+
+      <h2>资料使用者</h2>
+      <p>通过本网站收集的个人资料，由 Reese Tan 作为资料使用者负责。</p>
+      {/*
+        TODO(owner): Insert the SSM registration number and registered business
+        address here once Reese confirms them. Do not publish a guessed number
+        or address. The Petaling Jaya address used elsewhere on the site is a
+        training venue in structured data, not a confirmed registered office.
+      */}
+      <ul>
+        <li>电邮：<a href="mailto:hello@reesetan.com">hello@reesetan.com</a></li>
+        <li>电话 / WhatsApp：<a href="tel:+60163356790">+60 16-335 6790</a></li>
+        <li>时间：周一至周五 9:00–18:00（马来西亚时间，MYT）</li>
+      </ul>
+
+      <h2>本声明涵盖的范围</h2>
+      <ul>
+        <li>网站上的联系表单</li>
+        <li>通过 Cal.com 预约通话</li>
+        <li>您发给我的电邮和 WhatsApp</li>
+        <li>网站上的分析标签</li>
+        <li>从 Google Fonts 加载的字体</li>
+      </ul>
+
+      <h2>我收集的个人资料</h2>
+      <h3>联系表单</h3>
+      <p>当您提交网站上的表单时，我收集：</p>
+      <ul>
+        <li>姓名</li>
+        <li>电邮地址</li>
+        <li>电话号码（优先使用 WhatsApp）</li>
+        <li>您感兴趣的服务：中小企业 / 企业培训、小时咨询，或营销策略审核</li>
+        <li>您的目标</li>
+        <li>团队人数（仅在您填写时）</li>
+        <li>您使用的页面语言（英文或中文）</li>
+      </ul>
+      <p>连同该咨询，我还会保存：</p>
+      <ul>
+        <li>IP 地址的哈希值，用于识别垃圾提交。我不保存 IP 地址本身。</li>
+        <li>浏览器的 user-agent 字符串</li>
+        <li>来源标记（website-form）</li>
+        <li>我在跟进这条咨询时加上的简短备注</li>
+      </ul>
+      <p>表单里有一个隐藏字段，用来拦截自动提交。请不要填写。如果该字段被填写，这次提交会被丢弃，不会保存。</p>
+      <p>姓名、电邮、电话、服务和目标是必填项，这样我才能回复您。团队人数是可选的。如果必填项不完整，表单无法送出，我也无法通过网站回复该咨询。您可以不提交表单，改用电邮或 WhatsApp 联系我，也可以只浏览网站。</p>
+
+      <h3>预约通话</h3>
+      <p>
+        网站嵌入 Cal.com（<a href="https://cal.com/reesetan/30min">cal.com/reesetan/30min</a>），供您预约一次 30 分钟的免费通话。Cal.com 会收集安排通话所需的资料，包括您的姓名、电邮和您选择的时间。如果我自己的记录里保存了这次预约，记录中会有出席者的姓名、电邮，以及通话的开始和结束时间。
+      </p>
+      <p>预约是自愿的。您也可以改用电邮或 WhatsApp 联系我。</p>
+
+      <h3>您发来的信息</h3>
+      <p>如果您发邮件到 hello@reesetan.com，或通过 WhatsApp（+60 16-335 6790）联系我，我会收到您在信息中写下的内容，以及您的电邮或 WhatsApp 账户所显示的联系方式。</p>
+
+      <h3>网站使用分析</h3>
+      <p>本网站会加载：</p>
+      <ul>
+        <li>Microsoft Clarity，用于了解页面如何被使用，例如访问了哪些页面、点击、滚动，以及大致的设备和浏览器信息，以便我看出网站哪里不清楚。</li>
+        <li>Google Analytics。当该次部署配置了衡量 ID 时，它会记录页面浏览和类似的使用统计。</li>
+      </ul>
+      <p>这些工具可能使用 cookie 或类似的存储。它们收不到联系表单里的内容。浅色或深色主题的选择只保存在您的浏览器中，不会发送给我。网站没有单独的 cookie 选择面板。您可以用浏览器设置限制 cookie。</p>
+
+      <h3>字体</h3>
+      <p>页面从 Google Fonts 加载字体。请求字体文件时，Google 可能会收到您的 IP 地址和浏览器信息。</p>
+
+      <h2>收集目的</h2>
+      <ul>
+        <li>回复您的咨询，并跟进培训、咨询或策略审核</li>
+        <li>在您提交表单后，向您发送确认邮件，并向我发送新咨询通知</li>
+        <li>安排并举行您预约的通话</li>
+        <li>提供您之后同意的培训或咨询，并保留该工作的一般业务记录</li>
+        <li>识别垃圾提交和滥用</li>
+        <li>了解网站如何被使用，并改进网站</li>
+        <li>在法律要求时履行义务</li>
+      </ul>
+      <p>这些资料由您直接提供（表单、预约、电邮或 WhatsApp），或在您打开页面时由浏览器产生（分析和字体请求）。</p>
+      <p>我不会出售个人资料，也不会用联系表单发送电子报或与您的咨询无关的营销信息。如果以后想发送营销信息，我会先征得同意。您可以随时要求我停止联系您。</p>
+
+      <h2>其他处理者与披露</h2>
+      <p>我使用下列服务来运营网站。他们只为完成本声明所述用途而处理个人资料：</p>
+      <ul>
+        <li>Supabase：保存咨询记录，以及已保存的预约记录</li>
+        <li>Resend：向您发送确认邮件，并向我发送新咨询通知</li>
+        <li>Cal.com：提供预约日历</li>
+        <li>Google Analytics：在标签启用时提供使用统计</li>
+        <li>Microsoft Clarity：使用记录与热图</li>
+        <li>Google Fonts：提供页面所用字体</li>
+        <li>WhatsApp（Meta）：仅在您选择用 WhatsApp 联系我时</li>
+      </ul>
+      <p>其中部分服务可能在马来西亚以外处理资料。若 PDPA 要求就该跨境转移取得您的同意，则提交表单、预约通话或给我发信息，即视为您就本声明所述用途作出该同意。分析和字体请求会在您打开页面时发生。</p>
+      <p>如果马来西亚法律、法院或监管机构要求，我也可能披露个人资料。</p>
+
+      <h2>保存多久</h2>
+      <p>咨询和预约记录会在我处理您的请求期间、提供您所要求的培训或咨询期间，以及其后一段合理时间内保存，以便回答后续问题并保留一般业务记录。之后我会删除这些记录，或去掉可以识别您的内容。</p>
+      <p>网站本身没有固定的自动删除程序。如果您希望更早删除咨询记录，请发电邮或 WhatsApp 给我，我会删除已无必要继续保存的资料。</p>
+      <p>Google Analytics 和 Microsoft Clarity 按它们自己的期限保存使用数据。我不会用这些工具把网站统计对应到您咨询表单上的姓名。</p>
+
+      <h2>您的权利</h2>
+      <p>根据 PDPA，您可以：</p>
+      <ul>
+        <li>要求查阅我持有的关于您的个人资料</li>
+        <li>如资料不准确、不完整、有误导或已过时，要求更正</li>
+        <li>以书面方式撤回对后续处理的同意，包括任何直接营销（电邮即可）</li>
+        <li>要求我限制处理方式</li>
+        <li>向我投诉。您也可以向马来西亚个人资料保护专员投诉</li>
+      </ul>
+      <p>请发邮件至 <a href="mailto:hello@reesetan.com">hello@reesetan.com</a>，或 WhatsApp <a href="https://wa.me/60163356790">+60 16-335 6790</a>。请说明您要查阅、更正，还是撤回同意，并附上您当时使用的电邮或电话。查阅或更正请求，我会在 PDPA 规定的时间内回复，一般为 21 天。</p>
+      <p>撤回同意不影响已经进行的处理。如果为了完成您已要求的培训，或为了履行法律义务，我仍需保留部分资料，我会告知您。</p>
+
+      <h2>安全</h2>
+      <p>咨询记录保存在 Supabase。任何人都可以提交新的咨询。查阅和更新这些记录仅限于我已登录的管理账户。没有任何存储方式是绝对安全的。请不要通过表单发送密码、身份证号码，或其他人的敏感资料。</p>
+
+      <h2>儿童</h2>
+      <p>本网站用于商业培训和咨询，并非面向儿童。</p>
+
+      <h2>变更</h2>
+      <p>本声明自 2026年12月1日 起生效。如有修改，我会更新本页和生效日期。</p>
+
+      <h2>联系</h2>
+      <p>
+        Reese Tan<br />
+        Reese Tan AI Training<br />
+        <a href="mailto:hello@reesetan.com">hello@reesetan.com</a><br />
+        <a href="tel:+60163356790">+60 16-335 6790</a><br />
+        周一至周五 9:00–18:00（MYT）
+      </p>
+      <p>另见<a href={termsHref}>使用条款</a>。</p>
+    </>
+  ) : (
+    <>
+      <p>
+        This notice explains how Reese Tan (“I”) handles personal data on <a href="https://www.reesetan.com">www.reesetan.com</a>. The site offers AI training and consulting under the name Reese Tan AI Training. It is written for Malaysia’s Personal Data Protection Act 2010 (PDPA).
+      </p>
+
+      <h2>Who is responsible</h2>
+      <p>Reese Tan is the data user for personal data collected through this website.</p>
+      {/*
+        TODO(owner): Insert the SSM registration number and registered business
+        address here once Reese confirms them. Do not publish a guessed number
+        or address. The Petaling Jaya address used elsewhere on the site is a
+        training venue in structured data, not a confirmed registered office.
+      */}
+      <ul>
+        <li>Email: <a href="mailto:hello@reesetan.com">hello@reesetan.com</a></li>
+        <li>Phone / WhatsApp: <a href="tel:+60163356790">+60 16-335 6790</a></li>
+        <li>Hours: Monday to Friday, 9:00–18:00 Malaysia time (MYT)</li>
+      </ul>
+
+      <h2>What this notice covers</h2>
+      <ul>
+        <li>The contact form on the site</li>
+        <li>Booking a call through Cal.com</li>
+        <li>Email and WhatsApp messages you send me</li>
+        <li>Analytics tags on the site</li>
+        <li>Fonts loaded from Google Fonts</li>
+      </ul>
+
+      <h2>Personal data I collect</h2>
+      <h3>Contact form</h3>
+      <p>When you submit the form, I collect:</p>
+      <ul>
+        <li>Name</li>
+        <li>Email address</li>
+        <li>Phone number (WhatsApp is preferred)</li>
+        <li>The service you are interested in: SME / corporate training, hourly consultation, or a marketing strategy review</li>
+        <li>Your goals</li>
+        <li>Team size, if you choose to give it</li>
+        <li>The language of the page you used (English or Chinese)</li>
+      </ul>
+      <p>With that enquiry I also store:</p>
+      <ul>
+        <li>A hash of your IP address, to help spot spam. I do not store the IP address itself.</li>
+        <li>Your browser’s user-agent string</li>
+        <li>A source label, website-form</li>
+        <li>Short notes I add later while handling the enquiry</li>
+      </ul>
+      <p>A hidden field on the form catches automated submissions. People are not asked to fill it in. If it is filled, the submission is discarded and is not stored.</p>
+      <p>Name, email, phone, service, and goals are required so I can reply. Team size is optional. If a required field is missing, the form cannot be sent, and I cannot answer that enquiry through the site. You can skip the form and email or WhatsApp me instead, or simply read the site.</p>
+
+      <h3>Booking a call</h3>
+      <p>
+        The site embeds Cal.com (<a href="https://cal.com/reesetan/30min">cal.com/reesetan/30min</a>) so you can book a free 30-minute call. Cal.com collects what it needs to schedule that call, including your name, email, and the time you choose. If a booking is stored in my own records, those records hold the attendee’s name, email, and the start and end time of the call.
+      </p>
+      <p>Booking is voluntary. You can email or WhatsApp me instead.</p>
+
+      <h3>Messages you send</h3>
+      <p>If you email hello@reesetan.com or message me on WhatsApp (+60 16-335 6790), I receive whatever you include in that message, plus the contact details your email or WhatsApp account shows.</p>
+
+      <h3>How the site is used</h3>
+      <p>The site loads:</p>
+      <ul>
+        <li>Microsoft Clarity, which records how pages are used — for example pages visited, clicks, scrolling, and general device and browser information — so I can see where the site is confusing.</li>
+        <li>Google Analytics, when a measurement ID is configured for that deployment, which records page views and similar usage statistics.</li>
+      </ul>
+      <p>These tools may use cookies or similar storage. They do not receive what you type into the contact form. A light or dark theme choice is saved only in your browser and is not sent to me. The site has no separate cookie settings panel. You can limit cookies in your browser.</p>
+
+      <h3>Fonts</h3>
+      <p>Pages load typefaces from Google Fonts. Google may receive your IP address and browser details when a font file is requested.</p>
+
+      <h2>Why I collect it</h2>
+      <ul>
+        <li>To reply to your enquiry and follow up about training, consultation, or a strategy review</li>
+        <li>To email you a confirmation after you submit the form, and to email me the new enquiry</li>
+        <li>To schedule and hold the call you booked</li>
+        <li>To deliver training or consulting you later agree to, and to keep ordinary records of that work</li>
+        <li>To spot spam and abuse</li>
+        <li>To understand how the site is used and to improve it</li>
+        <li>To meet a legal duty if one applies</li>
+      </ul>
+      <p>You provide this data yourself (the form, a booking, email, or WhatsApp), or your browser produces it when a page loads (analytics and font requests).</p>
+      <p>I do not sell personal data, and I do not use the contact form to send newsletters or marketing that is unrelated to your enquiry. If I ever want to send marketing, I will ask first. You can tell me to stop contacting you at any time.</p>
+
+      <h2>Processors and disclosure</h2>
+      <p>I use the following providers to run the site. They process personal data only for the purposes in this notice:</p>
+      <ul>
+        <li>Supabase — stores enquiry records, and booking records when a booking is saved</li>
+        <li>Resend — sends the confirmation email to you and the new-enquiry email to me</li>
+        <li>Cal.com — hosts the booking calendar</li>
+        <li>Google Analytics — usage statistics, when the tag is enabled</li>
+        <li>Microsoft Clarity — usage recordings and heatmaps</li>
+        <li>Google Fonts — serves the typefaces used on the page</li>
+        <li>WhatsApp (Meta) — only if you choose to message me there</li>
+      </ul>
+      <p>Some of these providers may process data outside Malaysia. Where the PDPA requires your consent for that transfer, submitting the form, booking a call, or messaging me is that consent, for the purposes in this notice. Analytics and font requests happen when you load a page.</p>
+      <p>I may also disclose personal data if Malaysian law, a court, or a regulator requires it.</p>
+
+      <h2>How long I keep it</h2>
+      <p>I keep enquiry and booking records while I am dealing with your request, while I am providing training or consulting you have asked for, and for a reasonable period afterwards so I can answer follow-up questions and keep ordinary business records. I then delete them or remove the details that identify you.</p>
+      <p>The website has no fixed automatic deletion job. If you want an enquiry deleted sooner, email or WhatsApp me and I will delete what I no longer need to keep.</p>
+      <p>Google Analytics and Microsoft Clarity keep usage data on their own schedules. I do not use those tools to attach site statistics to the name on your form.</p>
+
+      <h2>Your rights</h2>
+      <p>Under the PDPA you may:</p>
+      <ul>
+        <li>Ask for access to the personal data I hold about you</li>
+        <li>Ask me to correct it if it is inaccurate, incomplete, misleading, or out of date</li>
+        <li>Withdraw consent to further processing, in writing (email is enough), including any direct marketing</li>
+        <li>Ask me to limit how I process it</li>
+        <li>Complain to me. You may also complain to the Personal Data Protection Commissioner of Malaysia</li>
+      </ul>
+      <p>
+        Email <a href="mailto:hello@reesetan.com">hello@reesetan.com</a> or WhatsApp <a href="https://wa.me/60163356790">+60 16-335 6790</a>. Say whether you want access, a correction, or to withdraw consent, and give the email or phone number you used. I will answer an access or correction request within the time the PDPA sets, which is generally 21 days.
+      </p>
+      <p>Withdrawing consent does not affect processing that has already happened. If I still need the data to finish a training engagement you have asked for, or to meet a legal duty, I may keep that part. I will tell you if that is the case.</p>
+
+      <h2>Security</h2>
+      <p>Enquiry records are stored in Supabase. Anyone can submit a new enquiry. Reading and updating those records is limited to my signed-in admin account. No method of storage is perfect. Please do not send passwords, identity-card numbers, or other people’s sensitive data through the form.</p>
+
+      <h2>Children</h2>
+      <p>This site is for business training and consulting enquiries. It is not aimed at children.</p>
+
+      <h2>Changes</h2>
+      <p>This notice is effective on 1 December 2026. If I change it, I will update this page and the effective date.</p>
+
+      <h2>Contact</h2>
+      <p>
+        Reese Tan<br />
+        Reese Tan AI Training<br />
+        <a href="mailto:hello@reesetan.com">hello@reesetan.com</a><br />
+        <a href="tel:+60163356790">+60 16-335 6790</a><br />
+        Monday to Friday, 9:00–18:00 MYT
+      </p>
+      <p>See also the <a href={termsHref}>Terms of Use</a>.</p>
+    </>
+  )}
+</LegalShell>

@@ -110,7 +110,7 @@ AI rarely fails in the training room. It fails on the first Monday after.
 
 ---
 
-**Want your team to still be using AI a month from now?** [Book a free 15-minute call](https://www.reesetan.com/#booking) or [WhatsApp me](https://wa.me/60163356790). I'll tell you which five tasks to start with.
+**Want your team to still be using AI a month from now?** [Book a free 30-minute call](https://www.reesetan.com/#booking) or [WhatsApp me](https://wa.me/60163356790). I'll tell you which five tasks to start with.
 
 ---
 

@@ -139,7 +139,7 @@ Yes. The Mastering AI workshop is approved by LPPEH (Lembaga Penilai, Pentaksir,
 
 ## Ready to start?
 
-If you're a real estate professional in Malaysia ready to put these workflows to work, [book a free 15-minute consultation](/#contact). We'll look at your current week, identify the 3 highest-leverage AI workflows for your role, and tell you whether your agency qualifies for HRDCorp-funded training.
+If you're a real estate professional in Malaysia ready to put these workflows to work, [book a free 30-minute consultation](/#contact). We'll look at your current week, identify the 3 highest-leverage AI workflows for your role, and tell you whether your agency qualifies for HRDCorp-funded training.
 
 For a deeper look at the training format (5 hours, hands-on, role-specific templates), [see the AI training for property agents page](/ai-training-real-estate-agents). For the full claim process, [read the HRDCorp guide](/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026).
 

@@ -139,7 +139,7 @@ canonical: https://www.reesetan.com/zh/insights/ai-for-real-estate-professionals
 
 ## 准备开始?
 
-如果您是在马来西亚的房地产从业者,准备把这些工作流用起来,[预约 15 分钟免费咨询](/zh/#contact)。我们会看您当前一周的工作,识别您岗位上 3 个最高杠杆的 AI 工作流,并告诉您您的中介公司是否符合 HRDCorp 资助培训的条件。
+如果您是在马来西亚的房地产从业者,准备把这些工作流用起来,[预约 30 分钟免费咨询](/zh/#contact)。我们会看您当前一周的工作,识别您岗位上 3 个最高杠杆的 AI 工作流,并告诉您您的中介公司是否符合 HRDCorp 资助培训的条件。
 
 想更深入了解培训形式(5 小时、实操、岗位专属模板),[查看服务页面](/zh/ai-training-real-estate-agents)。想了解完整报销流程,[阅读 HRDCorp 指南](/zh/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026)。
 

@@ -10,6 +10,7 @@ export const prerender = true;
 
 const SITE = 'https://www.reesetan.com';
 const SERVICES_UPDATED = '2026-11-29';
+const LEGAL_UPDATED = '2026-12-01';
 
 const slugOf = (id: string) => id.replace(/\.md$/, '');
 const day = (d: Date) => d.toISOString().slice(0, 10);
@@ -30,6 +31,10 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/zh`, lastmod: newest, en: `${SITE}/`, zh: `${SITE}/zh` },
     { loc: `${SITE}/insights`, lastmod: newest, en: `${SITE}/insights`, zh: `${SITE}/zh/insights` },
     { loc: `${SITE}/zh/insights`, lastmod: newest, en: `${SITE}/insights`, zh: `${SITE}/zh/insights` },
+    { loc: `${SITE}/privacy`, lastmod: LEGAL_UPDATED, en: `${SITE}/privacy`, zh: `${SITE}/zh/privacy` },
+    { loc: `${SITE}/zh/privacy`, lastmod: LEGAL_UPDATED, en: `${SITE}/privacy`, zh: `${SITE}/zh/privacy` },
+    { loc: `${SITE}/terms`, lastmod: LEGAL_UPDATED, en: `${SITE}/terms`, zh: `${SITE}/zh/terms` },
+    { loc: `${SITE}/zh/terms`, lastmod: LEGAL_UPDATED, en: `${SITE}/terms`, zh: `${SITE}/zh/terms` },
   ];
 
   // Service landing pages (EN + ZH).

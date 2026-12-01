@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PrivacyNotice from '../components/legal/PrivacyNotice.astro';
+
+export const prerender = true;
+---
+
+<Base
+  title="Privacy Notice"
+  description="How Reese Tan handles personal data from the reesetan.com contact form, call bookings, and site analytics, under Malaysia's PDPA 2010."
+  path="/privacy"
+  sectionClass="article-page"
+>
+  <PrivacyNotice locale="en" />
+</Base>

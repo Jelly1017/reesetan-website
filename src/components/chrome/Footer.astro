@@ -76,9 +76,20 @@ const t = (en: string, zh: string) => locale === 'zh' ? zh : en;
 
     <div class="footer__bottom">
       <div>© {year} Reese Tan. {t('All rights reserved.', '版权所有。')}</div>
-      <div style="color: var(--muted-foreground);">
-        {t('Privacy', '隐私')} · {t('Terms', '条款')}
+      <div class="footer__legal">
+        <a href={localizedPath(locale, '/privacy')}>{t('Privacy', '隐私')}</a>
+        <span aria-hidden="true"> · </span>
+        <a href={localizedPath(locale, '/terms')}>{t('Terms', '条款')}</a>
       </div>
     </div>
   </div>
 </footer>
+
+<style>
+  .footer__legal a {
+    color: var(--muted-foreground);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .footer__legal a:hover { color: var(--foreground); }
+</style>

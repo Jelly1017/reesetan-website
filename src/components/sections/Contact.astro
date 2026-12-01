@@ -3,6 +3,7 @@
 // Contact form (React island) + contact card on the right.
 
 import ContactForm from '../crm/ContactForm.tsx';
+import { localizedPath } from '../../lib/i18n';
 
 export interface Props { locale: 'en' | 'zh'; }
 const { locale } = Astro.props;
@@ -31,6 +32,13 @@ const isZh = locale === 'zh';
         </p>
 
         <ContactForm client:load locale={locale} />
+        <p class="contact-privacy">
+          {isZh ? (
+            <>提交此表单，即表示您同意 Reese Tan 使用这些资料回复您的咨询。详见<a href={localizedPath(locale, '/privacy')}>隐私声明</a>。</>
+          ) : (
+            <>By sending this form, you agree that Reese Tan may use these details to reply to your enquiry. See the <a href={localizedPath(locale, '/privacy')}>Privacy Notice</a>.</>
+          )}
+        </p>
       </div>
 
       <!-- Contact card (right, 5 cols) -->
@@ -109,5 +117,17 @@ const isZh = locale === 'zh';
     line-height: 1.5;
     color: var(--muted-foreground);
     margin-top: 4px;
+  }
+  .contact-privacy {
+    margin: 16px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+    max-width: 62ch;
+  }
+  .contact-privacy a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 </style>

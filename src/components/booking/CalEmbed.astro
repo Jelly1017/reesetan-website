@@ -1,14 +1,14 @@
 ---
 // src/components/booking/CalEmbed.astro
 // Embeds Cal.com inline. Configure PUBLIC_CAL_COM_LINK in .env to your Cal.com
-// event-type link, e.g. "reesetan/15min" — that's all that's needed.
+// event-type link, e.g. "reesetan/30min" — that's all that's needed.
 //
 // The embed auto-loads Cal.com's official embed script. If PUBLIC_CAL_COM_LINK
 // is not set, falls back to a "Book via Cal.com" CTA that opens the link in
 // a new tab (graceful degradation).
 
 export interface Props {
-  /** Cal.com event-type slug, e.g. "reesetan/15min" or "reesetan/discovery-call" */
+  /** Cal.com event-type slug, e.g. "reesetan/30min" or "reesetan/discovery-call" */
   calLink?: string;
   /** Layout: "inline" (full) or "compact" (small, modal-style) */
   layout?: 'inline' | 'compact';
