@@ -7,6 +7,7 @@
 //   - skip link, Nav, slot, Footer, WhatsApp float, theme script
 //   - JSON-LD structured data (passed in or built from props)
 //   - GA4 page views, only when PUBLIC_GA_MEASUREMENT_ID is set
+//   - Microsoft Clarity, when the project ID (env or the public default) is valid
 
 import '../styles/globals.css';
 import Nav from '../components/chrome/Nav.astro';
@@ -46,6 +47,18 @@ const rawGaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 const gaId = typeof rawGaId === 'string' && /^G-[A-Z0-9]+$/.test(rawGaId.trim())
   ? rawGaId.trim()
   : '';
+
+// Clarity project IDs are public (they ship in the page source) and are
+// lowercase letters and numbers, 6–20 characters. An unset or blank env
+// value falls back to the default project so the tag works without a
+// Vercel env change. Anything that is not an ID skips the tag.
+const DEFAULT_CLARITY_PROJECT_ID = 'zm1gqu1shw';
+const rawClarityId = import.meta.env.PUBLIC_CLARITY_PROJECT_ID;
+const clarityCandidate =
+  typeof rawClarityId === 'string' && rawClarityId.trim()
+    ? rawClarityId.trim()
+    : DEFAULT_CLARITY_PROJECT_ID;
+const clarityId = /^[a-z0-9]{6,20}$/.test(clarityCandidate) ? clarityCandidate : '';
 ---
 
 <!doctype html>
@@ -62,6 +75,11 @@ const gaId = typeof rawGaId === 'string' && /^G-[A-Z0-9]+$/.test(rawGaId.trim())
           gtag('config', gaId);
         </script>
       </>
+    )}
+    {clarityId && (
+      <script type="text/javascript" is:inline define:vars={{ clarityId }}>
+        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", clarityId);
+      </script>
     )}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

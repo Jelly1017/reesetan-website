@@ -42,6 +42,8 @@ Fill in the four required values:
 
 Optional: `PUBLIC_GA_MEASUREMENT_ID` — GA4 web stream ID. When it is set, every page loads the Google tag and records a page view. When it is unset, the tag is omitted.
 
+Optional: `PUBLIC_CLARITY_PROJECT_ID` — Microsoft Clarity project ID. Every page loads the Clarity tag. When it is unset, the site uses `zm1gqu1shw`. The tag is omitted unless the ID matches `/^[a-z0-9]{6,20}$/`.
+
 ### 6) Run locally
 ```bash
 npm run dev
@@ -234,7 +236,7 @@ The site currently uses Google Fonts via `<link>` in `Base.astro`. For best perf
 - Supabase RLS: only authenticated users can read/update/delete leads; anyone can INSERT (for the public form)
 - Every admin action is recorded in `audit_log`
 - Passwords are managed by Supabase Auth (bcrypt) — never stored in this app
-- No cookie banner. The only third-party scripts are Cal.com (loaded only when the booking section is in view) and, when `PUBLIC_GA_MEASUREMENT_ID` is set, the Google tag for GA4 page views
+- No cookie banner. The third-party scripts are Cal.com (loaded only when the booking section is in view), Microsoft Clarity (project `zm1gqu1shw` unless `PUBLIC_CLARITY_PROJECT_ID` is a different valid ID), and, when `PUBLIC_GA_MEASUREMENT_ID` is set, the Google tag for GA4 page views
 
 ---
 
