@@ -1,0 +1,33 @@
+---
+// Shared hero + prose frame for the privacy notice and terms of use.
+import type { Locale } from '../../lib/i18n';
+
+export interface Props {
+  locale: Locale;
+  kicker: string;
+  title: string;
+  lede: string;
+}
+
+const { locale, kicker, title, lede } = Astro.props;
+const isZh = locale === 'zh';
+---
+
+<section class="article-hero">
+  <div class="article-hero__inner">
+    <span class="article-hero__category">{kicker}</span>
+    <h1 class="article-hero__title">{title}</h1>
+    <p class="article-hero__desc">{lede}</p>
+    <div class="article-meta">
+      <span>{isZh ? '生效日期：2026年12月1日' : 'Effective 1 December 2026'}</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-narrow">
+    <article class="prose">
+      <slot />
+    </article>
+  </div>
+</section>

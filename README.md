@@ -23,8 +23,8 @@ npm install
 
 ### 3) Set up the booking (one-time)
 1. Create a free Cal.com account: https://cal.com
-2. Create an event type (e.g. "15-min consultation")
-3. Copy the event link — it looks like `cal.com/reesetan/15min`
+2. Create an event type (e.g. "30-min consultation")
+3. Copy the event link — it looks like `cal.com/reesetan/30min`
 
 ### 4) Set up email notifications (one-time)
 1. Create a free Resend account: https://resend.com
@@ -172,7 +172,7 @@ This site uses **Option B (Evolve to 2026)** from the `reesetan-manus-archive/de
 4. Check Supabase logs: Supabase → Logs → Auth
 
 ### Cal.com embed doesn't load
-1. Check `PUBLIC_CAL_COM_LINK` is set (e.g. `reesetan/15min`)
+1. Check `PUBLIC_CAL_COM_LINK` is set (e.g. `reesetan/30min`)
 2. The link is case-sensitive
 3. Try opening the link in a new tab — does it work there?
 4. Check browser console for errors

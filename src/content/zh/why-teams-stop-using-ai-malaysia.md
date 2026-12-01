@@ -113,7 +113,7 @@ AI 很少在课堂上失败。它失败在上完课后的第一个星期一。
 
 ---
 
-**想让你的团队一个月后还在用 AI？** [预约 15 分钟免费咨询](https://www.reesetan.com/zh#booking)，或 [WhatsApp 我](https://wa.me/60163356790)。我会告诉你应该从哪 5 个任务开始。
+**想让你的团队一个月后还在用 AI？** [预约 30 分钟免费咨询](https://www.reesetan.com/zh#booking)，或 [WhatsApp 我](https://wa.me/60163356790)。我会告诉你应该从哪 5 个任务开始。
 
 ---
 

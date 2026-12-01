@@ -1,0 +1,157 @@
+---
+import LegalShell from './LegalShell.astro';
+import { localizedPath, type Locale } from '../../lib/i18n';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+const privacyHref = localizedPath(locale, '/privacy');
+---
+
+<LegalShell
+  locale={locale}
+  kicker={isZh ? '法律' : 'Legal'}
+  title={isZh ? '使用条款' : 'Terms of Use'}
+  lede={isZh
+    ? '使用 reesetan.com 的条款。本网站由 AI MARKETING LAB CONSULTANCY 运营，Reese Tan 以 Reese Tan AI Training 的名义提供培训。'
+    : 'Terms for using reesetan.com, operated by AI MARKETING LAB CONSULTANCY. Reese Tan provides the training under the name Reese Tan AI Training.'}
+>
+  {isZh ? (
+    <>
+      <p>
+        本条款适用于您使用 <a href="https://www.reesetan.com">www.reesetan.com</a>。本网站由 AI MARKETING LAB CONSULTANCY 运营。Reese Tan 以 Reese Tan AI Training 的名义提供 AI 培训与咨询。使用本网站即表示您同意本条款。如果不同意，请不要使用本网站。
+      </p>
+
+      <h2>本网站是谁的</h2>
+      {/*
+        TODO(owner): Insert the registered business address of AI MARKETING LAB
+        CONSULTANCY here once Reese confirms it. Do not publish a guessed address.
+        The Petaling Jaya address used elsewhere on the site is a training venue
+        in structured data, not a confirmed registered office.
+      */}
+      <p>
+        运营者是 AI MARKETING LAB CONSULTANCY，SSM 注册号码 202603208346（JM1048103-T）。Reese Tan 是本网站上的培训师，培训品牌是 Reese Tan AI Training。联系方式：<a href="mailto:hello@reesetan.com">hello@reesetan.com</a>，电话 / WhatsApp <a href="tel:+60163356790">+60 16-335 6790</a>。工作时间为周一至周五 9:00–18:00（马来西亚时间，MYT）。
+      </p>
+
+      <h2>本网站提供什么</h2>
+      <p>本网站介绍培训与咨询、刊登文章，并让您提交咨询或预约通话。文章和页面是关于在工作中使用 AI 的一般信息。它们不是法律、税务、财务或雇佣建议，也不保证某个工具或做法适合您的业务。</p>
+
+      <h2>咨询与免费通话</h2>
+      <p>联系表单和 Cal.com 日历（<a href="https://cal.com/reesetan/30min">cal.com/reesetan/30min</a>，一次 30 分钟的通话）是您提出交谈请求的方式。提交表单或预约一个时段，本身并不构成培训或咨询合同。付费安排仅在我们确认范围、日期和费用之后成立，通常通过电邮或 WhatsApp 确认。</p>
+      <p>预约的通话是免费的，时长 30 分钟，您没有购买任何服务的义务。如果我无法承接，我可以拒绝或改期。</p>
+
+      <h2>培训、费用与报销</h2>
+      <p>网站上公布的价格和课程详情可能会变动。实际费用以开课前确认的为准。雇主能否通过 HRD Corp 报销，取决于该雇主的登记情况、课程本身，以及当时的 HRD Corp 规则。页面如写明课程获 LPPEH 批准并附有 CPD 学时，是否记入您的续期记录，取决于该批准以及您本人的记录。HRD Corp 和 LPPEH 的决定不由我控制。</p>
+
+      <h2>您提供的内容</h2>
+      <p>请提供准确的联系方式。除非您有权分享，并且该信息是这次咨询所需要的，否则请不要发送您无权分享的资料，包括客户或员工的保密信息。</p>
+
+      <h2>合理使用</h2>
+      <p>请勿滥用本网站。这包括试图破坏或使网站过载、未经允许进入管理后台、通过表单发送垃圾信息，或以干扰网站的方式抓取内容。</p>
+
+      <h2>知识产权</h2>
+      <p>除非页面另有说明，网站上的文字、文章和其他内容归 AI MARKETING LAB CONSULTANCY 所有。Reese Tan 的名称和标志是该品牌的一部分。您可以链接到公开页面。未经书面许可，不得复制课程材料、转载文章，或将 Reese Tan 的名称或标志用于您自己的培训产品。</p>
+
+      <h2>其他服务</h2>
+      <p>预约使用 Cal.com。联系可能使用 WhatsApp、电邮、LinkedIn 或 Facebook。这些服务有各自的条款。个人资料的处理方式见<a href={privacyHref}>隐私声明</a>。</p>
+
+      <h2>不保证结果</h2>
+      <p>培训注重实操。结果取决于参与的人、使用的工具和具体工作。我不保证特定的省时效果、排名、报销结果或商业成果。</p>
+
+      <h2>责任</h2>
+      <p>本网站按现状提供。在马来西亚法律允许的范围内，AI MARKETING LAB CONSULTANCY 不对因使用本网站、依赖某篇文章，或因第三方服务导致表单或预约失败而造成的损失负责。本条款不排除马来西亚法律不允许排除的责任。</p>
+
+      <h2>隐私</h2>
+      <p>个人资料按照<a href={privacyHref}>隐私声明</a>处理。</p>
+
+      <h2>变更</h2>
+      <p>我可以在本页发布新版本来更新这些条款，并更改页首的生效日期。该日期之后继续使用网站，即表示您接受更新。已经确认的培训安排，仍以当时的约定为准，不受之后网站条款变更的影响。</p>
+
+      <h2>法律</h2>
+      <p>本条款受马来西亚法律管辖。马来西亚法院具有管辖权。</p>
+
+      <h2>语言</h2>
+      <p>本条款以英文和简体中文发布，两种文本意在表达相同内容。如有差异，以英文版本为准。</p>
+
+      <h2>联系</h2>
+      <p>
+        AI MARKETING LAB CONSULTANCY<br />
+        SSM 注册号码 202603208346（JM1048103-T）<br />
+        Reese Tan · Reese Tan AI Training<br />
+        <a href="mailto:hello@reesetan.com">hello@reesetan.com</a><br />
+        <a href="tel:+60163356790">+60 16-335 6790</a><br />
+        周一至周五 9:00–18:00（MYT）
+      </p>
+    </>
+  ) : (
+    <>
+      <p>
+        These terms cover your use of <a href="https://www.reesetan.com">www.reesetan.com</a>. The site is operated by AI MARKETING LAB CONSULTANCY. Reese Tan provides the AI training and consulting under the name Reese Tan AI Training. By using the site you agree to these terms. If you do not agree, please do not use the site.
+      </p>
+
+      <h2>Who operates the site</h2>
+      {/*
+        TODO(owner): Insert the registered business address of AI MARKETING LAB
+        CONSULTANCY here once Reese confirms it. Do not publish a guessed address.
+        The Petaling Jaya address used elsewhere on the site is a training venue
+        in structured data, not a confirmed registered office.
+      */}
+      <p>
+        The operator is AI MARKETING LAB CONSULTANCY, SSM registration no. 202603208346 (JM1048103-T). Reese Tan is the trainer and the person named on this site. The training brand is Reese Tan AI Training. Contact: <a href="mailto:hello@reesetan.com">hello@reesetan.com</a>, phone / WhatsApp <a href="tel:+60163356790">+60 16-335 6790</a>. Hours are Monday to Friday, 9:00–18:00 Malaysia time (MYT).
+      </p>
+
+      <h2>What the site is</h2>
+      <p>The site describes training and consulting, publishes articles, and lets you send an enquiry or book a call. Articles and pages are general information about using AI at work. They are not legal, tax, financial, or employment advice, and they are not a promise that a particular tool or workflow will suit your business.</p>
+
+      <h2>Enquiries and the free call</h2>
+      <p>The contact form and the Cal.com calendar (<a href="https://cal.com/reesetan/30min">cal.com/reesetan/30min</a>, a 30-minute call) are how you ask for a conversation. Sending the form, or booking a slot, does not by itself create a contract for training or consulting. A paid engagement starts only when we have agreed the scope, date, and fee, usually by email or WhatsApp.</p>
+      <p>The booked call is free, lasts 30 minutes, and does not oblige you to buy anything. I may decline or reschedule a request that I cannot take.</p>
+
+      <h2>Training, fees, and claims</h2>
+      <p>Prices and programme details published on the site can change. The fee that applies is the one confirmed before the session. Whether an employer can claim a course through HRD Corp depends on that employer’s registration, the course, and HRD Corp’s rules at the time. Where a page describes a programme as LPPEH-approved with CPD hours, whether those hours land on your renewal record depends on that approval and on your own record. I do not control HRD Corp or LPPEH decisions.</p>
+
+      <h2>What you send me</h2>
+      <p>Please give accurate contact details. Do not send information you are not allowed to share, including confidential information about your clients or staff, unless you have the right to share it and it is needed for the enquiry.</p>
+
+      <h2>Acceptable use</h2>
+      <p>Do not misuse the site. That includes trying to break or overload it, accessing the admin area without permission, sending spam through the form, or scraping the site in a way that disrupts it.</p>
+
+      <h2>Intellectual property</h2>
+      <p>The text, articles, and other content on the site belong to AI MARKETING LAB CONSULTANCY unless a page says otherwise. The Reese Tan name and logo are part of that brand. You may link to public pages. You may not copy course materials, republish articles, or use the Reese Tan name or logo for your own training product without written permission.</p>
+
+      <h2>Other services</h2>
+      <p>Booking uses Cal.com. Messaging may use WhatsApp, email, LinkedIn, or Facebook. Those services have their own terms. Personal data is handled as described in the <a href={privacyHref}>Privacy Notice</a>.</p>
+
+      <h2>No guarantee of results</h2>
+      <p>Training is practical. Results depend on the people, the tools, and the work. I do not guarantee a particular time saving, ranking, claim outcome, or business result.</p>
+
+      <h2>Liability</h2>
+      <p>The site is provided as it is. To the extent Malaysian law allows, AI MARKETING LAB CONSULTANCY is not liable for loss arising from use of the site, reliance on an article, or a booking or form that fails because of a third-party service. Nothing in these terms excludes liability that Malaysian law does not allow to be excluded.</p>
+
+      <h2>Privacy</h2>
+      <p>Personal data is handled as described in the <a href={privacyHref}>Privacy Notice</a>.</p>
+
+      <h2>Changes</h2>
+      <p>I may update these terms by posting a new version on this page and changing the effective date at the top. Continuing to use the site after that date means you accept the update. A training engagement we have already confirmed is governed by what we agreed at the time, not by a later change to these website terms.</p>
+
+      <h2>Law</h2>
+      <p>These terms are governed by the laws of Malaysia. The courts of Malaysia have jurisdiction.</p>
+
+      <h2>Language</h2>
+      <p>These terms are published in English and Simplified Chinese. They are meant to say the same thing. If there is a difference, the English version is the one I will rely on.</p>
+
+      <h2>Contact</h2>
+      <p>
+        AI MARKETING LAB CONSULTANCY<br />
+        SSM registration no. 202603208346 (JM1048103-T)<br />
+        Reese Tan · Reese Tan AI Training<br />
+        <a href="mailto:hello@reesetan.com">hello@reesetan.com</a><br />
+        <a href="tel:+60163356790">+60 16-335 6790</a><br />
+        Monday to Friday, 9:00–18:00 MYT
+      </p>
+    </>
+  )}
+</LegalShell>

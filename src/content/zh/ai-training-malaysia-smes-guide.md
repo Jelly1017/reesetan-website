@@ -141,7 +141,7 @@ canonical: https://www.reesetan.com/zh/insights/ai-training-malaysia-smes-guide
 
 5 小时的 *Mastering AI:Smart Prompts, Sharp Writing, Solid Research* 项目正好落在甜蜜点。它是 **HRDC 认证、HRD Corp 可报销、LPPEH 批准(5 CPD 学时)、双语(英语 + 中文)、围绕你团队周一就会用的 6 个免费工具设计**。
 
-**下一步:** [预约一次免费的 15 分钟 WhatsApp 通话](/#booking),聊一聊公开工作坊和定制内训哪个更适合你的团队。
+**下一步:** [预约一次免费的 30 分钟 WhatsApp 通话](/#booking),聊一聊公开工作坊和定制内训哪个更适合你的团队。
 
 ---
 

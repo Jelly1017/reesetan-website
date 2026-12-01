@@ -59,7 +59,7 @@ Eight questions. Two posts a week. **One month of content from one recording ses
 
 ## Where can I learn this workflow?
 
-This is the workflow I'll be teaching in my course. If you want to know when it opens, or bring it to your agency, [WhatsApp me](https://wa.me/60163356790) or [book a free 15-minute call](https://www.reesetan.com/#booking).
+This is the workflow I'll be teaching in my course. If you want to know when it opens, or bring it to your agency, [WhatsApp me](https://wa.me/60163356790) or [book a free 30-minute call](https://www.reesetan.com/#booking).
 
 ## Your first video starts with one question
 
