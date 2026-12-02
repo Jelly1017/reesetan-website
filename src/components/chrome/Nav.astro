@@ -27,7 +27,20 @@ const otherLocaleHref = localizedPath(otherLocale, currentPath) + currentHash;
 <header class="nav">
   <div class="nav__inner">
     <a href={localizedPath(locale, '/')} class="nav__brand" aria-label="Reese Tan — Home">
-      <img src="/images/reese-logo-light.png" alt="Reese" class="nav__logo" width="180" height="60" />
+      <img
+        src="/images/ai-lab-horizontal-r-gradient-light-transparent.svg"
+        alt="ai/lab"
+        class="nav__logo brand-logo--light"
+        width="124"
+        height="40"
+      />
+      <img
+        src="/images/ai-lab-horizontal-r-gradient-dark-transparent@2x.png"
+        alt="ai/lab"
+        class="nav__logo brand-logo--dark"
+        width="124"
+        height="40"
+      />
     </a>
 
     <nav class="nav__menu" aria-label="Primary">
@@ -36,12 +49,12 @@ const otherLocaleHref = localizedPath(otherLocale, currentPath) + currentHash;
       ))}
     </nav>
 
-    <div style="display: flex; align-items: center; gap: 12px;">
+    <div style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
       <!-- Language toggle -->
       <a
         href={otherLocaleHref}
         hreflang={otherLocale === 'zh' ? 'zh-Hans' : 'en'}
-        style="display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;"
+        style="display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; flex-shrink: 0;"
         aria-label={`Switch to ${otherLocale === 'zh' ? '中文' : 'English'}`}
       >
         {otherLocale === 'zh' ? '中文' : 'EN'}

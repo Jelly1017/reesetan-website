@@ -1,13 +1,13 @@
 // Build a 1200x630 OG share card. Layout:
 //   - Photo (right 58%): retouched training room
 //   - Dark gradient text panel (left)
-//   - Coral brand logo (top-left, on the text panel)
+//   - ai/lab mark (top-left, on the text panel)
 //   - Headline + subtitle + 3 trust pills (text panel, left)
 const sharp = require('sharp');
 const fs = require('fs');
 
 const photoPath = 'public/images/training-coaching.jpg';
-const logoPath = 'public/images/reese-logo-coral.png';
+const logoPath = 'public/images/ai-lab-horizontal-r-gradient-dark-transparent@2x.png';
 const W = 1200, H = 630;
 const rightW = Math.round(W * 0.58);  // 696 px reserved for the photo column
 
@@ -20,9 +20,9 @@ Promise.all([
       .resize(rightW, H, { fit: 'cover', position: 'center' })
       .toBuffer({ resolveWithObject: true });
   }),
-  // Logo: read the coral logo image and resize to a fixed height (preserves aspect ratio)
+  // Logo: light mark for the dark panel. 80px keeps the wider wordmark inside the text column.
   sharp(logoPath).metadata().then(meta => {
-    const targetH = 180;
+    const targetH = 80;
     const targetW = Math.round(meta.width * (targetH / meta.height));
     return sharp(logoPath)
       .resize(targetW, targetH, { fit: 'inside' })

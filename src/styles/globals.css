@@ -330,7 +330,31 @@
     display: flex; align-items: center; justify-content: space-between; gap: 24px;
   }
   .nav__brand { display: inline-flex; align-items: center; }
-  .nav__logo { display: block; height: 40px; width: auto; }
+  .nav__logo { display: block; height: 40px; width: auto; flex-shrink: 0; max-width: none; }
+  /* The wordmark is ~3.1:1, so a 40px mark is 124px wide. Keep it that size
+     beside the language toggle and WhatsApp button; only the narrowest
+     phones step the height down so the row still fits without overlap. */
+  @media (max-width: 420px) {
+    .nav__inner { gap: 12px; }
+  }
+  @media (max-width: 380px) {
+    .nav__inner { gap: 8px; padding-inline: 12px; }
+    .nav__logo { height: 32px; }
+    .nav .btn--sm { padding-inline: 12px; }
+  }
+  @media (max-width: 340px) {
+    .nav__inner { padding-inline: 8px; }
+    .nav__logo { height: 30px; }
+    .nav .btn--sm { padding-inline: 10px; }
+  }
+  /* Ink SVG on light paper; light PNG on dark surfaces. One is in the layout at a time. */
+  .brand-logo--dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .brand-logo--light { display: none !important; }
+    :root:not([data-theme="light"]) .brand-logo--dark { display: block !important; }
+  }
+  [data-theme="dark"] .brand-logo--light { display: none !important; }
+  [data-theme="dark"] .brand-logo--dark { display: block !important; }
   .nav__brand .dot { color: var(--primary); }
   .nav__menu { display: flex; align-items: center; gap: 24px; }
   @media (max-width: 768px) { .nav__menu { display: none; } }
