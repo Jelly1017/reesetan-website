@@ -106,8 +106,23 @@ export default function AdminDashboard({ initialLeads, adminEmail }: Props) {
       {/* Top bar */}
       <header style={{ background: 'var(--card)', borderBottom: '1px solid var(--border)', padding: '16px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <a href="/" style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700 }}>
-            Reese<span style={{ color: 'var(--primary)' }}>.</span>
+          <a href="/" style={{ display: 'inline-flex', alignItems: 'center', fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700 }}>
+            <img
+              src="/images/ai-lab-horizontal-r-gradient-light-transparent.svg"
+              alt="ai/lab"
+              className="brand-logo--light"
+              style={{ display: 'block', height: 40, width: 'auto' }}
+              width={124}
+              height={40}
+            />
+            <img
+              src="/images/ai-lab-horizontal-r-gradient-dark-transparent@2x.png"
+              alt="ai/lab"
+              className="brand-logo--dark"
+              style={{ height: 40, width: 'auto' }}
+              width={124}
+              height={40}
+            />
             <span style={{ marginLeft: 8, fontSize: 12, color: 'var(--muted-foreground)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Admin</span>
           </a>
         </div>
