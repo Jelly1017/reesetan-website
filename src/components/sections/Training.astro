@@ -58,7 +58,11 @@ const usps = isZh ? [
     <div style="text-align: center; max-width: 700px; margin: 0 auto 32px;">
       <span class="badge badge--outlined" style="margin-bottom: 12px;">{isZh ? '旗舰课程' : 'Flagship Programme'}</span>
       <h2 style="margin: 0 0 16px; font-size: clamp(2rem, 3.5vw + 1rem, 3.5rem);">
-        {isZh ? '掌握 AI:聪明的提示、锋利的写作、扎实的研究' : 'Mastering AI: Smart Prompts, Sharp Writing, Solid Research'}
+        {isZh ? (
+          <>掌握 AI:<span class="headline-accent">聪明的提示、锋利的写作、扎实的研究</span></>
+        ) : (
+          <>Mastering AI: <span class="headline-accent">Smart Prompts, Sharp Writing, Solid Research</span></>
+        )}
       </h2>
       <p style="color: var(--muted-foreground); font-size: 1.125rem;">
         {isZh ? '为职场人士打造的完整 AI 培训方案' : 'A complete AI training programme for working professionals'}
@@ -92,7 +96,7 @@ const usps = isZh ? [
       </style>
       {modules.map(m => (
         <div class="card">
-          <div class="text-mono" style="font-size: 12px; color: var(--primary); font-weight: 600; margin-bottom: 8px;">{m.num}</div>
+          <div style="font-family: var(--font-sans); font-size: 12px; color: var(--primary); font-weight: 700; margin-bottom: 8px; letter-spacing: 0.04em;">{m.num}</div>
           <h4 style="margin: 0 0 8px;">{m.title}</h4>
           <p style="font-size: 14px; color: var(--muted-foreground); line-height: 1.5; margin: 0;">{m.body}</p>
         </div>
@@ -105,7 +109,7 @@ const usps = isZh ? [
       <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px;">
         {deliverables.map((d, i) => (
           <li style="display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-md);">
-            <span class="text-mono" style="color: var(--primary); font-weight: 600; flex-shrink: 0;">{String(i + 1).padStart(2, '0')}</span>
+            <span style="font-family: var(--font-sans); color: var(--primary); font-weight: 700; flex-shrink: 0;">{String(i + 1).padStart(2, '0')}</span>
             <span style="font-size: 15px;">{d}</span>
           </li>
         ))}

@@ -138,12 +138,12 @@ export default function AdminDashboard({ initialLeads, adminEmail }: Props) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 12, marginBottom: 32 }}>
           <div className="card" style={{ padding: 20 }}>
             <div style={{ fontSize: 12, color: 'var(--muted-foreground)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>Total</div>
-            <div className="text-mono" style={{ fontSize: 32, fontWeight: 700, color: 'var(--primary)', marginTop: 4 }}>{stats.total}</div>
+            <div style={{ fontSize: 32, fontWeight: 800, color: 'var(--primary)', marginTop: 4, letterSpacing: '-0.02em' }}>{stats.total}</div>
           </div>
           {LEAD_STATUSES.map(s => (
             <div key={s} className="card" style={{ padding: 20 }}>
               <div style={{ fontSize: 11, color: 'var(--muted-foreground)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>{STATUS_LABELS[s]}</div>
-              <div className="text-mono" style={{ fontSize: 24, fontWeight: 600, marginTop: 4 }}>{stats.byStatus[s] || 0}</div>
+              <div style={{ fontSize: 24, fontWeight: 700, marginTop: 4, letterSpacing: '-0.02em' }}>{stats.byStatus[s] || 0}</div>
             </div>
           ))}
         </div>

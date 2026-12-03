@@ -18,6 +18,8 @@ export interface ServiceCopy {
   description: string;       // meta description, ~150 chars
   eyebrow: string;
   h1: string;
+  /** Substring of h1 painted brand blue. Omitted when the line has no audience or keyword phrase. */
+  h1Accent?: string;
   lead: string;              // 2–3 sentences: the quotable direct answer
   badges: string[];
   facts: Array<{ label: string; value: string }>;
@@ -36,6 +38,7 @@ const en: Record<ServiceKey, ServiceCopy> = {
     description: 'Hands-on, in-house AI training for Malaysian SME and corporate teams. HRDC accredited trainer, HRD Corp claimable, in English or Chinese. Min 10 pax.',
     eyebrow: 'SME & Corporate Training',
     h1: 'Corporate AI Training in Malaysia, HRDC Claimable',
+    h1Accent: 'HRDC Claimable',
     lead: 'A hands-on AI workshop run at your office, for your team, on your real work. Reese Tan is an HRDC Accredited Trainer, so HRD Corp registered companies can claim the fee. Teams leave with prompts, an AI assistant and a 5-task action plan they use the next day.',
     badges: ['HRD Corp Claimable', 'HRDC Accredited', 'Min 10 pax', 'Half / Full day', 'EN / 中文'],
     facts: [
@@ -124,6 +127,7 @@ const en: Record<ServiceKey, ServiceCopy> = {
     description: 'Hands-on AI course for Malaysian property agents, negotiators and valuers. LPPEH approved for 5 CPD hours and HRD Corp claimable. Free tools only.',
     eyebrow: 'For Property Professionals',
     h1: 'AI Training for Real Estate Agents in Malaysia (LPPEH 5 CPD Hours)',
+    h1Accent: 'Real Estate Agents',
     lead: 'A 5-hour, hands-on AI course for property agents, negotiators, property managers and valuers. It is LPPEH approved for 5 CPD hours and HRD Corp claimable, so you renew your CPD and your agency can claim the fee. You leave with AI workflows for listings, leads and content.',
     badges: ['LPPEH 5 CPD Hours', 'HRD Corp Claimable', '5 hours', 'EN / 中文'],
     facts: [
@@ -194,6 +198,7 @@ const en: Record<ServiceKey, ServiceCopy> = {
     description: 'Mastering AI: Smart Prompts, Sharp Writing, Solid Research. A 5-hour hands-on AI course with 6 modules and 5 deliverables. HRD Corp claimable, LPPEH 5 CPD hours.',
     eyebrow: 'Flagship Programme',
     h1: 'Mastering AI: Smart Prompts, Sharp Writing, Solid Research',
+    h1Accent: 'Smart Prompts, Sharp Writing, Solid Research',
     lead: 'Mastering AI is a 5-hour, hands-on AI course for working professionals. In one session you build real AI workflows with free tools, and leave with 5 finished deliverables. It is HRD Corp claimable and LPPEH approved for 5 CPD hours.',
     badges: ['5 hours', 'HRD Corp Claimable', 'LPPEH 5 CPD Hours', 'EN / 中文', 'Laptop or phone'],
     facts: [
@@ -268,6 +273,7 @@ const zh: Record<ServiceKey, ServiceCopy> = {
     description: '为马来西亚中小企业和企业团队提供实操 AI 内训。HRDC 认证培训师,HRD Corp 可报销,中文或英文授课,10 人起。',
     eyebrow: '中小企业 & 企业培训',
     h1: '马来西亚企业 AI 培训(HRDC 可报销)',
+    h1Accent: 'HRDC 可报销',
     lead: '在您的公司、为您的团队、用您真实的工作内容进行的实操 AI 工作坊。Reese Tan 是 HRDC 认证培训师,已注册 HRD Corp 的公司可以报销费用。学员带走提示模板、AI 助手和 5 任务行动计划,第二天就能用。',
     badges: ['HRD Corp 可报销', 'HRDC 认证', '10 人起', '半天 / 全天', 'EN / 中文'],
     facts: [
@@ -356,6 +362,7 @@ const zh: Record<ServiceKey, ServiceCopy> = {
     description: '为马来西亚房地产经纪、物业经理和估价师设计的实操 AI 课程。LPPEH 认可 5 CPD 学时,HRD Corp 可报销,只用免费工具。',
     eyebrow: '地产从业者专属',
     h1: '马来西亚房地产经纪 AI 培训(LPPEH 5 CPD 学时)',
+    h1Accent: '房地产经纪',
     lead: '为房地产经纪、物业经理和估价师设计的 5 小时实操 AI 课程。课程获 LPPEH 认可 5 CPD 学时,并可向 HRD Corp 报销:您完成 CPD,公司报销费用。学完就有用于房源、客户和内容的 AI 工作流。',
     badges: ['LPPEH 5 CPD 学时', 'HRD Corp 可报销', '5 小时', 'EN / 中文'],
     facts: [
@@ -426,6 +433,7 @@ const zh: Record<ServiceKey, ServiceCopy> = {
     description: '掌握 AI:聪明的提示、锋利的写作、扎实的研究。5 小时实操 AI 课程,6 个模块、5 项成果。HRD Corp 可报销,LPPEH 5 CPD 学时。',
     eyebrow: '旗舰课程',
     h1: '掌握 AI:聪明的提示、锋利的写作、扎实的研究',
+    h1Accent: '聪明的提示、锋利的写作、扎实的研究',
     lead: 'Mastering AI 是为职场人士设计的 5 小时实操 AI 课程。一次课用免费工具搭建真实的 AI 工作流,带走 5 项完成的成果。课程可向 HRD Corp 报销,并获 LPPEH 认可 5 CPD 学时。',
     badges: ['5 小时', 'HRD Corp 可报销', 'LPPEH 5 CPD 学时', 'EN / 中文', '笔记本或手机'],
     facts: [

@@ -74,22 +74,15 @@ const hasCal = Boolean(calLink);
 
       window.Cal("init", "reesetan-booking", { origin: "https://cal.com" });
 
-      // Prefill if name/email is known (e.g. coming from a logged-in user)
-      const prefill = document.querySelector('.cal-embed')?.getAttribute('data-prefill');
-      if (prefill) {
-        try {
-          const data = JSON.parse(prefill);
-          window.Cal.ns["reesetan-booking"]("ui", {
-            theme: "light",
-            cssVarsPerTheme: {
-              light: { "cal-brand": "#c84a1a" },
-              dark: { "cal-brand": "#d96b3d" },
-            },
-            hideEventTypeDetails: false,
-            layout: document.querySelector('.cal-embed')?.getAttribute('data-cal-layout') || 'month_view',
-          });
-        } catch (e) {}
-      }
+      window.Cal.ns["reesetan-booking"]("ui", {
+        theme: "light",
+        cssVarsPerTheme: {
+          light: { "cal-brand": "#1A4FE0" },
+          dark: { "cal-brand": "#6B8CFF" },
+        },
+        hideEventTypeDetails: false,
+        layout: document.querySelector('.cal-embed')?.getAttribute('data-cal-layout') || 'month_view',
+      });
 
       const link = document.querySelector('.cal-embed')?.getAttribute('data-cal-link');
       if (link) {

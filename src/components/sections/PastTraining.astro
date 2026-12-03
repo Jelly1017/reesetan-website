@@ -197,7 +197,7 @@ const photos = [
     border-bottom: 1px solid var(--border);
   }
   .pt-subsection__index {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 600;
     color: var(--primary);
@@ -208,10 +208,11 @@ const photos = [
   .pt-subsection__title {
     font-family: var(--font-display);
     font-size: clamp(1.5rem, 2vw + 0.5rem, 2rem);
-    font-weight: 700;
-    line-height: 1.1;
+    font-weight: 800;
+    line-height: 1.15;
     margin: 0 0 6px;
-    color: var(--foreground);
+    letter-spacing: -0.02em;
+    color: var(--headline);
   }
   .pt-subsection__sub {
     font-size: 14px;
@@ -348,7 +349,7 @@ const photos = [
     letter-spacing: -0.005em;
   }
   .gallery-card__cap-meta {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 500;
     color: var(--muted-foreground);
