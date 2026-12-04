@@ -43,13 +43,16 @@ const isZh = locale === 'zh';
           />
         </div>
 
-        <!-- H1 — kinetic Fraunces (Option B signature) -->
-        <h1 class="kinetic-fraunces" style="margin: 0 0 16px;">
-          {isZh ? '中小企业与企业的 AI 培训师' : 'AI Trainer for SMEs & Corporate Teams'}
+        <h1 style="margin: 0 0 16px;">
+          {isZh ? (
+            <><span class="headline-accent">中小企业与企业</span>的 AI 培训师</>
+          ) : (
+            <>AI Trainer for <span class="headline-accent">SMEs & Corporate Teams</span></>
+          )}
         </h1>
 
         <!-- Sub-headline -->
-        <p style="font-size: 1.25rem; line-height: 1.4; color: var(--foreground); max-width: 50ch; margin: 0 0 24px;">
+        <p class="hero-subline" style="font-size: 1.25rem; line-height: 1.4; max-width: 50ch; margin: 0 0 24px;">
           {isZh ? '每周别再浪费 10 小时在手动工作上。' : 'Stop wasting 10 hours a week on manual work.'}
         </p>
 

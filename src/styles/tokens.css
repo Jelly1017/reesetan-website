@@ -1,145 +1,96 @@
 /* =============================================================================
-   Reese Tan Design System — Option B: "Evolve to 2026"
-   Editorial cream School B. Same warm brand DNA, but the system is rebuilt
-   for confidence, restraint, and bilingual craft.
-
-   Key moves vs Option A:
-   - Coral desaturated to a refined terracotta (less "neon CTA", more "magazine")
-   - Sanchez → Fraunces (variable, expressive, the 2026 editorial default)
-   - Bento grid + scroll-driven kinetic type
-   - Paper-grain texture signature
-   - CJK (Noto Serif/Sans SC) is a first-class type pair, not an afterthought
-
-   Drop into a global stylesheet. OKLCH throughout. CSS-native motion.
-   Pair with: tailwind.config.cjs (same folder) for Tailwind consumers.
+   Reese Tan Design System — ai/lab
+   White page, deep navy type, brand blue accents. Plus Jakarta Sans for
+   Latin, Noto Sans SC (then system CJK) for Chinese. Fonts load in Base.astro.
    ============================================================================= */
-
-/* =============================================================================
-   @FONT-FACE — variable fonts with CJK fallback metric overrides
-   The `size-adjust` / `ascent-override` block below eliminates layout shift
-   when CJK characters render before the Noto Sans SC file finishes loading.
-   Without these overrides, CJK pages shift ~12px on font load (Tier 6 item 30).
-   ============================================================================= */
-
-/* Variable fonts are loaded from the Google Fonts CDN via a <link> in Base.astro.
-   These local @font-face blocks previously pointed at /fonts/*.woff2 but those
-   files were never committed to public/fonts, so every request 404'd and the
-   browser was falling through to the system sans (Helvetica on Mac, Segoe UI
-   on Windows, Roboto on Android, etc.) — which is why the site looked
-   different on every device. The Google Fonts <link> fixes that for everyone.
-
-   The two `* Fallback` declarations below stay: they map the OS's local Arial
-   (Latin) and PingFang SC / Microsoft YaHei (CJK) to Inter / Noto Sans SC's
-   metrics, so the page does not visibly shift while the CDN font loads. */
-
-/* Inter fallback metric override */
-@font-face {
-  font-family: 'Inter Fallback';
-  src: local('Arial');
-  ascent-override: 90%;
-  descent-override: 22.43%;
-  line-gap-override: 0%;
-  size-adjust: 107.4%;
-}
-
-/* Noto Sans SC — CJK body, metric override matches Inter */
-@font-face {
-  font-family: 'Noto Sans SC Fallback';
-  src: local('PingFang SC'), local('Microsoft YaHei');
-  ascent-override: 90%;
-  descent-override: 22.43%;
-  line-gap-override: 0%;
-  size-adjust: 107.4%;
-}
 
 :root {
   /* =========================================================================
      COLOR — PRIMITIVES
-     Brand hue is a refined terracotta (h ≈ 35). Lower chroma than Option A's
-     coral — reads as "ink-red" not "neon-orange".
-     Neutrals are even more paper-warm (h ≈ 85) so the page feels like a
-     magazine spread, not a screen.
+     Brand blue #1A4FE0, deep navy headlines, white page.
      ========================================================================= */
 
-  /* Terracotta ramp */
-  --terracotta-50:  oklch(97% 0.012 35);
-  --terracotta-100: oklch(94% 0.025 35);
-  --terracotta-200: oklch(88% 0.05 35);
-  --terracotta-300: oklch(80% 0.08 35);
-  --terracotta-400: oklch(72% 0.11 35);
-  --terracotta-500: oklch(62% 0.14 35);   /* signature accent — under 10% of any view */
-  --terracotta-600: oklch(52% 0.13 35);
-  --terracotta-700: oklch(42% 0.11 35);
-  --terracotta-800: oklch(32% 0.085 35);
-  --terracotta-900: oklch(24% 0.06 35);
+  --brand-blue:       #1A4FE0;
+  --brand-blue-hover: #1544C4;
+  --navy:             #0B1B3F;
+  --subline:          #1C2740;
+  --ink:              #3D4A5C;
+  --chip:             #152238;
+  --chip-bg:          #EDF2FF;
+  --surface:          #F5F7FB;
+  --line:             #E4E8F0;
 
-  /* Warm paper neutral ramp — fewer steps, less grey */
-  --paper-1:  oklch(98.5% 0.012 85);   /* page base, "cream" */
-  --paper-2:  oklch(96% 0.014 85);     /* elevated surface */
-  --paper-3:  oklch(93% 0.014 85);     /* hover, subtle fill */
-  --paper-4:  oklch(88% 0.012 85);     /* divider strong */
-  --paper-5:  oklch(78% 0.010 85);
-  --paper-6:  oklch(62% 0.010 85);     /* muted text */
-  --paper-7:  oklch(48% 0.010 85);
-  --paper-8:  oklch(32% 0.010 85);     /* primary text on light */
-  --paper-9:  oklch(22% 0.012 50);     /* display ink — slightly warm-toward-red */
-  --paper-10: oklch(14% 0.012 50);     /* deep ink */
+  /* Cool neutral ramp (names kept so existing var(--paper-*) refs stay valid) */
+  --paper-1:  #FFFFFF;
+  --paper-2:  #F5F7FB;
+  --paper-3:  #EDF2FF;
+  --paper-4:  #E4E8F0;
+  --paper-5:  #D5DCE8;
+  --paper-6:  #5C6B82;
+  --paper-7:  #3D4A5C;
+  --paper-8:  #1C2740;
+  --paper-9:  #0B1B3F;
+  --paper-10: #0B1B3F;
 
-  /* Status (sophisticated, not garish) */
-  --success:  oklch(55% 0.12 150);
-  --warning:  oklch(72% 0.13 75);
-  --info:     oklch(55% 0.10 230);
+  /* Status */
+  --success:  #1F8A4C;
+  --warning:  #B58105;
+  --info:     #1A4FE0;
 
   /* =========================================================================
      COLOR — SEMANTIC (LIGHT MODE)
      The signature accent is restrained. Pages should be 90%+ paper + ink.
      ========================================================================= */
 
-  --background:           var(--paper-1);
-  --foreground:           var(--paper-9);
-  --card:                 var(--paper-2);
-  --card-foreground:      var(--paper-9);
-  --popover:              oklch(100% 0 0);
-  --popover-foreground:   var(--paper-9);
+  --background:           #FFFFFF;
+  --foreground:           #3D4A5C;          /* body */
+  --headline:             #0B1B3F;
+  --subline:              #1C2740;
+  --card:                 #F5F7FB;
+  --card-foreground:      #0B1B3F;
+  --popover:              #FFFFFF;
+  --popover-foreground:   #0B1B3F;
 
-  --primary:              var(--terracotta-500);          /* restrained terracotta */
-  --primary-foreground:   oklch(99% 0 0);
-  --accent:               var(--terracotta-100);
-  --accent-foreground:    var(--terracotta-800);
+  --primary:              #1A4FE0;
+  --primary-hover:        #1544C4;
+  --primary-foreground:   #FFFFFF;
+  --primary-wash:         #EDF2FF;
+  --accent:               #EDF2FF;          /* chips */
+  --accent-foreground:    #152238;
 
-  --secondary:            var(--paper-3);
-  --secondary-foreground: var(--paper-9);
-  --muted:                var(--paper-3);
-  --muted-foreground:     var(--paper-6);
+  --secondary:            #F5F7FB;
+  --secondary-foreground: #0B1B3F;
+  --muted:                #F5F7FB;
+  --muted-foreground:     #5C6B82;
 
-  --destructive:          var(--terracotta-700);
-  --destructive-foreground: oklch(99% 0 0);
+  --destructive:          #B42318;
+  --destructive-foreground: #FFFFFF;
   --success:              var(--success);
-  --success-foreground:   oklch(99% 0 0);
+  --success-foreground:   #FFFFFF;
   --warning:              var(--warning);
-  --warning-foreground:   var(--paper-10);
+  --warning-foreground:   #0B1B3F;
   --info:                 var(--info);
-  --info-foreground:      oklch(99% 0 0);
+  --info-foreground:      #FFFFFF;
 
-  --border:               var(--paper-4);
-  --input:                var(--paper-5);
-  --ring:                 var(--terracotta-500);
+  --border:               #E4E8F0;
+  --input:                #D5DCE8;
+  --ring:                 #1A4FE0;
 
   /* =========================================================================
      TYPOGRAPHY
-     Latin:  Fraunces (variable display) + Inter (body) + JetBrains Mono
-     CJK:    Noto Serif SC (display) + Noto Sans SC (body) — same axis pairing
-     All four are free on Google Fonts. The CJK pair is what every top-tier
-     bilingual 2026 site uses.
+     Latin: Plus Jakarta Sans (400/500 body, 800 headlines).
+     CJK:   Noto Sans SC, then the system CJK face. Plus Jakarta has no
+            Chinese glyphs, so the fallback must sit in the same stack.
+     Mono:  system monospace, for actual code only.
      ========================================================================= */
 
-  --font-display: "Fraunces", "Noto Serif SC", "Source Han Serif SC",
-                  "Songti SC", "SimSun", serif;
-  --font-sans:    "Inter", "Inter Display", "Noto Sans SC",
-                  "PingFang SC", "Microsoft YaHei",
-                  -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono:    "JetBrains Mono Variable", "JetBrains Mono",
-                  ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC",
+                  "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+                  system-ui, sans-serif;
+  --font-sans:    "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC",
+                  "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+                  system-ui, sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Type scale — modular 1.25, same as A so devs don't relearn anything.
      The fluid H1 is the 2026 non-negotiable. */
@@ -154,15 +105,15 @@
   --text-5xl:  3.052rem;
   --text-6xl:  3.815rem;
   --text-7xl:  4.768rem;
-  --text-8xl:  5.96rem;       /* display — Fraunces can carry this with grace */
+  --text-8xl:  5.96rem;
 
-  --leading-display: 1.0;     /* tighter than A; Fraunces is calibrated for it */
+  --leading-display: 1.05;
   --leading-snug:    1.2;
   --leading-normal:  1.55;    /* Latin body */
   --leading-relaxed: 1.75;    /* CJK body */
   --leading-loose:   1.85;
 
-  --tracking-display: -0.035em;  /* Fraunces at large size likes more pull */
+  --tracking-display: -0.02em;
   --tracking-body:     0;
   --tracking-caps:     0.05em;   /* slightly tighter than A — fewer all-caps moments */
 
@@ -215,7 +166,7 @@
   --duration-base:      250ms;
   --duration-medium:    400ms;        /* slightly more deliberate than A */
   --duration-slow:      600ms;
-  --duration-deliberate: 900ms;       /* signature: kinetic Fraunces weight shift */
+  --duration-deliberate: 900ms;
 
   --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in:     cubic-bezier(0.4, 0, 1, 1);
@@ -253,68 +204,68 @@
    DARK MODE — proper surface ladder, not a hex invert.
    4 luminance steps so cards nest visually.
    ============================================================================= */
-[data-theme="dark"],
+[data-theme="dark"] {
+  --background:           #07122C;
+  --foreground:           #D5DDEA;
+  --headline:             #F4F7FF;
+  --subline:              #E6ECF8;
+  --card:                 #101C38;
+  --card-foreground:      #F4F7FF;
+  --popover:              #101C38;
+  --popover-foreground:   #F4F7FF;
+  --primary:              #6B8CFF;
+  --primary-hover:        #8AA6FF;
+  --primary-foreground:   #07122C;
+  --primary-wash:         #1A2C55;
+  --accent:               #1A2C55;
+  --accent-foreground:    #E6ECF8;
+  --secondary:            #152544;
+  --secondary-foreground: #F4F7FF;
+  --muted:                #152544;
+  --muted-foreground:     #A8B4C8;
+  --destructive:          #F07167;
+  --destructive-foreground: #07122C;
+  --success:              #4CC38A;
+  --warning:              #E6C15A;
+  --info:                 #6B8CFF;
+  --border:               #243864;
+  --input:                #243864;
+  --ring:                 #6B8CFF;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --background:           oklch(14% 0.012 60);
-    --foreground:           oklch(95% 0.008 85);
-    --card:                 oklch(18% 0.012 60);
-    --card-foreground:      oklch(95% 0.008 85);
-    --popover:              oklch(20% 0.012 60);
-    --popover-foreground:   oklch(95% 0.008 85);
+    --background:           #07122C;
+    --foreground:           #D5DDEA;
+    --headline:             #F4F7FF;
+    --subline:              #E6ECF8;
+    --card:                 #101C38;
+    --card-foreground:      #F4F7FF;
+    --popover:              #101C38;
+    --popover-foreground:   #F4F7FF;
 
-    --primary:              oklch(68% 0.13 35);   /* lighter terracotta for dark */
-    --primary-foreground:   oklch(14% 0.012 60);
-    --accent:               oklch(28% 0.07 35);
-    --accent-foreground:    oklch(92% 0.02 35);
+    --primary:              #6B8CFF;
+    --primary-hover:        #8AA6FF;
+    --primary-foreground:   #07122C;
+    --primary-wash:         #1A2C55;
+    --accent:               #1A2C55;
+    --accent-foreground:    #E6ECF8;
 
-    --secondary:            oklch(22% 0.012 60);
-    --secondary-foreground: oklch(95% 0.008 85);
-    --muted:                oklch(22% 0.012 60);
-    --muted-foreground:     oklch(65% 0.010 85);
+    --secondary:            #152544;
+    --secondary-foreground: #F4F7FF;
+    --muted:                #152544;
+    --muted-foreground:     #A8B4C8;
 
-    --destructive:          oklch(62% 0.18 25);
-    --destructive-foreground: oklch(14% 0.012 60);
-    --success:              oklch(68% 0.13 150);
-    --warning:              oklch(76% 0.13 75);
-    --info:                 oklch(68% 0.10 230);
+    --destructive:          #F07167;
+    --destructive-foreground: #07122C;
+    --success:              #4CC38A;
+    --warning:              #E6C15A;
+    --info:                 #6B8CFF;
 
-    --border:               oklch(28% 0.012 60);
-    --input:                oklch(28% 0.012 60);
-    --ring:                 oklch(68% 0.13 35);
+    --border:               #243864;
+    --input:                #243864;
+    --ring:                 #6B8CFF;
   }
-}
-
-/* =============================================================================
-   KINETIC TYPE (the signature motion for Option B)
-   Variable Fraunces shifts weight on scroll. Honors reduced-motion.
-
-   FALLBACK RULE (post-assessment #8): if the page is shorter than ~3
-   viewports, the weight shift barely registers. Use `.kinetic-fraunces--static`
-   on short pages — it locks Fraunces at wght 700 (visually equivalent to the
-   end-state of the kinetic version) so the headline still lands with weight
-   even without the scroll animation.
-   ============================================================================= */
-.kinetic-fraunces,
-.kinetic-fraunces--static {
-  font-family: var(--font-display);
-  font-variation-settings: "wght" 400, "opsz" 144, "SOFT" 50;
-}
-
-.kinetic-fraunces {
-  animation: fraunces-pulse var(--duration-deliberate) var(--ease-out) both;
-  animation-timeline: view();
-  animation-range: cover 0% cover 80%;
-}
-
-.kinetic-fraunces--static {
-  /* Locked at the visual end-state for short pages */
-  font-variation-settings: "wght" 700, "opsz" 144, "SOFT" 30;
-}
-
-@keyframes fraunces-pulse {
-  from { font-variation-settings: "wght" 400, "opsz" 144, "SOFT" 50; }
-  to   { font-variation-settings: "wght" 900, "opsz" 144, "SOFT" 50; }
 }
 
 /* =============================================================================
@@ -390,8 +341,7 @@
 /* =============================================================================
    TESTIMONIAL CARD (post-audit Tier 4 #17 — strengthened spec)
    Order: photo → quantified outcome first → quote → attribution.
-   Photo is 56px circular. Outcome uses font-mono for the number to feel like
-   data, not decoration.
+   Photo is 56px circular. The outcome number uses the sans face.
    ============================================================================= */
 .testimonial {
   background: var(--card);
@@ -403,9 +353,9 @@
   gap: var(--space-4);
 }
 .testimonial__outcome {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-lg);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--primary);
   display: flex;
   align-items: baseline;
@@ -415,10 +365,9 @@
   font-family: var(--font-display);
   font-size: var(--text-xl);
   line-height: 1.4;
-  color: var(--foreground);
-  font-variation-settings: "opsz" 36, "wght" 400;
+  color: var(--headline);
+  font-weight: 500;
   margin: 0;
-  font-style: italic;
 }
 .testimonial__attribution {
   display: flex;
@@ -466,10 +415,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  .kinetic-fraunces {
-    animation: none;
-    font-variation-settings: "wght" 700, "opsz" 144, "SOFT" 30;
   }
 }
 

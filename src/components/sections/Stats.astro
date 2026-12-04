@@ -103,14 +103,14 @@ const stats = isZh ? [
 
 <style>
   .section--stats-dark {
-    background: var(--foreground);
-    color: oklch(96% 0.01 80);
+    background: #0B1B3F;
+    color: #F5F7FB;
     position: relative;
     overflow: hidden;
-    border-top: 1px solid oklch(20% 0.005 60);
-    border-bottom: 1px solid oklch(20% 0.005 60);
+    border-top: 1px solid #0B1B3F;
+    border-bottom: 1px solid #0B1B3F;
   }
-  /* Subtle diagonal accent line, like the reference */
+  /* Subtle diagonal accent line */
   .section--stats-dark::before {
     content: '';
     position: absolute;
@@ -118,7 +118,7 @@ const stats = isZh ? [
     right: -10%;
     width: 60%;
     height: 100%;
-    background: linear-gradient(135deg, transparent 49%, oklch(58% 0.13 35 / 0.05) 50%, transparent 51%);
+    background: linear-gradient(135deg, transparent 49%, color-mix(in srgb, #1A4FE0 18%, transparent) 50%, transparent 51%);
     pointer-events: none;
   }
   .section--stats-dark::after {
@@ -128,7 +128,7 @@ const stats = isZh ? [
     left: -5%;
     width: 40%;
     height: 1px;
-    background: linear-gradient(90deg, oklch(58% 0.13 35 / 0.4), transparent);
+    background: linear-gradient(90deg, color-mix(in srgb, #8EB0FF 55%, transparent), transparent);
     pointer-events: none;
   }
 
@@ -143,7 +143,7 @@ const stats = isZh ? [
     display: inline-block;
     background: var(--primary);
     color: var(--primary-foreground);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -155,17 +155,17 @@ const stats = isZh ? [
   .stats-headline {
     font-family: var(--font-display);
     font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.05;
-    letter-spacing: -0.025em;
-    color: oklch(98% 0.005 80);
+    letter-spacing: -0.02em;
+    color: #F7F9FF;
     margin: 0 0 20px;
   }
-  .stats-headline__coral { color: var(--primary); }
+  .stats-headline__coral { color: #B9CCFF; }
   .stats-sub {
     font-size: 1.125rem;
     line-height: 1.5;
-    color: oklch(75% 0.01 80);
+    color: #C5D0E4;
     max-width: 56ch;
     margin: 0;
   }
@@ -187,8 +187,8 @@ const stats = isZh ? [
   }
   .stats-node {
     padding: 28px 24px;
-    background: oklch(22% 0.008 60);
-    border: 1px solid oklch(28% 0.01 60);
+    background: #122448;
+    border: 1px solid #243864;
     border-radius: var(--radius-lg);
     display: flex;
     flex-direction: column;
@@ -201,31 +201,31 @@ const stats = isZh ? [
     transform: translateY(-2px);
   }
   .stats-node__index {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 11px;
-    font-weight: 600;
-    color: var(--primary);
+    font-weight: 700;
+    color: #B9CCFF;
     letter-spacing: 0.1em;
     margin-bottom: 4px;
   }
   .stats-node__num {
     font-family: var(--font-display);
     font-size: clamp(2.25rem, 2.5vw + 0.5rem, 3rem);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1;
-    color: var(--primary);
+    color: #B9CCFF;
     letter-spacing: -0.02em;
   }
   .stats-node__label {
     font-size: 14px;
     line-height: 1.5;
-    color: oklch(90% 0.008 80);
+    color: #E6ECF8;
     font-weight: 500;
   }
   .stats-node__src {
     font-size: 10px;
     line-height: 1.4;
-    color: oklch(60% 0.008 80);
+    color: #8EA0BC;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-top: auto;
@@ -242,7 +242,7 @@ const stats = isZh ? [
       align-self: center;
       width: 16px;
       height: 1px;
-      background: oklch(40% 0.01 60);
+      background: #3A4E73;
       position: relative;
     }
     .stats-connector::after {
@@ -253,8 +253,8 @@ const stats = isZh ? [
       transform: translateY(-50%);
       width: 6px;
       height: 6px;
-      border-top: 1px solid oklch(40% 0.01 60);
-      border-right: 1px solid oklch(40% 0.01 60);
+      border-top: 1px solid #3A4E73;
+      border-right: 1px solid #3A4E73;
       transform: translateY(-50%) rotate(45deg);
     }
   }
@@ -263,7 +263,7 @@ const stats = isZh ? [
   .stats-cta {
     margin-top: 64px;
     padding-top: 48px;
-    border-top: 1px solid oklch(28% 0.01 60);
+    border-top: 1px solid #243864;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -275,9 +275,9 @@ const stats = isZh ? [
   .stats-cta__text {
     font-size: 1.0625rem;
     line-height: 1.5;
-    color: oklch(85% 0.008 80);
+    color: #D5DDEA;
     margin: 0;
     max-width: 56ch;
   }
-  .stats-cta__text strong { color: var(--primary); }
+  .stats-cta__text strong { color: #B9CCFF; }
 </style>
