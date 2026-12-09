@@ -1,6 +1,6 @@
 ---
-title: "HRDC Claimable AI Training: What It Means and How to Claim It"
-description: "HRDC claimable means HRD Corp pays the course fee from your levy. See who qualifies, the 3-day and 14-day rules, and the 5 steps to claim AI training."
+title: "What Does HRDC Claimable Mean? How to Claim It"
+description: "HRDC claimable means the course is registered with HRD Corp, so a registered employer can pay for it from its levy. See who qualifies and the 5 steps."
 slug: how-to-claim-hrdcorp-ai-training-malaysia-2026
 date: 2026-11-29
 author: Reese Tan
@@ -19,11 +19,13 @@ keywords:
 canonical: https://www.reesetan.com/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026
 ---
 
+**"HRDC claimable" means the course is registered with HRD Corp, so a registered employer can pay for it from its levy balance.**
+
 Your company pays into HRD Corp every month. If nobody spends it, that money just sits there.
 
 Here's the good bit: it can pay for your team's AI training, and you don't hand the trainer a single ringgit first.
 
-**"HRDC claimable" means the course is registered with HRD Corp, so a registered employer can pay for it from its levy balance.** HRD Corp pays the training provider straight from that balance. Your HR team applies in e-TRiS before the training: at least 14 days ahead for in-house training, or 3 days ahead for a public class. Training can only start once the grant is approved.
+HRD Corp pays the training provider straight from that balance. Your HR team applies in e-TRiS before the training: at least 14 days ahead for in-house training, or 3 days ahead for a public class. Training can only start once the grant is approved.
 
 *Last updated: 7 December 2026*
 
@@ -119,7 +121,7 @@ I run hands-on, HRD Corp claimable AI workshops for Malaysian teams, in English 
 HRDC claimable describes a course that is registered with HRD Corp, so a registered employer can pay for it from the company's levy balance.
 
 **What does HRDC claimable mean?**
-It means HRD Corp pays the training provider from your levy. You do not have to pay the course fee up front. You still have to apply in e-TRiS before the training, and HRD Corp pays only up to the limits in its Allowable Cost Matrix.
+It means the course is registered with HRD Corp, and HRD Corp pays the training provider from your levy. You do not have to pay the course fee up front. You still have to apply in e-TRiS before the training, and HRD Corp pays only up to the limits in its Allowable Cost Matrix.
 
 **How do you claim HRDC for training?**
 Check your levy balance in e-TRiS, agree the date and documents with the trainer, submit the grant before the 14-day or 3-day deadline, wait for approval, run the training with attendance records, and file the claim within 6 months. The provider claims the course fee; you claim any allowances.

@@ -1,6 +1,6 @@
 ---
-title: "如何用 HRDCorp 报销 AI 培训费用:2026 年马来西亚完整步骤"
-description: "HRDC claimable 指课程费从公司的 HRD Corp levy 支付。看谁符合资格、内训 14 天与公开课 3 天规则，以及在 e-TRiS 申请的 5 个步骤。"
+title: "HRDC claimable 是什么意思？谁能申请、怎么报销 AI 培训"
+description: "HRDC claimable 的意思是：课程已向 HRD Corp 注册，注册雇主可以用公司的 levy 结余来支付。看谁符合资格，以及在 e-TRiS 申请的 5 个步骤。"
 slug: how-to-claim-hrdcorp-ai-training-malaysia-2026
 date: 2026-08-22
 author: 陈俐亲 (Reese Tan)
@@ -18,11 +18,13 @@ keywords:
 canonical: https://www.reesetan.com/zh/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026
 ---
 
+**「HRDC claimable」的意思是：课程已向 HRD Corp 注册，注册雇主可以用公司的 levy 结余来支付。**
+
 你的公司每个月都在向 HRD Corp 缴费。如果没有人去用，这笔钱就只是躺在户头里。
 
 好消息是：它可以用来支付团队的 AI 培训，而且你不必先把课程费付给培训师。
 
-**「HRDC claimable」的意思是：课程已向 HRD Corp 注册，注册雇主可以用公司的 levy 结余来支付。** HRD Corp 会从这笔结余直接付给培训机构。你们的 HR 要在开课前通过 e-TRiS 提交 grant：内训至少提前 14 天，公开课至少提前 3 天。必须等 grant 获批之后才能开课。
+HRD Corp 会从这笔结余直接付给培训机构。你们的 HR 要在开课前通过 e-TRiS 提交 grant：内训至少提前 14 天，公开课至少提前 3 天。必须等 grant 获批之后才能开课。
 
 *上次更新：2026 年 12 月 7 日*
 
@@ -118,7 +120,7 @@ canonical: https://www.reesetan.com/zh/insights/how-to-claim-hrdcorp-ai-training
 HRDC claimable 指课程已向 HRD Corp 注册，注册雇主可以用公司的 levy 结余来支付课程费。
 
 **HRDC claimable 是什么意思？**
-意思是 HRD Corp 从你的 levy 把课程费付给培训机构，你不必先垫付。你仍须在开课前通过 e-TRiS 申请，而且 HRD Corp 只付到 Allowable Cost Matrix 规定的上限。
+意思是课程已向 HRD Corp 注册，HRD Corp 从你的 levy 把课程费付给培训机构，你不必先垫付。你仍须在开课前通过 e-TRiS 申请，而且 HRD Corp 只付到 Allowable Cost Matrix 规定的上限。
 
 **怎样用 HRDC 申请培训费用？**
 先在 e-TRiS 查询结余，和培训师谈妥日期并备齐文件，在 14 天或 3 天的期限前提交 grant，等批准后再开课并做好出勤记录，然后在 6 个月内索赔。课程费由培训机构申请，津贴由雇主申请。
