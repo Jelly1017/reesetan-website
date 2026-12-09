@@ -61,29 +61,23 @@
      magazine spread, not a screen.
      ========================================================================= */
 
-  /* Terracotta ramp */
-  --terracotta-50:  oklch(97% 0.012 35);
-  --terracotta-100: oklch(94% 0.025 35);
-  --terracotta-200: oklch(88% 0.05 35);
-  --terracotta-300: oklch(80% 0.08 35);
-  --terracotta-400: oklch(72% 0.11 35);
-  --terracotta-500: oklch(62% 0.14 35);   /* signature accent — under 10% of any view */
-  --terracotta-600: oklch(52% 0.13 35);
-  --terracotta-700: oklch(42% 0.11 35);
-  --terracotta-800: oklch(32% 0.085 35);
-  --terracotta-900: oklch(24% 0.06 35);
+  --grey: #ECECE6;
+  --black: #000000;
+  --txt2: #595959;
+  --white: #FFFFFF;
+  --yellow: #FFFF00;
 
-  /* Warm paper neutral ramp — fewer steps, less grey */
-  --paper-1:  oklch(98.5% 0.012 85);   /* page base, "cream" */
-  --paper-2:  oklch(96% 0.014 85);     /* elevated surface */
-  --paper-3:  oklch(93% 0.014 85);     /* hover, subtle fill */
-  --paper-4:  oklch(88% 0.012 85);     /* divider strong */
-  --paper-5:  oklch(78% 0.010 85);
-  --paper-6:  oklch(62% 0.010 85);     /* muted text */
-  --paper-7:  oklch(48% 0.010 85);
-  --paper-8:  oklch(32% 0.010 85);     /* primary text on light */
-  --paper-9:  oklch(22% 0.012 50);     /* display ink — slightly warm-toward-red */
-  --paper-10: oklch(14% 0.012 50);     /* deep ink */
+  /* Names kept so older var(--paper-*) references stay on the GSD neutrals. */
+  --paper-1:  #FFFFFF;
+  --paper-2:  #FFFFFF;
+  --paper-3:  #ECECE6;
+  --paper-4:  #D9D9D2;
+  --paper-5:  #C8C8C0;
+  --paper-6:  #595959;
+  --paper-7:  #595959;
+  --paper-8:  #000000;
+  --paper-9:  #000000;
+  --paper-10: #000000;
 
   /* Status (sophisticated, not garish) */
   --success:  oklch(55% 0.12 150);
@@ -95,25 +89,27 @@
      The signature accent is restrained. Pages should be 90%+ paper + ink.
      ========================================================================= */
 
-  --background:           var(--paper-1);
-  --foreground:           var(--paper-9);
-  --card:                 var(--paper-2);
-  --card-foreground:      var(--paper-9);
-  --popover:              oklch(100% 0 0);
-  --popover-foreground:   var(--paper-9);
+  --background:           #FFFFFF;
+  --foreground:           #000000;
+  --card:                 #FFFFFF;
+  --card-foreground:      #000000;
+  --popover:              #FFFFFF;
+  --popover-foreground:   #000000;
 
-  --primary:              var(--terracotta-500);          /* restrained terracotta */
-  --primary-foreground:   oklch(99% 0 0);
-  --accent:               var(--terracotta-100);
-  --accent-foreground:    var(--terracotta-800);
+  --primary:              #000000;
+  --primary-hover:        #222222;
+  --primary-foreground:   #FFFFFF;
+  --primary-wash:         #ECECE6;
+  --accent:               #ECECE6;
+  --accent-foreground:    #595959;
 
-  --secondary:            var(--paper-3);
-  --secondary-foreground: var(--paper-9);
-  --muted:                var(--paper-3);
-  --muted-foreground:     var(--paper-6);
+  --secondary:            #ECECE6;
+  --secondary-foreground: #595959;
+  --muted:                #ECECE6;
+  --muted-foreground:     #595959;
 
-  --destructive:          var(--terracotta-700);
-  --destructive-foreground: oklch(99% 0 0);
+  --destructive:          #B42318;
+  --destructive-foreground: #FFFFFF;
   --success:              var(--success);
   --success-foreground:   oklch(99% 0 0);
   --warning:              var(--warning);
@@ -121,9 +117,9 @@
   --info:                 var(--info);
   --info-foreground:      oklch(99% 0 0);
 
-  --border:               var(--paper-4);
-  --input:                var(--paper-5);
-  --ring:                 var(--terracotta-500);
+  --border:               #D9D9D2;
+  --input:                #C8C8C0;
+  --ring:                 #000000;
 
   /* =========================================================================
      TYPOGRAPHY
@@ -133,13 +129,13 @@
      bilingual 2026 site uses.
      ========================================================================= */
 
-  --font-display: "Fraunces", "Noto Serif SC", "Source Han Serif SC",
-                  "Songti SC", "SimSun", serif;
-  --font-sans:    "Inter", "Inter Display", "Noto Sans SC",
-                  "PingFang SC", "Microsoft YaHei",
-                  -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono:    "JetBrains Mono Variable", "JetBrains Mono",
-                  ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Familjen Grotesk", "Noto Sans SC", "PingFang SC",
+                  "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+                  system-ui, sans-serif;
+  --font-sans:    "Familjen Grotesk", "Noto Sans SC", "PingFang SC",
+                  "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+                  system-ui, sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Type scale — modular 1.25, same as A so devs don't relearn anything.
      The fluid H1 is the 2026 non-negotiable. */
@@ -156,13 +152,13 @@
   --text-7xl:  4.768rem;
   --text-8xl:  5.96rem;       /* display — Fraunces can carry this with grace */
 
-  --leading-display: 1.0;     /* tighter than A; Fraunces is calibrated for it */
+  --leading-display: 1;
   --leading-snug:    1.2;
   --leading-normal:  1.55;    /* Latin body */
   --leading-relaxed: 1.75;    /* CJK body */
   --leading-loose:   1.85;
 
-  --tracking-display: -0.035em;  /* Fraunces at large size likes more pull */
+  --tracking-display: -0.01em;
   --tracking-body:     0;
   --tracking-caps:     0.05em;   /* slightly tighter than A — fewer all-caps moments */
 
@@ -249,72 +245,19 @@
   --bento-radius:  var(--radius-2xl);
 }
 
-/* =============================================================================
-   DARK MODE — proper surface ladder, not a hex invert.
-   4 luminance steps so cards nest visually.
-   ============================================================================= */
-[data-theme="dark"],
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --background:           oklch(14% 0.012 60);
-    --foreground:           oklch(95% 0.008 85);
-    --card:                 oklch(18% 0.012 60);
-    --card-foreground:      oklch(95% 0.008 85);
-    --popover:              oklch(20% 0.012 60);
-    --popover-foreground:   oklch(95% 0.008 85);
-
-    --primary:              oklch(68% 0.13 35);   /* lighter terracotta for dark */
-    --primary-foreground:   oklch(14% 0.012 60);
-    --accent:               oklch(28% 0.07 35);
-    --accent-foreground:    oklch(92% 0.02 35);
-
-    --secondary:            oklch(22% 0.012 60);
-    --secondary-foreground: oklch(95% 0.008 85);
-    --muted:                oklch(22% 0.012 60);
-    --muted-foreground:     oklch(65% 0.010 85);
-
-    --destructive:          oklch(62% 0.18 25);
-    --destructive-foreground: oklch(14% 0.012 60);
-    --success:              oklch(68% 0.13 150);
-    --warning:              oklch(76% 0.13 75);
-    --info:                 oklch(68% 0.10 230);
-
-    --border:               oklch(28% 0.012 60);
-    --input:                oklch(28% 0.012 60);
-    --ring:                 oklch(68% 0.13 35);
-  }
-}
-
-/* =============================================================================
-   KINETIC TYPE (the signature motion for Option B)
-   Variable Fraunces shifts weight on scroll. Honors reduced-motion.
-
-   FALLBACK RULE (post-assessment #8): if the page is shorter than ~3
-   viewports, the weight shift barely registers. Use `.kinetic-fraunces--static`
-   on short pages — it locks Fraunces at wght 700 (visually equivalent to the
-   end-state of the kinetic version) so the headline still lands with weight
-   even without the scroll animation.
-   ============================================================================= */
-.kinetic-fraunces,
-.kinetic-fraunces--static {
-  font-family: var(--font-display);
-  font-variation-settings: "wght" 400, "opsz" 144, "SOFT" 50;
-}
-
-.kinetic-fraunces {
-  animation: fraunces-pulse var(--duration-deliberate) var(--ease-out) both;
-  animation-timeline: view();
-  animation-range: cover 0% cover 80%;
-}
-
-.kinetic-fraunces--static {
-  /* Locked at the visual end-state for short pages */
-  font-variation-settings: "wght" 700, "opsz" 144, "SOFT" 30;
-}
-
-@keyframes fraunces-pulse {
-  from { font-variation-settings: "wght" 400, "opsz" 144, "SOFT" 50; }
-  to   { font-variation-settings: "wght" 900, "opsz" 144, "SOFT" 50; }
+/* The approved design is the white page. A stored or system dark theme
+   keeps the same neutrals so the mockup does not invert. */
+[data-theme="dark"] {
+  --background: #FFFFFF;
+  --foreground: #000000;
+  --card: #FFFFFF;
+  --headline: #000000;
+  --primary: #000000;
+  --primary-foreground: #FFFFFF;
+  --muted: #ECECE6;
+  --muted-foreground: #595959;
+  --border: #D9D9D2;
+  --ring: #000000;
 }
 
 /* =============================================================================
@@ -416,9 +359,8 @@
   font-size: var(--text-xl);
   line-height: 1.4;
   color: var(--foreground);
-  font-variation-settings: "opsz" 36, "wght" 400;
   margin: 0;
-  font-style: italic;
+  font-weight: 400;
 }
 .testimonial__attribution {
   display: flex;
@@ -466,10 +408,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  .kinetic-fraunces {
-    animation: none;
-    font-variation-settings: "wght" 700, "opsz" 144, "SOFT" 30;
   }
 }
 
