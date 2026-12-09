@@ -14,22 +14,22 @@
 @layer base {
   /* ----- Semantic color variables (light, default) ----- */
   :root {
-    --primary: var(--terracotta-500);
-    --primary-foreground: oklch(99% 0 0);
-    --primary-hover: var(--terracotta-600);
-    --primary-wash: var(--terracotta-100);
+    --primary: #000000;
+    --primary-foreground: #FFFFFF;
+    --primary-hover: #222222;
+    --primary-wash: #ECECE6;
 
-    --background: var(--paper-1);
-    --foreground: var(--paper-10);
-    --card: var(--paper-2);
-    --card-foreground: var(--paper-10);
-    --muted: var(--paper-3);
-    --muted-foreground: var(--paper-7);
-    --accent: var(--terracotta-100);
-    --accent-foreground: var(--paper-10);
-    --border: oklch(88% 0.012 85);
-    --input: oklch(85% 0.012 85);
-    --ring: var(--terracotta-500);
+    --background: #FFFFFF;
+    --foreground: #000000;
+    --card: #FFFFFF;
+    --card-foreground: #000000;
+    --muted: #ECECE6;
+    --muted-foreground: #595959;
+    --accent: #ECECE6;
+    --accent-foreground: #595959;
+    --border: #D9D9D2;
+    --input: #C8C8C0;
+    --ring: #000000;
     --success: oklch(62% 0.15 145);
     --destructive: oklch(58% 0.20 25);
     --info: oklch(60% 0.13 240);
@@ -51,17 +51,21 @@
 
   /* ----- Dark mode (parity, not primary) ----- */
   [data-theme="dark"] {
-    --background: oklch(14% 0.012 50);
-    --foreground: oklch(94% 0.012 85);
-    --card: oklch(18% 0.012 50);
-    --card-foreground: oklch(94% 0.012 85);
-    --muted: oklch(22% 0.012 50);
-    --muted-foreground: oklch(65% 0.012 85);
-    --accent: oklch(28% 0.04 35);
-    --accent-foreground: oklch(94% 0.012 85);
-    --border: oklch(28% 0.012 50);
-    --input: oklch(28% 0.012 50);
-    --ring: var(--terracotta-400);
+    --background: #FFFFFF;
+    --foreground: #000000;
+    --card: #FFFFFF;
+    --card-foreground: #000000;
+    --muted: #ECECE6;
+    --muted-foreground: #595959;
+    --accent: #ECECE6;
+    --accent-foreground: #595959;
+    --border: #D9D9D2;
+    --input: #C8C8C0;
+    --ring: #000000;
+    --primary: #000000;
+    --primary-foreground: #FFFFFF;
+    --primary-hover: #222222;
+    --primary-wash: #ECECE6;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -77,16 +81,17 @@
   }
 
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    color: var(--foreground);
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    font-weight: 700;
+    font-family: var(--font-sans);
+    color: #000;
+    letter-spacing: -0.01em;
+    font-weight: 500;
   }
-  h1 { font-size: clamp(2rem, 3vw + 0.75rem, 3.5rem); line-height: 1.05; }
-  h2 { font-size: clamp(2rem, 3vw + 1rem, 3rem); line-height: 1.1; }
-  h3 { font-size: clamp(1.5rem, 1.5vw + 1rem, 2rem); line-height: 1.2; }
-  h4 { font-size: 1.25rem; line-height: 1.3; }
+  h1 { font-size: clamp(2rem, 3vw + 0.75rem, 3.5rem); line-height: 1.05; font-weight: 400; }
+  h2 { font-size: clamp(2rem, 3vw + 1rem, 3rem); line-height: 1.05; font-weight: 400; }
+  h3 { font-size: clamp(1.35rem, 1vw + 1rem, 1.625rem); line-height: 1.15; }
+  h4 { font-size: 1.25rem; line-height: 1.25; }
+  :lang(zh-Hans) h1,
+  :lang(zh-Hans) h2 { line-height: 1.25; }
 
   p { max-width: 65ch; }
   a { color: inherit; text-decoration: none; }
@@ -135,13 +140,14 @@
 
   /* ----- Button (3 variants) ----- */
   .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    height: 48px; padding: 0 24px;
-    border-radius: 999px;
-    font-size: 15px; font-weight: 600;
-    transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-                transform 50ms ease,
-                box-shadow 150ms ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 48px; padding: 0 16px;
+    border-radius: 28px;
+    font-size: 14px; font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    line-height: 1;
+    transition: background-color 150ms ease, transform 50ms ease;
     text-decoration: none;
     white-space: nowrap;
   }
@@ -159,13 +165,12 @@
   }
 
   .btn--secondary {
-    background: transparent;
-    color: var(--foreground);
-    border: 1px solid var(--border);
+    background: #ECECE6;
+    color: #595959;
+    border: 1px solid transparent;
   }
   .btn--secondary:hover {
-    background: var(--muted);
-    border-color: var(--paper-5);
+    background: #E2E2DA;
   }
 
   .btn--ghost {
@@ -175,8 +180,8 @@
   }
   .btn--ghost:hover { background: var(--muted); }
 
-  .btn--sm { height: 36px; padding: 0 16px; font-size: 13px; }
-  .btn--lg { height: 56px; padding: 0 32px; font-size: 16px; }
+  .btn--sm { height: 42px; padding: 0 14px; font-size: 13px; }
+  .btn--lg { height: 48px; padding: 0 18px; font-size: 14px; }
 
   /* ----- HERO CTA PATTERN (with risk reducer) — v1.1 ----- */
   .hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -192,26 +197,25 @@
   }
 
   /* ----- Badge (credential pill) ----- */
-  .badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    height: 28px; padding: 0 12px;
-    border-radius: 999px;
-    font-size: 12px; font-weight: 600;
-    letter-spacing: 0.05em; text-transform: uppercase;
+  .badge, .pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 48px; padding: 0 16px;
+    border-radius: 28px;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0; text-transform: uppercase;
+    line-height: 1; white-space: nowrap;
   }
-  .badge--outlined {
-    background: transparent;
-    color: var(--primary);
-    border: 1px solid var(--primary);
+  .badge--outlined, .badge--subtle, .pill--grey {
+    background: #ECECE6;
+    color: #595959;
+    border: none;
   }
-  .badge--filled {
-    background: var(--primary);
-    color: var(--primary-foreground);
+  .badge--filled, .pill--dark {
+    background: #000;
+    color: #fff;
   }
-  .badge--subtle {
-    background: var(--accent);
-    color: var(--accent-foreground);
-  }
+  .pill--white { background: #fff; color: #595959; }
+  .pill--yellow { background: linear-gradient(90deg, #fff, #ff0 51%, #fff); color: #595959; }
 
   /* ----- Card ----- */
   .card {
@@ -239,7 +243,7 @@
   .textarea { height: auto; padding: 12px 16px; min-height: 120px; resize: vertical; }
   .input:focus, .select:focus, .textarea:focus {
     border-color: var(--ring);
-    box-shadow: 0 0 0 3px oklch(62% 0.14 35 / 0.15);
+    box-shadow: 0 0 0 3px rgb(0 0 0 / 0.12);
     outline: none;
   }
   .input::placeholder, .textarea::placeholder { color: var(--muted-foreground); }
@@ -363,8 +367,8 @@
 
   /* ----- Footer ----- */
   .footer {
-    background: var(--card);
-    border-top: 1px solid var(--border);
+    background: #ECECE6;
+    border-top: none;
     padding-block: var(--space-8) var(--space-6);
     margin-top: var(--space-9);
   }
@@ -386,21 +390,7 @@
     flex-wrap: wrap; gap: 16px;
   }
 
-  /* ----- KINETIC FRAUNCES (signature, Option B) ----- */
-  .kinetic-fraunces {
-    font-family: var(--font-display);
-    font-variation-settings: 'wght' 400, 'opsz' 144;
-    animation: fraunces-pulse 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-timeline: view();
-    animation-range: cover 0% cover 80%;
-  }
-  @keyframes fraunces-pulse {
-    from { font-variation-settings: 'wght' 400, 'opsz' 144; }
-    to   { font-variation-settings: 'wght' 900, 'opsz' 144; }
-  }
-  .kinetic-fraunces--static { font-variation-settings: 'wght' 700, 'opsz' 144; animation: none; }
-
-  /* ----- PAPER GRAIN (signature, Option B) ----- */
+  /* ----- PAPER GRAIN ----- */
   .grain {
     position: relative;
     isolation: isolate;
@@ -449,7 +439,6 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
-    .kinetic-fraunces { animation: none; }
   }
 
   /* ----- Print ----- */
@@ -520,7 +509,7 @@
   .prose a {
     color: var(--primary);
     text-decoration: underline;
-    text-decoration-color: oklch(62% 0.14 35 / 0.35);
+    text-decoration-color: rgb(0 0 0 / 0.35);
     text-decoration-thickness: 1.5px;
     text-underline-offset: 3px;
     transition: text-decoration-color 150ms ease, color 150ms ease;
@@ -629,9 +618,9 @@
      instead of a dark syntax-highlighted block. */
   .prose pre.astro-code,
   .prose pre.astro-code.github-dark {
-    background-color: oklch(97% 0.012 75) !important;
-    color: oklch(22% 0.025 60) !important;
-    border: 1px solid oklch(88% 0.02 70);
+    background-color: #ECECE6 !important;
+    color: #000 !important;
+    border: 1px solid #D9D9D2;
     padding: 1.25em 1.5em;
     border-radius: var(--radius-md);
     font-size: 0.8125rem;
@@ -758,10 +747,7 @@
   .article-hero {
     padding: var(--space-9) 0 var(--space-7);
     border-bottom: 1px solid var(--border);
-    background:
-      radial-gradient(circle at 20% 0%, oklch(94% 0.025 35 / 0.6), transparent 50%),
-      radial-gradient(circle at 100% 100%, oklch(93% 0.014 85 / 0.6), transparent 50%),
-      var(--background);
+    background: #FFFFFF;
   }
   .article-hero__inner { max-width: 68ch; margin-inline: auto; padding-inline: var(--container-padding); }
   .article-hero__category {
@@ -777,9 +763,9 @@
     font-family: var(--font-display);
     font-size: clamp(2rem, 4vw + 1rem, 3.75rem);
     line-height: 1.05;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--foreground);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: #000;
     margin: 0 0 0.75em;
     text-wrap: balance;
   }

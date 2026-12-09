@@ -1,87 +1,134 @@
 ---
-// src/components/sections/Services.astro
-// Option B signature: BENTO GRID for services (12-col, 1 hero cell + 2 small).
+// Warm-grey statement panel: accreditation pills, the 70% line, three
+// white service cards, then the logo and booking pill.
 export interface Props { locale: 'en' | 'zh'; }
 const { locale } = Astro.props;
 const isZh = locale === 'zh';
+const waText = encodeURIComponent(
+  isZh
+    ? '你好 Reese，我想了解 AI 培训'
+    : "Hi Reese, I'm interested in your AI Tools Training!"
+);
+const waHref = `https://wa.me/60163356790?text=${waText}`;
 ---
 
-<section class="section section--alt" id="services">
-  <div class="container-2xl">
-    <div style="text-align: center; max-width: 600px; margin: 0 auto 48px;">
-      <span class="badge badge--outlined" style="margin-bottom: 12px;">{isZh ? '服务' : 'Services'}</span>
-      <h2 style="margin: 0 0 12px;">
-        {isZh ? '三种方式与您合作' : 'Three ways to work with you'}
-      </h2>
-      <p style="color: var(--muted-foreground);">
-        {isZh
-          ? '从企业培训到一对一咨询,挑最适合您团队的方式。'
-          : 'From corporate training to 1-on-1 strategy sessions, pick the format that fits your team.'}
-      </p>
+<section class="panel" id="services">
+  <div class="panel-wrap">
+    <div class="panel-top">
+      <div class="pills">
+        <span class="pill pill--white">{isZh ? 'HRDC 认证' : 'HRDC Accredited'}</span>
+        <span class="pill pill--white">{isZh ? 'HRD Corp 可申请' : 'HRD Corp Claimable'}</span>
+        <span class="pill pill--white">{isZh ? 'LPPEH 5 CPD 学时' : 'LPPEH 5 CPD Hours'}</span>
+      </div>
+      <div class="pills">
+        <span class="pill pill--white">{isZh ? '中英双语' : 'Bilingual · English & 中文'}</span>
+        <a class="pill pill--yellow" href={waHref} target="_blank" rel="noopener">{isZh ? 'WhatsApp' : 'WhatsApp Me'}</a>
+      </div>
     </div>
 
-    <div class="bento">
-      <!-- HERO CELL: SME & Corporate Training (with classroom shot in background) -->
-      <article class="bento__hero card" style="position: relative; overflow: hidden; background: var(--primary); color: var(--primary-foreground); border: none; padding: 48px; display: flex; flex-direction: column; justify-content: space-between; min-height: 360px;">
-        <!-- Background image: real training room, dimmed so the headline still wins -->
-        <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; background-image: url('/images/training-classroom-funnel.jpg'); background-size: cover; background-position: center; opacity: 0.22;"></div>
-        <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; background: linear-gradient(135deg, oklch(55% 0.16 35 / 0.88), oklch(48% 0.18 28 / 0.82));"></div>
-        <!-- Content layer: must sit above the background -->
-        <div style="position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: 32px;">
-          <div>
-            <div style="font-family: var(--font-mono); font-size: 14px; opacity: 0.7; margin-bottom: 16px;">01</div>
-            <h3 style="color: var(--primary-foreground); margin: 0 0 16px; font-size: clamp(1.75rem, 2.5vw + 1rem, 2.5rem);">
-              {isZh ? '中小企业 & 企业培训' : 'SME & Corporate Training'}
-            </h3>
-            <p style="color: var(--primary-foreground); opacity: 0.95; max-width: 50ch; margin: 0 0 24px; font-size: 1.0625rem;">
-              {isZh
-                ? '为 SME 和企业团队定制 AI 工作坊 — HRD Corp 可报销,HRDC 认证,LPPEH 批准。'
-                : 'Custom AI workshops for SME and corporate teams — HRD Corp Claimable, HRDC Accredited, LPPEH Approved.'}
-            </p>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0;">
-              <span class="badge" style="background: oklch(99% 0 0 / 0.18); color: var(--primary-foreground); border: 1px solid oklch(99% 0 0 / 0.3);">{isZh ? '10 人起' : 'Min 10 pax'}</span>
-              <span class="badge" style="background: oklch(99% 0 0 / 0.18); color: var(--primary-foreground); border: 1px solid oklch(99% 0 0 / 0.3);">{isZh ? '半天 / 全天' : 'Half / Full day'}</span>
-              <span class="badge" style="background: oklch(99% 0 0 / 0.18); color: var(--primary-foreground); border: 1px solid oklch(99% 0 0 / 0.3);">EN / 中文</span>
-            </div>
-          </div>
-          <a href={isZh ? '/zh/corporate-ai-training' : '/corporate-ai-training'} class="btn" style="background: white; color: var(--primary); align-self: flex-start;">
-            {isZh ? '了解企业 AI 培训' : 'Explore corporate AI training'}
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </article>
+    <p class="statement">
+      {isZh
+        ? '一次 5 小时的实战培训,团队学会用免费 AI 工具把内容创作时间减少 70%、写作更快、研究更智能,并搭建出每天都在用的 AI 工作流。'
+        : 'In one hands-on session, your team learns to cut content creation time by 70%, write faster, research smarter, and build AI workflows they’ll use every single day.'}
+    </p>
 
-      <!-- SMALL CELL 1: Hourly Consultation -->
-      <article class="bento__small card" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 170px;">
-        <div>
-          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted-foreground); margin-bottom: 8px;">02</div>
-          <h3 style="margin: 0 0 8px; font-size: 1.25rem;">{isZh ? '小时咨询' : 'By the Hour'}</h3>
-          <p style="color: var(--muted-foreground); font-size: 14px; margin: 0; line-height: 1.5;">
-            {isZh
-              ? '针对您的 AI 工作流、团队效率或营销策略的深度对话。'
-              : 'A focused deep-dive on your AI workflow, team productivity gaps, or marketing strategy.'}
-          </p>
-        </div>
-        <a href="#contact" class="nav__link" style="color: var(--primary); font-size: 14px; margin-top: 12px;">
-          {isZh ? '预约 →' : 'Book →'}
-        </a>
-      </article>
+    <div class="services">
+      <a class="service" href={isZh ? '/zh/corporate-ai-training' : '/corporate-ai-training'}>
+        <div class="num">01</div>
+        <h3>{isZh ? '中小企业 & 企业培训' : 'SME & Corporate Training'}</h3>
+        <p>
+          {isZh
+            ? '为 SME 和企业团队定制 AI 工作坊 — HRD Corp 可报销,HRDC 认证,LPPEH 批准。'
+            : 'Custom AI workshops for SME and corporate teams — HRD Corp Claimable, HRDC Accredited, LPPEH Approved.'}
+        </p>
+      </a>
+      <a class="service" href="#contact">
+        <div class="num">02</div>
+        <h3>{isZh ? '小时咨询' : 'By the Hour'}</h3>
+        <p>
+          {isZh
+            ? '针对您的 AI 工作流、团队效率或营销策略的深度对话。'
+            : 'A focused deep-dive on your AI workflow, team productivity gaps, or marketing strategy.'}
+        </p>
+      </a>
+      <a class="service" href="#contact">
+        <div class="num">03</div>
+        <h3>{isZh ? '数字营销策略审核' : 'Strategy Review'}</h3>
+        <p>
+          {isZh
+            ? '审核您当前的营销活动,给出清晰的改进路线图。'
+            : 'Audit your current campaigns and get a clear, actionable roadmap to improve results.'}
+        </p>
+      </a>
+    </div>
 
-      <!-- SMALL CELL 2: Strategy Review -->
-      <article class="bento__small card" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 170px;">
-        <div>
-          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted-foreground); margin-bottom: 8px;">03</div>
-          <h3 style="margin: 0 0 8px; font-size: 1.25rem;">{isZh ? '数字营销策略审核' : 'Strategy Review'}</h3>
-          <p style="color: var(--muted-foreground); font-size: 14px; margin: 0; line-height: 1.5;">
-            {isZh
-              ? '审核您当前的营销活动,给出清晰的改进路线图。'
-              : 'Audit your current campaigns and get a clear, actionable roadmap to improve results.'}
-          </p>
-        </div>
-        <a href="#contact" class="nav__link" style="color: var(--primary); font-size: 14px; margin-top: 12px;">
-          {isZh ? '了解 →' : 'Learn more →'}
-        </a>
-      </article>
+    <div class="panel-mid">
+      <a href={isZh ? '/zh' : '/'} class="mini-logo" aria-label="ai/lab">
+        <img src="/images/ai-lab-horizontal-r-gradient-light-transparent.svg" alt="ai/lab" width="124" height="40" />
+      </a>
+      <div class="pills">
+        <a class="pill pill--dark" href="#booking">{isZh ? '预约免费咨询' : 'Book a Free Consultation'}</a>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .panel {
+    margin-top: 96px;
+    background: #ECECE6;
+    border-radius: 36px 36px 0 0;
+    padding: 18px 18px 48px;
+  }
+  .panel-wrap { max-width: 1280px; margin: 0 auto; }
+  .panel-top, .pills { display: flex; flex-wrap: wrap; gap: 9px; }
+  .panel-top { justify-content: space-between; align-items: flex-start; }
+  .statement {
+    margin: 36px 0 0;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    max-width: 24ch;
+    color: #000;
+  }
+  :global(:lang(zh-Hans)) .statement { line-height: 1.25; max-width: 16em; }
+  .services {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+  .service {
+    background: #fff;
+    border-radius: 18px;
+    padding: 22px 22px 26px;
+    color: #000;
+    display: block;
+  }
+  .service:hover { outline: 1px solid #000; }
+  .num { font-size: 14px; font-weight: 700; text-transform: uppercase; color: #595959; }
+  .service h3 {
+    margin: 28px 0 0;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+  .service p { margin: 12px 0 0; font-size: 16px; line-height: 1.35; max-width: none; }
+  .panel-mid {
+    margin-top: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .mini-logo img { height: 34px; width: auto; display: block; }
+  @media (max-width: 900px) {
+    .panel { margin-top: 64px; border-radius: 28px 28px 0 0; }
+    .panel-top { flex-direction: column; }
+    .statement { font-size: 36px; margin-top: 32px; max-width: none; }
+    .panel-mid { margin-top: 48px; flex-direction: column; align-items: flex-start; }
+    .services { grid-template-columns: 1fr; margin-top: 40px; }
+  }
+</style>
