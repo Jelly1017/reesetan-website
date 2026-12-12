@@ -3,7 +3,7 @@ title: "如何用 AI 写出让 PropertyGuru 和 iProperty 排前三的房源描�
 description: "马来西亚房地产经纪 2026 实战指南:用 AI 写出让 PropertyGuru 和 iProperty 排名靠前的房源描述。含演算法拆解、5 段式结构、复制贴上提示词、7 个常见错误。"
 slug: ai-property-descriptions-propertyguru-iproperty-2026
 date: 2026-08-29
-author: 陈俐欣 (Reese Tan)
+author: 陈俐亲 (Reese Tan)
 authorRole: HRDC 认证 AI 培训师 · 数字营销策略顾问
 locale: zh
 keywords:
@@ -239,7 +239,7 @@ PropertyGuru 和 iProperty 上每个高排名房源都遵循这个结构。把�
 
 ---
 
-作者 陈俐欣(Reese),HRDC 认证 AI 培训师,全职数字营销策略顾问,常驻马来西亚。15+ 年 SME 增长、企业营销、内容策略经验。已培训 500+ 专业人士,覆盖中小企业、企业团队、房地产中介。最后更新:2026 年 8 月。
+作者 陈俐亲(Reese),HRDC 认证 AI 培训师,全职数字营销策略顾问,常驻马来西亚。15+ 年 SME 增长、企业营销、内容策略经验。已培训 500+ 专业人士,覆盖中小企业、企业团队、房地产中介。最后更新:2026 年 8 月。
 
 <script type="application/ld+json">
 {
@@ -276,28 +276,32 @@ PropertyGuru 和 iProperty 上每个高排名房源都遵循这个结构。把�
       "@type": "Question",
       "name": "AI 生成的描述会被标记吗?",
       "acceptedAnswer": {
-        "@type": "Answer": "不会。两个平台都接受 AI 写的描述。重点跟人写一样:要包含买家实际搜寻的具体关键词。"
+        "@type": "Answer",
+        "text": "不会。两个平台都接受 AI 写的描述。重点跟人写一样:要包含买家实际搜寻的具体关键词。"
       }
     },
     {
       "@type": "Question",
       "name": "描述要多久更新一次?",
       "acceptedAnswer": {
-        "@type": "Answer": "每 2-3 个月,或者每次房源状态有变化。有更新的房源排名较高。设个行事历提醒。"
+        "@type": "Answer",
+        "text": "每 2-3 个月,或者每次房源状态有变化。有更新的房源排名较高。设个行事历提醒。"
       }
     },
     {
       "@type": "Question",
       "name": "马来文描述怎么办?",
       "acceptedAnswer": {
-        "@type": "Answer": "如果你的目标买家是马来语族群,写一份平行的马来文版。用同一个提示词模板但换语言。5 段式结构任何语言都管用。"
+        "@type": "Answer",
+        "text": "如果你的目标买家是马来语族群,写一份平行的马来文版。用同一个提示词模板但换语言。5 段式结构任何语言都管用。"
       }
     },
     {
       "@type": "Question",
       "name": "新楼盘项目能用这个方法吗?",
       "acceptedAnswer": {
-        "@type": "Answer": "可以,改一个地方。新楼盘,开发商通常有标准描述格式 — 在那个格式内工作,但用同样 5 段式逻辑注入关键词丰富的细节。"
+        "@type": "Answer",
+        "text": "可以,改一个地方。新楼盘,开发商通常有标准描述格式 — 在那个格式内工作,但用同样 5 段式逻辑注入关键词丰富的细节。"
       }
     }
   ]

@@ -3,7 +3,7 @@ title: "AI WhatsApp 客户筛选:马来西亚房地产经纪 2026 实战指南"
 description: "马来西亚房地产经纪 2026 AI WhatsApp 客户筛选完整指南:5 步工作流、复制贴上提示词模板、WATI/Twilio 工具对比、PDPA 合规、7 个常见错误。"
 slug: ai-whatsapp-lead-qualification-malaysian-real-estate-2026
 date: 2026-09-03
-author: 陈俐欣 (Reese Tan)
+author: 陈俐亲 (Reese Tan)
 authorRole: HRDC 认证 AI 培训师 · 数字营销策略顾问
 locale: zh
 keywords:
@@ -246,7 +246,7 @@ WhatsApp 禁止垃圾。只要客户主动开始对话(例如从 PropertyGuru �
 
 ---
 
-作者 陈俐欣(Reese),HRDC 认证 AI 培训师,全职数字营销策略顾问,常驻马来西亚。15+ 年 SME 增长、企业营销、内容策略经验。已培训 500+ 专业人士,覆盖中小企业、企业团队、房地产中介。最后更新:2026 年 9 月。
+作者 陈俐亲(Reese),HRDC 认证 AI 培训师,全职数字营销策略顾问,常驻马来西亚。15+ 年 SME 增长、企业营销、内容策略经验。已培训 500+ 专业人士,覆盖中小企业、企业团队、房地产中介。最后更新:2026 年 9 月。
 
 <script type="application/ld+json">
 {
