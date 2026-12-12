@@ -3,7 +3,7 @@ title: "AI 房地产从业者指南:2026 年马来西亚经纪人、物业经理
 description: "马来西亚房地产经纪人、物业经理、估价师如何使用免费 AI 工具每周省下 10+ 小时。LPPEH 5 CPD 学时 + HRDCorp 可报销,2026 实战指南。"
 slug: ai-for-real-estate-professionals-malaysia-2026
 date: 2026-08-24
-author: 陈俐欣 (Reese Tan)
+author: 陈俐亲 (Reese Tan)
 authorRole: HRDC 认证 AI 培训师
 keywords:
   - 马来西亚房地产 AI 工具

@@ -3,7 +3,7 @@ title: "Codex vs ChatGPT vs Gemini: 马来西亚房地产经纪该选哪个？(2
 description: "马来西亚房地产经纪 2026 选 AI 工具完整指南:Codex、ChatGPT、Gemini 头对头对比。实测 5 个真实工作流、免费层限制、每个任务谁胜出。"
 slug: codex-vs-chatgpt-vs-gemini-malaysian-real-estate-2026
 date: 2026-08-31
-author: 陈俐欣 (Reese Tan)
+author: 陈俐亲 (Reese Tan)
 authorRole: HRDC 认证 AI 培训师 · 数字营销策略顾问
 locale: zh
 keywords:
@@ -209,7 +209,7 @@ ChatGPT 是聊天介面。你问,它答。Codex 是会用工具的代理。你�
 
 ---
 
-作者 陈俐欣(Reese),HRDC 认证 AI 培训师,全职数字营销策略顾问,常驻马来西亚。15+ 年 SME 增长、企业营销、内容策略经验。已培训 500+ 专业人士,覆盖中小企业、企业团队、房地产中介。最后更新:2026 年 8 月。
+作者 陈俐亲(Reese),HRDC 认证 AI 培训师,全职数字营销策略顾问,常驻马来西亚。15+ 年 SME 增长、企业营销、内容策略经验。已培训 500+ 专业人士,覆盖中小企业、企业团队、房地产中介。最后更新:2026 年 8 月。
 
 <script type="application/ld+json">
 {

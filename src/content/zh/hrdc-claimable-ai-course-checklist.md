@@ -3,7 +3,7 @@ title: "HRDC Claimable AI 课程:报名前必查的 7 件事"
 description: "传单写着「HRDC claimable」不代表真的可申请。报名 AI 课程前,先查这 7 件事:课程编号、培训师认证、时长、费用上限和申请时间。"
 slug: hrdc-claimable-ai-course-checklist
 date: 2026-12-02
-author: 陈俐欣 (Reese Tan)
+author: 陈俐亲 (Reese Tan)
 authorRole: HRDC 认证 AI 培训师
 keywords:
   - HRDC claimable
@@ -18,7 +18,7 @@ canonical: https://www.reesetan.com/zh/insights/hrdc-claimable-ai-course-checkli
 
 **简单回答:** HRDC claimable(HRD Corp 可申请)的 AI 课程,指的是培训机构和这门课程本身都已向 HRD Corp 注册,培训师持有 HRD Corp 认证(Accreditation),而且课程至少 4 小时。你的公司还必须是注册雇主,且没有拖欠 levy。少了其中任何一项,就算传单上写着「可申请」,费用也可能申请不到。
 
-我是陈俐欣(Reese Tan),HRDC 认证培训师。几乎每个星期都有人问我:「你的课程 HRDC claimable 吗?」这问题问得对。但很多传单都印着「HRDC claimable」,印出来的一行字,不能当证明。(搜索时大家习惯说 HRDC,官方名称是 HRD Corp,下面两个叫法我都会用。)
+我是陈俐亲(Reese Tan),HRDC 认证培训师。几乎每个星期都有人问我:「你的课程 HRDC claimable 吗?」这问题问得对。但很多传单都印着「HRDC claimable」,印出来的一行字,不能当证明。(搜索时大家习惯说 HRDC,官方名称是 HRD Corp,下面两个叫法我都会用。)
 
 这篇是写给 HR 经理和公司老板的检查清单。如果你想看 e-TRiS 逐步申请的流程,请看我的另一篇:[如何用 HRDCorp 报销 AI 培训费用](https://www.reesetan.com/zh/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026)。
 
@@ -112,4 +112,4 @@ HRD Corp 的 Claimable Courses 页面写明:自 2026 年 6 月 15 日起,内训�
 
 *规则会变。本文已于 2026 年 12 月 2 日对照 HRD Corp 公布的页面和通告核对。申请前,请在 e-TRiS 或向 HRD Corp(1300 88 4800)再确认一次。*
 
-*陈俐欣 (Reese Tan)*
+*陈俐亲 (Reese Tan)*

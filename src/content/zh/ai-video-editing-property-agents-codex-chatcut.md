@@ -3,7 +3,7 @@ title: "房产经纪如何一次录制，准备一个月的短视频内容？Cod
 description: "怕上镜、没时间剪片？马来西亚房产经纪可以一次录完 8 个买家常问的问题，再用 Codex × ChatCut 把每个回答剪成短视频。每周发 2 支，一个月的内容一次搞定。"
 slug: ai-video-editing-property-agents-codex-chatcut
 date: 2026-11-26
-author: 陈俐欣 (Reese Tan)
+author: 陈俐亲 (Reese Tan)
 authorRole: HRDC 认证 AI 培训师 · 数字营销策略顾问
 locale: zh
 keywords:

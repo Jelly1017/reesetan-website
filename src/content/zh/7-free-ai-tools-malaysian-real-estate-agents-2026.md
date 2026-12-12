@@ -1,9 +1,9 @@
 ---
-title: "馬來西亞房地產經紀 2026 必備 7 個免費 AI 工具"
-description: "馬來西亞房地產經紀 2026 工具包:7 個免費 AI 工具(Gemini、NotebookLM、Canva AI、Gamma、Perplexity、CapCut、ChatGPT),每週省 10+ 小時,無需付費訂閱。"
+title: "马来西亚房地产经纪 2026 必备 7 个免费 AI 工具"
+description: "马来西亚房地产经纪 2026 工具包:7 个免费 AI 工具(Gemini、NotebookLM、Canva AI、Gamma、Perplexity、CapCut、ChatGPT),每周省 10+ 小时,无需付费订阅。"
 slug: 7-free-ai-tools-malaysian-real-estate-agents-2026
 date: 2026-08-25
-author: 陈俐欣 (Reese Tan)
+author: 陈俐亲 (Reese Tan)
 authorRole: HRDC 认证 AI 培训师 · 数字营销策略顾问
 locale: zh
 keywords:
@@ -28,7 +28,7 @@ canonical: https://www.reesetan.com/zh/insights/7-free-ai-tools-malaysian-real-e
 重点摘要
 - 7 个工具分成 4 类工作:写(Gemini、ChatGPT)、研究(NotebookLM、Perplexity)、视觉(Canva AI、CapCut)、客户交付物(Gamma)
 - 每个工具的免费层对 1-3 个活跃经纪够用;5+ 经纪的团队才需要考虑付费升级(主要是客制化 AI 助手)
-- 真正省时的不是单一工具,是组合起来用 — Gemini + NotebookLM + CapCut 串起来,每週可省 8-10 小时
+- 真正省时的不是单一工具,是组合起来用 — Gemini + NotebookLM + CapCut 串起来,每周可省 8-10 小时
 
 本文适合谁: 马来西亚房地产经纪、谈判师(REN)、注册代理(REA)、中介公司老板、物业经理 — 想用 AI 但不想每月付 RM 95-200/人/Seat 的费用。无需写程式,全用免费层,不管你卖有地房产、公寓、商业地产、还是新楼盘都适用。
 
@@ -50,13 +50,13 @@ canonical: https://www.reesetan.com/zh/insights/7-free-ai-tools-malaysian-real-e
 
 Google 的旗舰 AI 助手。有 Google 帐号就免费。
 
-它能取代:盯着空白页面 30-45 分钟写房源描述、回覆 WhatsApp、写客户邮件。
+它能取代:盯着空白页面 30-45 分钟写房源描述、回复 WhatsApp、写客户邮件。
 
 马来西亚经纪工作流:把你的房源规格(3 房、1,200 平方呎、朝泳池、永久地契、走 2 分钟到 MRT)丢进 Gemini,要求它生成 3 种不同风格的版本(正式 listing、亲切 WhatsApp、抢眼社交媒体)。挑最好的,改个标题,发出去。原本 45 分钟的工作,5 分钟搞定。
 
 免费层限制:每天 10-15 次长对话。1-3 个活跃经纪够用。
 
-进阶提示:建立一个「Gem」(Gemini 的客制化助手),用你公司的语气训练。把你过去 20 封最好的客户讯息丢进 Gem,以后每条新咨询的回覆听起来都像你,不像通用 AI。
+进阶提示:建立一个「Gem」(Gemini 的客制化助手),用你公司的语气训练。把你过去 20 封最好的客户讯息丢进 Gem,以后每条新咨询的回复听起来都像你,不像通用 AI。
 
 ### 2. NotebookLM — 研究用
 
@@ -104,7 +104,7 @@ AI 简报生成工具。免费可做 10 份 deck。
 
 免费层限制:每天 5 次「Pro」搜寻。偶发研究够用。
 
-进阶提示:用 Perplexity 写每週市场更新电子报。带引用的资料,客户会比信任通用 AI 输出更信任这些数据。
+进阶提示:用 Perplexity 写每周市场更新电子报。带引用的资料,客户会比信任通用 AI 输出更信任这些数据。
 
 ### 6. CapCut — 影片用
 
@@ -135,7 +135,7 @@ OpenAI 的免费 ChatGPT。无需订阅。
 任务 | 最佳免费工具 | 为什么
 ---|---|---
 房源描述 | Gemini | 最能写出你的语气
-WhatsApp 回覆 | Gemini(搭配 Gem) | 快速、个人化、有品牌感
+WhatsApp 回复 | Gemini(搭配 Gem) | 快速、个人化、有品牌感
 市场研究(PDF) | NotebookLM | 能读 JPPH、BOVAEP 报告
 即时市场研究 | Perplexity | 带引用 + 即时网路
 客户提案 / CMA | Gamma | 投影片,不是文件
@@ -151,20 +151,20 @@ WhatsApp 回覆 | Gemini(搭配 Gem) | 快速、个人化、有品牌感
 看房:用手机拍照 + 录 2 分钟走看 — 30 分钟
 回办公室:用 CapCut 剪走看影片给 IG Reels — 10 分钟
 新房源:用 Gemini 写 3 种版本给 PropertyGuru — 5 分钟
-新咨询:用 Gemini Gem 起草 WhatsApp 回覆(带看房时段)— 1 分钟
+新咨询:用 Gemini Gem 起草 WhatsApp 回复(带看房时段)— 1 分钟
 客户会议准备:用 Gamma 从笔记生成 CMA deck — 15 分钟
 季度市场报告:用 NotebookLM 总结 JPPH + BOVAEP 报告 — 20 分钟
 
-合计:大约 1.5 小时的 AI 辅助工作。比起纯手动,每週省 8-10 小时。
+合计:大约 1.5 小时的 AI 辅助工作。比起纯手动,每周省 8-10 小时。
 
 ## 怎么开始(不会 overwhelm)
 
 不要一次学 7 个。自然的顺序是:
 
-第 1 週:用 Gemini 处理房源描述和 WhatsApp 回覆。
-第 2 週:加 Canva AI,做社交媒体贴文。
-第 3 週:加 NotebookLM,做一份市场更新。
-第 4 週:加 CapCut,拍一支房源影片。
+第 1 周:用 Gemini 处理房源描述和 WhatsApp 回复。
+第 2 周:加 Canva AI,做社交媒体贴文。
+第 3 周:加 NotebookLM,做一份市场更新。
+第 4 周:加 CapCut,拍一支房源影片。
 
 第 1 个月结束,你会有一个真正的个人 AI 工具包。剩下 3 个(Perplexity、Gamma、ChatGPT)是情境型的 — 有具体需求时再加。
 
@@ -176,7 +176,7 @@ WhatsApp 回覆 | Gemini(搭配 Gem) | 快速、个人化、有品牌感
 
 ### 我应该从哪个工具开始?
 
-从 Gemini 开始。它对经纪日常工作最多功能,能处理上面 5 件工作(写、WhatsApp 回覆、房源描述、客户邮件、摘要)。熟悉后再加 Canva AI 做设计,再加 NotebookLM 做研究。
+从 Gemini 开始。它对经纪日常工作最多功能,能处理上面 5 件工作(写、WhatsApp 回复、房源描述、客户邮件、摘要)。熟悉后再加 Canva AI 做设计,再加 NotebookLM 做研究。
 
 ### 这些工具能在手机上用吗?
 
@@ -200,15 +200,15 @@ WhatsApp 回覆 | Gemini(搭配 Gem) | 快速、个人化、有品牌感
 
 ## 结论
 
-你不需要每月付 RM 200-500/经纪 来用 AI。上面 7 个免费工具已经覆盖经纪日常工作 80-90%。从 1 个开始(Gemini),用 1 週熟悉后加下一个,1 个月内搭建起你的工具包。
+你不需要每月付 RM 200-500/经纪 来用 AI。上面 7 个免费工具已经覆盖经纪日常工作 80-90%。从 1 个开始(Gemini),用 1 周熟悉后加下一个,1 个月内搭建起你的工具包。
 
 如果想要 5 小时的完整带练 — 学会怎么把这 7 个工具组合成完整的经纪工作流,而且顺便拿 5 个 LPPEH CPD 学时 — 我的 Mastering AI 工作坊是 HRD Corp 可报销、LPPEH 认可、双语授课(英文 + 中文)、围绕上面 7 个免费工具设计。实战为主,不是理论。
 
-下一步:挑一个工具。这週用在一个任务上。熟悉后,加下一个。
+下一步:挑一个工具。这周用在一个任务上。熟悉后,加下一个。
 
 ---
 
-作者 陈俐欣(Reese),HRDC 认证 AI 培训师,全职数字营销策略顾问,常驻马来西亚。15+ 年 SME 增长、企业营销、内容策略经验。已培训 500+ 专业人士,覆盖中小企业、企业团队、房地产中介。最后更新:2026 年 8 月。
+作者 陈俐亲(Reese),HRDC 认证 AI 培训师,全职数字营销策略顾问,常驻马来西亚。15+ 年 SME 增长、企业营销、内容策略经验。已培训 500+ 专业人士,覆盖中小企业、企业团队、房地产中介。最后更新:2026 年 8 月。
 
 <script type="application/ld+json">
 {

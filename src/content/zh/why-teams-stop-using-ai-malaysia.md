@@ -3,7 +3,7 @@ title: "为什么团队上完 AI 课，两周后就不用了？让 AI 真正留�
 description: "很多马来西亚团队试过 AI，然后默默放弃。问题不在工具，也不在员工不够积极。本文解释原因，并分享让 AI 留在团队日常工作里的 4 个方法。"
 slug: why-teams-stop-using-ai-malaysia
 date: 2026-11-27
-author: 陈俐欣 (Reese Tan)
+author: 陈俐亲 (Reese Tan)
 authorRole: HRDC 认证 AI 培训师 · 数字营销策略顾问
 locale: zh
 keywords:
