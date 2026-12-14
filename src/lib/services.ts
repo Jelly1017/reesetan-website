@@ -1,16 +1,50 @@
 // src/lib/services.ts
-// Copy for the three service landing pages, in English and Chinese.
+// Copy for the service landing pages, in English and Chinese.
 // Every fact here is already stated elsewhere on the site (homepage, FAQ,
 // Course schema or the HRDCorp / real-estate articles). Anything we could not
 // confirm is left out of the page and marked [CHECK] in a comment instead.
+// The consultation entries are the approved page copy. Do not reword them.
 
 import type { Locale } from './i18n';
 
-export type ServiceKey = 'corporate' | 'property' | 'course';
+export type ServiceKey = 'corporate' | 'property' | 'course' | 'consultation';
 
-export interface ServiceFaq { q: string; a: string }
-export interface ServiceBlock { heading: string; intro?: string; items?: string[]; ordered?: boolean }
+/** A run of visible text: plain, bold, or a link. Concatenated runs are the sentence. */
+export type InlinePart =
+  | string
+  | { strong: string }
+  | { href: string; label: string };
+
+export type ServiceItem = string | InlinePart[];
+
+export interface ServiceTailParagraph { kind: 'p'; parts: InlinePart[] }
+export interface ServiceTailList { kind: 'list'; items: ServiceItem[]; ordered?: boolean }
+export type ServiceTail = ServiceTailParagraph | ServiceTailList;
+
+export interface ServiceFaq {
+  q: string;
+  a: string;
+  /** Renders `label` inside `a` as a link. `a` stays the plain text used in FAQPage JSON-LD. */
+  link?: { label: string; href: string };
+}
+export interface ServiceBlock {
+  heading: string;
+  intro?: string;
+  items?: ServiceItem[];
+  ordered?: boolean;
+  tail?: ServiceTail[];
+}
 export interface ServiceLink { label: string; href: string }
+
+export interface ServiceCta {
+  primary: string;
+  secondary: string;
+}
+
+export interface ServiceClosing extends ServiceCta {
+  heading: string;
+  text: string;
+}
 
 export interface ServiceCopy {
   path: string;              // locale-less path, e.g. "/training"
@@ -25,6 +59,14 @@ export interface ServiceCopy {
   faqs: ServiceFaq[];
   related: ServiceLink[];    // internal links to articles and sister pages
   breadcrumb: string;
+  /** Hero button labels. Falls back to the shared labels when omitted. */
+  heroCta?: ServiceCta;
+  /** Closing band. Falls back to the shared band when omitted. */
+  closing?: ServiceClosing;
+  /** Heading above the related links. Falls back to "Related guides" / "相关阅读". */
+  relatedHeading?: string;
+  /** Bare wa.me link, with no prefilled message. */
+  plainWhatsApp?: boolean;
 }
 
 const WA = 'https://wa.me/60163356790';
@@ -259,6 +301,104 @@ const en: Record<ServiceKey, ServiceCopy> = {
     ],
     breadcrumb: 'Mastering AI Course',
   },
+
+  consultation: {
+    path: '/consultation',
+    title: 'One-to-one AI Consultation for Your Workflow',
+    description: 'Learning AI on your own? Start with a 1–2 hour diagnostic of your daily workflow and where your data lives, then agree a plan. In Chinese or English.',
+    eyebrow: 'One-to-one AI Consultation',
+    h1: 'One-to-one AI Consultation: Learn AI on Your Own Workflow',
+    lead: 'Want AI to help with your daily work, but it\'s just you? I don\'t run a class for one person. If you\'re learning on your own, we work one-to-one: we start from the work you actually do every day, look at how you do it now, and then bring AI into your workflow step by step. Sessions are in Chinese or English, using free AI tools only.',
+    badges: ['One-to-one', 'Online', 'Starts with a 1–2 hour diagnostic', 'Chinese / English', 'Free AI tools'],
+    facts: [
+      { label: 'Format', value: 'One-to-one consultation, online' },
+      { label: 'First step', value: '1–2 hour diagnostic' },
+      { label: 'After that', value: 'Follow the plan, with further sessions as needed' },
+      { label: 'Payment', value: 'Paid before each session' },
+      { label: 'Language', value: 'Chinese or English' },
+      { label: 'Tools', value: 'Free AI tools, such as ChatGPT and Gemini' },
+    ],
+    blocks: [
+      {
+        heading: 'Who is one-to-one consultation for?',
+        items: [
+          [{ strong: 'Business owners:' }, ' you sort records, update prices and write reports every day, and want to do it faster and more neatly.'],
+          [{ strong: 'Sole proprietors (one-person businesses, small shops):' }, ' you handle everything yourself and want someone to walk you through it, based on how you actually work.'],
+          [{ strong: 'Staff who want to improve their own workflow:' }, ' you want AI to help with the sorting, recording and writing you repeat every day.'],
+        ],
+        tail: [
+          { kind: 'p', parts: ['For example:'] },
+          {
+            kind: 'list',
+            items: [
+              'A hardware shop owner who wants to update price lists, organise stock records and write product features.',
+              'A real estate agent who wants to write listings and organise client details.',
+            ],
+          },
+          {
+            kind: 'p',
+            parts: [
+              { strong: 'If you\'re a team:' },
+              ' small classes start from 10 people. Corporate in-house training can be claimed from HRD Corp. See ',
+              { href: '/corporate-ai-training', label: 'corporate AI training' },
+              '.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How does one-to-one consultation work?',
+        ordered: true,
+        items: [
+          [{ strong: 'A first chat (free, 30 minutes):' }, ' book a free 30-minute consultation or WhatsApp me, and tell me briefly about your work and what you\'d like help with.'],
+          [{ strong: 'Diagnostic (1–2 hours):' }, ' we look at your real daily workflow, find out where your data lives (for example a notebook, Excel or Google Sheets), and find the step that takes the most time.'],
+          [{ strong: 'Agree a plan:' }, ' based on the diagnostic, we decide which step to start with, how to do it, and how many more sessions you\'ll need.'],
+          [{ strong: 'Carry on with the plan:' }, ' further sessions as needed, each one finishing one part. Payment is made before each session.'],
+        ],
+      },
+      {
+        heading: 'What can I help you with?',
+        items: [
+          [{ strong: 'Sorting records:' }, ' turn scattered stock, client or work records into a clear table.'],
+          [{ strong: 'Comparing price lists:' }, ' compare price lists from different sources and spot the differences and what needs updating.'],
+          [{ strong: 'Writing product descriptions or listings:' }, ' write a clear first draft from the details you provide.'],
+          [{ strong: 'Writing reports and summaries:' }, ' turn data or long documents into a report or summary with clear key points.'],
+          [{ strong: 'Sorting out your workflow:' }, ' see how each step is done and where the time goes, and decide which steps AI can help with.'],
+        ],
+      },
+      {
+        heading: 'What AI can\'t do',
+        intro: 'To set honest expectations:',
+        items: [
+          [{ strong: 'AI is not a stock or inventory system.' }, ' It doesn\'t know how much stock is actually in your storeroom. It can help you sort records, compare price lists, and write descriptions and summaries, but your stock still depends on accurate records of what comes in and goes out.'],
+          [{ strong: 'AI makes mistakes.' }, ' It can misread numbers or add details that aren\'t there, so you still need to check what AI produces.'],
+          [{ strong: 'A tool doesn\'t replace a clear process.' }, ' If your records are messy, sort out the records and the steps first, and then AI can help. That\'s why we start with a diagnostic.'],
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'I\'m the only one. Can I join a class?', a: 'You can get help, but not as a class: it\'s a one-to-one consultation. I don\'t run a class for one person. If you\'re learning on your own, we work one-to-one, planned around your own workflow and data.' },
+      { q: 'How does one-to-one consultation start?', a: 'It starts with a 1–2 hour diagnostic. We look at your daily workflow, find out where your data lives, and find the step that takes the most time. Then we agree a plan. After that, we book further sessions as needed.' },
+      { q: 'Do I need paid AI tools?', a: 'No. The consultation uses free AI tools only, such as ChatGPT and Gemini. Sessions are online, so you just need a laptop or phone.' },
+      { q: 'Can the sessions be in Chinese?', a: 'Yes. One-to-one consultation can be in Chinese or English.' },
+      { q: 'A few of us want to learn together. What are the options?', a: 'Small classes start from 10 people. If your company is sending staff for in-house training, it can be claimed from HRD Corp. See corporate AI training.', link: { label: 'corporate AI training', href: '/corporate-ai-training' } },
+    ],
+    relatedHeading: 'Related reading',
+    related: [
+      { label: 'What Can AI Do for My Daily Work? 6 Malaysian Industry Examples', href: '/insights/ai-daily-workflows-malaysia-industries' },
+      { label: 'Corporate AI training', href: '/corporate-ai-training' },
+      { label: 'The Mastering AI course', href: '/training' },
+    ],
+    breadcrumb: 'One-to-one AI Consultation',
+    heroCta: { primary: 'Book a free 30-minute consultation', secondary: 'WhatsApp me' },
+    closing: {
+      heading: 'Want to talk through your workflow first?',
+      text: 'Book a free 30-minute consultation and tell me which step of your day takes the most time.',
+      primary: 'Book a free 30-minute consultation',
+      secondary: 'WhatsApp me: +60 16-335 6790',
+    },
+    plainWhatsApp: true,
+  },
 };
 
 const zh: Record<ServiceKey, ServiceCopy> = {
@@ -490,6 +630,104 @@ const zh: Record<ServiceKey, ServiceCopy> = {
       { label: '我让 AI 帮我规划槟城行程', href: '/insights/i-let-ai-plan-my-penang-trip' },
     ],
     breadcrumb: 'Mastering AI 课程',
+  },
+
+  consultation: {
+    path: '/consultation',
+    title: '一对一 AI 咨询 | 按您的工作流程来',
+    description: '一个人学 AI，用一对一咨询。先做 1–2 小时诊断，看清您的日常工作流程和资料放在哪里，找出最花时间的一步，再一起定计划。中文或英文，只用免费 AI 工具。',
+    eyebrow: '一对一 AI 咨询',
+    h1: '一对一 AI 咨询：按您自己的工作流程来学 AI',
+    lead: '想用 AI 帮您处理日常工作，但只有您一个人？我不开只有一个人的课。一个人来学，就用一对一咨询：从您每天实际在做的工作出发，先看清楚您现在怎么做，再一步一步把 AI 放进您的工作流程。全程可以用中文或英文，只用免费 AI 工具。',
+    badges: ['一对一', '线上进行', '先做 1–2 小时诊断', '中文 / 英文', '免费 AI 工具'],
+    facts: [
+      { label: '形式', value: '一对一咨询，线上进行' },
+      { label: '第一步', value: '1–2 小时诊断' },
+      { label: '之后', value: '按计划进行，需要时再约下一次' },
+      { label: '付款', value: '每次上课前付款' },
+      { label: '语言', value: '中文或英文' },
+      { label: '工具', value: '免费 AI 工具，例如 ChatGPT、Gemini' },
+    ],
+    blocks: [
+      {
+        heading: '一对一咨询适合谁？',
+        items: [
+          [{ strong: '生意老板：' }, ' 每天要整理资料、更新价钱、写报表，想把这些工作做得更快、更有条理。'],
+          [{ strong: '个体经营者（一人公司、小店）：' }, ' 大小事都自己来，想找人按您的实际情况一步一步带。'],
+          [{ strong: '想改善自己工作流程的上班族：' }, ' 想把每天重复的整理、记录、写东西的工作交给 AI 帮忙。'],
+        ],
+        tail: [
+          { kind: 'p', parts: ['例如：'] },
+          {
+            kind: 'list',
+            items: [
+              '五金店老板，想更新 price list、整理库存记录、写产品特点。',
+              '房地产经纪，想写楼盘描述、整理客户资料。',
+            ],
+          },
+          {
+            kind: 'p',
+            parts: [
+              { strong: '如果您是团队：' },
+              ' 小班 10 人起开课。公司安排员工参加的企业内训，可以向 HRD Corp 报销，详见',
+              { href: '/corporate-ai-training', label: '企业 AI 内训' },
+              '。',
+            ],
+          },
+        ],
+      },
+      {
+        heading: '一对一咨询怎么进行？',
+        ordered: true,
+        items: [
+          [{ strong: '先聊一聊（免费，30 分钟）：' }, ' 预约 30 分钟免费咨询，或 WhatsApp 我，简单说说您的工作和想解决的问题。'],
+          [{ strong: '诊断（1–2 小时）：' }, ' 一起看您真实的日常工作流程，了解您的资料放在哪里（例如笔记本、Excel 或 Google Sheets），找出最花时间的那一步。'],
+          [{ strong: '一起定计划：' }, ' 根据诊断的结果，决定先从哪一步开始、用什么方法，以及之后需要几次。'],
+          [{ strong: '按计划继续：' }, ' 需要时再约下一次，每次完成一部分。每次上课前付款。'],
+        ],
+      },
+      {
+        heading: '可以请我帮您做什么？',
+        items: [
+          [{ strong: '整理资料：' }, ' 把零散的货物、客户或工作记录整理成清楚的表格。'],
+          [{ strong: '比较 price list：' }, ' 对照不同来源的价钱表，找出差异和需要更新的地方。'],
+          [{ strong: '写产品描述或楼盘描述：' }, ' 根据您提供的资料，写出清楚的描述初稿。'],
+          [{ strong: '写报表和摘要：' }, ' 把资料或长文件整理成重点清楚的报表或摘要。'],
+          [{ strong: '整理工作流程：' }, ' 看清楚每一步怎么做、哪里最花时间，决定哪些步骤可以交给 AI。'],
+        ],
+      },
+      {
+        heading: 'AI 做不到什么？',
+        intro: '先说清楚，免得您有不切实际的期待：',
+        items: [
+          [{ strong: 'AI 不是库存系统。' }, ' 它不会自己知道仓库里实际有多少货。它能帮您整理记录、比较 price list、写描述和摘要，但库存还是要靠准确的进出货记录。'],
+          [{ strong: 'AI 会出错。' }, ' 它有时会看错数字或补上不存在的内容，所以 AI 做出来的东西，最后还是要您自己检查。'],
+          [{ strong: '工具不能代替流程。' }, ' 如果资料本身很乱，先把资料和工作步骤整理清楚，AI 才帮得上忙。这也是为什么我们先做诊断。'],
+        ],
+      },
+    ],
+    faqs: [
+      { q: '只有我一个人，可以上课吗？', a: '可以，但不是开课，而是一对一咨询。我不开只有一个人的课；一个人来学，就用一对一咨询，内容按您自己的工作流程和资料来安排。' },
+      { q: '一对一咨询怎么开始？', a: '先做一次 1–2 小时的诊断。我们一起看您的日常工作流程，了解您的资料放在哪里，找出最花时间的那一步，然后一起定计划。之后需要时，再约下一次。' },
+      { q: '需要付费的 AI 工具吗？', a: '不需要。咨询只用免费 AI 工具，例如 ChatGPT 和 Gemini，线上进行，准备好笔记本电脑或手机就可以。' },
+      { q: '可以用中文吗？', a: '可以。一对一咨询可以用中文或英文进行。' },
+      { q: '我们有几个人想一起学，怎么办？', a: '小班 10 人起开课。如果是公司安排员工参加的企业内训，可以向 HRD Corp 报销，详见企业 AI 内训。', link: { label: '企业 AI 内训', href: '/corporate-ai-training' } },
+    ],
+    relatedHeading: '相关阅读',
+    related: [
+      { label: 'AI 能帮我做哪些日常工作？马来西亚 6 个行业实例', href: '/insights/ai-daily-workflows-malaysia-industries' },
+      { label: '企业 AI 内训', href: '/corporate-ai-training' },
+      { label: 'Mastering AI 课程', href: '/training' },
+    ],
+    breadcrumb: '一对一 AI 咨询',
+    heroCta: { primary: '预约 30 分钟免费咨询', secondary: 'WhatsApp 我' },
+    closing: {
+      heading: '想先聊聊您的工作流程？',
+      text: '预约 30 分钟免费咨询，告诉我您每天最花时间的是哪一步。',
+      primary: '预约 30 分钟免费咨询',
+      secondary: 'WhatsApp 我：+60 16-335 6790',
+    },
+    plainWhatsApp: true,
   },
 };
 
