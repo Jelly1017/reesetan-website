@@ -7,6 +7,7 @@
 //   - skip link, Nav, slot, Footer, WhatsApp float, theme script
 //   - JSON-LD structured data (passed in or built from props)
 //   - GA4 page views, only when PUBLIC_GA_MEASUREMENT_ID is set
+//   - GA4 enquiry events (clicks and successful contact submits) via gtag
 //   - Microsoft Clarity, when the project ID (env or the public default) is valid
 
 import '../styles/globals.css';
@@ -148,6 +149,91 @@ const clarityId = /^[a-z0-9]{6,20}$/.test(clarityCandidate) ? clarityCandidate :
 
     <script is:inline>
       document.documentElement.setAttribute('data-theme', 'light');
+    </script>
+
+    <!-- Enquiry events. Delegated so EN, ZH, and article pages share one listener.
+         Does not call preventDefault, so WhatsApp, phone, and Cal.com links still open. -->
+    <script is:inline>
+      (function () {
+        if (window.__enquiryEventsBound) return;
+        window.__enquiryEventsBound = true;
+
+        function track(name, params) {
+          if (typeof gtag !== 'function') return;
+          gtag('event', name, params);
+        }
+
+        function linkText(el) {
+          var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+          if (!text) text = (el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+          return text.slice(0, 100);
+        }
+
+        function parseUrl(href) {
+          try {
+            return new URL(href, window.location.href);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        document.addEventListener('click', function (event) {
+          var node = event.target;
+          if (!node || typeof node.closest !== 'function') return;
+          var link = node.closest('a');
+          if (!link) return;
+          var href = link.getAttribute('href');
+          if (!href) return;
+          var url = parseUrl(href);
+          if (!url) return;
+
+          var host = url.hostname.toLowerCase();
+          var params = {
+            link_url: url.href,
+            link_text: linkText(link),
+            transport_type: 'beacon',
+          };
+
+          if (host === 'wa.me' || host === 'api.whatsapp.com') {
+            track('whatsapp_click', params);
+            return;
+          }
+          if (url.protocol === 'tel:') {
+            track('phone_click', params);
+            return;
+          }
+          var isCal = host === 'cal.com' || host === 'www.cal.com' || host === 'app.cal.com';
+          if (isCal || url.hash === '#booking') {
+            track('booking_click', params);
+          }
+        }, true);
+
+        document.addEventListener('contact-form-success', function () {
+          track('contact_form_submit', { transport_type: 'beacon' });
+        });
+
+        var lastBookingComplete = 0;
+        function onBookingComplete() {
+          var now = Date.now();
+          if (now - lastBookingComplete < 5000) return;
+          lastBookingComplete = now;
+          track('booking_complete', { transport_type: 'beacon' });
+        }
+
+        function bindCal() {
+          if (window.__calBookingListenerBound) return;
+          var cal = window.Cal;
+          var ns = cal && cal.ns && cal.ns['reesetan-booking'];
+          if (typeof ns !== 'function') return;
+          window.__calBookingListenerBound = true;
+          ns('on', { action: 'bookingSuccessful', callback: onBookingComplete });
+          ns('on', { action: 'bookingSuccessfulV2', callback: onBookingComplete });
+        }
+
+        bindCal();
+        document.addEventListener('DOMContentLoaded', bindCal);
+        window.addEventListener('load', bindCal);
+      })();
     </script>
   </body>
 </html>

@@ -62,6 +62,7 @@ export default function ContactForm({ locale }: Props) {
 
       setStatus('success');
       form.reset(); // use the captured reference, NOT e.currentTarget
+      document.dispatchEvent(new CustomEvent('contact-form-success'));
     } catch (err: any) {
       // Show the actual error so we can debug instead of a generic message
       const detail = err?.message || String(err);
