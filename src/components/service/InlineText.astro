@@ -1,0 +1,19 @@
+---
+// Renders a plain string, or bold and link runs, with no extra characters
+// between runs. Internal paths are localized. External URLs are left as written.
+import { localizedPath, type Locale } from '../../lib/i18n';
+import type { ServiceItem } from '../../lib/services';
+
+export interface Props {
+  parts: ServiceItem;
+  locale: Locale;
+}
+
+const { parts, locale } = Astro.props;
+
+function hrefFor(href: string): string {
+  return href.startsWith('/') ? localizedPath(locale, href) : href;
+}
+---
+
+{typeof parts === 'string' ? parts : parts.map((part) => typeof part === 'string' ? part : 'strong' in part ? <strong>{part.strong}</strong> : <a href={hrefFor(part.href)} style="color: var(--primary); font-weight: 500;">{part.label}</a>)}
