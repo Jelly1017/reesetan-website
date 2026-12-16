@@ -1,30 +1,31 @@
 // src/pages/sitemap.xml.ts
-// Sitemap built from the article collections at build time, so every new
-// article (EN and ZH) is listed automatically. Replaces the old hand-written
-// public/sitemap.xml, which only listed the two home pages.
+// Sitemap includes only articles that are already public in Asia/Kuala_Lumpur.
+// Rendered per request (not baked at build) so a post appears here at 00:00
+// on its pubDate without a new deploy.
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 import { SERVICE_PATHS } from '../lib/services';
+import { articleSlug, getLiveArticles, INSIGHTS_CACHE_CONTROL } from '../lib/articles';
+import { publishDay } from '../lib/publish';
 
-export const prerender = true;
+export const prerender = false;
 
 const SITE = 'https://www.reesetan.com';
 const SERVICES_UPDATED = '2026-11-29';
 const LEGAL_UPDATED = '2026-12-01';
 
-const slugOf = (id: string) => id.replace(/\.md$/, '');
-const day = (d: Date) => d.toISOString().slice(0, 10);
+const day = (d: Date) => publishDay(d);
 
 type Entry = { loc: string; lastmod: string; en?: string; zh?: string };
 
 export const GET: APIRoute = async () => {
-  const en = await getCollection('articles-en');
-  const zh = await getCollection('articles-zh');
-  const enSlugs = new Set(en.map((a) => slugOf(a.id)));
-  const zhSlugs = new Set(zh.map((a) => slugOf(a.id)));
-  const newest = day(
-    [...en, ...zh].reduce((m, a) => (a.data.date > m ? a.data.date : m), new Date(0)),
-  );
+  const en = await getLiveArticles('en');
+  const zh = await getLiveArticles('zh');
+  const enSlugs = new Set(en.map((a) => articleSlug(a.id)));
+  const zhSlugs = new Set(zh.map((a) => articleSlug(a.id)));
+  const published = [...en, ...zh];
+  const newest = published.length
+    ? day(published.reduce((m, a) => (a.data.updatedDate > m ? a.data.updatedDate : m), new Date(0)))
+    : SERVICES_UPDATED;
 
   const entries: Entry[] = [
     { loc: `${SITE}/`, lastmod: newest, en: `${SITE}/`, zh: `${SITE}/zh` },
@@ -44,19 +45,19 @@ export const GET: APIRoute = async () => {
   }
 
   for (const a of en) {
-    const s = slugOf(a.id);
+    const s = articleSlug(a.id);
     entries.push({
       loc: `${SITE}/insights/${s}`,
-      lastmod: day(a.data.date),
+      lastmod: day(a.data.updatedDate),
       en: `${SITE}/insights/${s}`,
       zh: zhSlugs.has(s) ? `${SITE}/zh/insights/${s}` : undefined,
     });
   }
   for (const a of zh) {
-    const s = slugOf(a.id);
+    const s = articleSlug(a.id);
     entries.push({
       loc: `${SITE}/zh/insights/${s}`,
-      lastmod: day(a.data.date),
+      lastmod: day(a.data.updatedDate),
       en: enSlugs.has(s) ? `${SITE}/insights/${s}` : undefined,
       zh: `${SITE}/zh/insights/${s}`,
     });
@@ -79,6 +80,9 @@ export const GET: APIRoute = async () => {
     `${urls}\n</urlset>\n`;
 
   return new Response(xml, {
-    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': INSIGHTS_CACHE_CONTROL,
+    },
   });
 };

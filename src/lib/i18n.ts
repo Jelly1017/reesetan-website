@@ -38,8 +38,11 @@ export function localizedPath(locale: Locale, path: string): string {
     return `${base}${path}`;
   }
   const clean = path.startsWith('/') ? path : `/${path}`;
-  if (locale === DEFAULT_LOCALE) return clean;
-  return `/${locale}${clean === '/' ? '' : clean}`;
+  // Drop a locale prefix already on the path so /zh/insights/slug → /insights/slug
+  // when switching back to English, and the reverse when switching to 中文.
+  const stripped = stripLocale(clean);
+  if (locale === DEFAULT_LOCALE) return stripped;
+  return `/${locale}${stripped === '/' ? '' : stripped}`;
 }
 
 /** All site paths in order (used to build the nav + sitemap).

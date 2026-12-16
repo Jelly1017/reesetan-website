@@ -4,17 +4,16 @@
 // Lists all articles in the `articles-en` collection, newest first.
 
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getLiveArticles, articleSlug, INSIGHTS_CACHE_CONTROL } from '../../lib/articles';
+import { formatPublishDate } from '../../lib/publish';
 
-const articles = (await getCollection('articles-en'))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+export const prerender = false;
+
+const articles = await getLiveArticles('en');
+Astro.response.headers.set('Cache-Control', INSIGHTS_CACHE_CONTROL);
 
 const featured = articles[0];
 const rest = articles.slice(1);
-
-const dateFormatter = new Intl.DateTimeFormat('en-MY', {
-  year: 'numeric', month: 'long', day: 'numeric',
-});
 ---
 
 <Base
@@ -38,9 +37,9 @@ const dateFormatter = new Intl.DateTimeFormat('en-MY', {
   {featured && (
     <section class="section">
       <div class="container-narrow">
-        <a href={`/insights/${featured.id.replace(/\.md$/, '')}`} class="article-card" style="padding: var(--space-6);">
+        <a href={`/insights/${articleSlug(featured.id)}`} class="article-card" style="padding: var(--space-6);">
           <div class="article-card__date">
-            {dateFormatter.format(featured.data.date)} · {Math.max(1, Math.round((featured.body?.length ?? 0) / 1500))} min read
+            {formatPublishDate(featured.data.pubDate, 'en')} · {Math.max(1, Math.round((featured.body?.length ?? 0) / 1500))} min read
           </div>
           <h2 class="article-card__title" style="font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);">
             {featured.data.title}
@@ -68,11 +67,11 @@ const dateFormatter = new Intl.DateTimeFormat('en-MY', {
         </h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-4);">
           {rest.map((article) => {
-            const slug = article.id.replace(/\.md$/, '');
+            const slug = articleSlug(article.id);
             return (
               <a href={`/insights/${slug}`} class="article-card">
                 <div class="article-card__date">
-                  {dateFormatter.format(article.data.date)}
+                  {formatPublishDate(article.data.pubDate, 'en')}
                 </div>
                 <h3 class="article-card__title">{article.data.title}</h3>
                 <p class="article-card__excerpt">{article.data.description}</p>

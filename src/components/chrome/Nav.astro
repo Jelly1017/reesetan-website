@@ -6,9 +6,11 @@ import { SITE_PATHS, localizedPath, type Locale } from '../../lib/i18n';
 export interface Props {
   locale: Locale;
   currentPath?: string;
+  /** When set, the EN / 中文 control uses this href instead of the mirrored path. */
+  localeSwitchHref?: string;
 }
 
-const { locale, currentPath = Astro.url.pathname } = Astro.props;
+const { locale, currentPath = Astro.url.pathname, localeSwitchHref } = Astro.props;
 
 const navItems = SITE_PATHS.filter(p => p.href !== '/').map(p => ({
   href: localizedPath(locale, p.href),
@@ -17,7 +19,7 @@ const navItems = SITE_PATHS.filter(p => p.href !== '/').map(p => ({
 
 const otherLocale: Locale = locale === 'zh' ? 'en' : 'zh';
 const currentHash = Astro.url.hash || '';
-const otherLocaleHref = localizedPath(otherLocale, currentPath) + currentHash;
+const otherLocaleHref = localeSwitchHref ?? (localizedPath(otherLocale, currentPath) + currentHash);
 const bookHref = localizedPath(locale, '/#booking');
 const waText = encodeURIComponent(
   locale === 'zh'
