@@ -3,6 +3,7 @@
 // All schema.org structured data lives here.
 
 import type { Locale } from './i18n';
+import { toKlIso } from './publish';
 
 const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://www.reesetan.com';
 const SITE_NAME = 'Reese Tan';
@@ -25,8 +26,10 @@ export function pageMeta(opts: {
   path: string;
   ogImage?: string;
   type?: 'website' | 'article';
+  /** When set, these replace the path-derived hreflang pair. Omit a language that is not public. */
+  alternates?: Partial<Record<'en' | 'zh-Hans', string>>;
 }) {
-  const { title, description, locale, path, ogImage, type = 'website' } = opts;
+  const { title, description, locale, path, ogImage, type = 'website', alternates } = opts;
   const url = `${SITE_URL}${path}`;
   const image = ogImage || getOgImage();
   const ogLocale = locale === 'zh' ? 'zh_CN' : 'en_MY';
@@ -60,11 +63,15 @@ export function pageMeta(opts: {
       image,
     },
     alternates: {
-      languages: {
-        // Home is "/" (en) and "/zh" (zh, no trailing slash) to match the sitemap.
-        en: `${SITE_URL}${path.replace(/^\/zh/, '') || '/'}`,
-        'zh-Hans': `${SITE_URL}/zh${path.replace(/^\/zh/, '').replace(/^\/$/, '')}`,
-      },
+      languages: alternates
+        ? Object.fromEntries(
+            Object.entries(alternates).filter((entry): entry is ['en' | 'zh-Hans', string] => Boolean(entry[1])),
+          )
+        : {
+            // Home is "/" (en) and "/zh" (zh, no trailing slash) to match the sitemap.
+            en: `${SITE_URL}${path.replace(/^\/zh/, '') || '/'}`,
+            'zh-Hans': `${SITE_URL}/zh${path.replace(/^\/zh/, '').replace(/^\/$/, '')}`,
+          },
     },
   };
 }
@@ -238,6 +245,60 @@ export function videoSchema() {
     uploadDate: '2026-01-15',
     duration: 'PT1M30S',
     inLanguage: 'en',
+  };
+}
+
+/** Article schema for an Insights post, including an optional YouTube video. */
+export function articleJsonLd(opts: {
+  title: string;
+  description: string;
+  url: string;
+  datePublished: Date;
+  dateModified: Date;
+  authorName: string;
+  authorRole: string;
+  authorUrl: string;
+  inLanguage: 'en' | 'zh-Hans';
+  keywords: string[];
+  youtubeId?: string;
+}) {
+  const portrait = `${SITE_URL}/images/reese-real-portrait.jpg`;
+  const image = opts.youtubeId ? `https://i.ytimg.com/vi/${opts.youtubeId}/hqdefault.jpg` : portrait;
+  const video = opts.youtubeId
+    ? {
+        '@type': 'VideoObject',
+        name: opts.title,
+        description: opts.description,
+        thumbnailUrl: image,
+        embedUrl: `https://www.youtube-nocookie.com/embed/${opts.youtubeId}`,
+        contentUrl: `https://www.youtube.com/watch?v=${opts.youtubeId}`,
+        uploadDate: toKlIso(opts.datePublished),
+      }
+    : undefined;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: opts.title,
+    description: opts.description,
+    datePublished: toKlIso(opts.datePublished),
+    dateModified: toKlIso(opts.dateModified),
+    author: {
+      '@type': 'Person',
+      name: opts.authorName,
+      jobTitle: opts.authorRole,
+      url: opts.authorUrl,
+    },
+    publisher: {
+      '@type': 'Person',
+      name: 'Reese Tan',
+      logo: { '@type': 'ImageObject', url: portrait },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': opts.url },
+    image,
+    keywords: opts.keywords.join(', '),
+    inLanguage: opts.inLanguage,
+    ...(video ? { video } : {}),
   };
 }
 

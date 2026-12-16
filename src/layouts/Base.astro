@@ -32,10 +32,39 @@ export interface Props {
   hideNav?: boolean;
   hideFooter?: boolean;
   hideWhatsApp?: boolean;
+  /** Override hreflang targets. Pass only languages that are actually public. */
+  alternates?: Partial<Record<'en' | 'zh-Hans', string>>;
+  /** Override the nav language switch. Used when an article's translation is not public yet. */
+  localeSwitchHref?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
-const { title, description, path, ogImage, type, jsonLd, sectionClass, hideNav, hideFooter, hideWhatsApp } = Astro.props;
-const meta = pageMeta({ title, description, locale: getLocaleFromPath(Astro.url.pathname), path, ogImage, type });
+const {
+  title,
+  description,
+  path,
+  ogImage,
+  type,
+  jsonLd,
+  sectionClass,
+  hideNav,
+  hideFooter,
+  hideWhatsApp,
+  alternates,
+  localeSwitchHref,
+  publishedTime,
+  modifiedTime,
+} = Astro.props;
+const meta = pageMeta({
+  title,
+  description,
+  locale: getLocaleFromPath(Astro.url.pathname),
+  path,
+  ogImage,
+  type,
+  alternates,
+});
 const locale: Locale = getLocaleFromPath(Astro.url.pathname);
 const siteUrl = getSiteUrl();
 // fullTitle now comes from pageMeta so it matches og:title and twitter:title
@@ -104,6 +133,8 @@ const clarityId = /^[a-z0-9]{6,20}$/.test(clarityCandidate) ? clarityCandidate :
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content={meta.openGraph.siteName} />
     <meta property="og:locale" content={meta.openGraph.locale} />
+    {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {type === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
     <!-- Twitter -->
     <meta name="twitter:card" content={meta.twitter.card} />
@@ -138,7 +169,7 @@ const clarityId = /^[a-z0-9]{6,20}$/.test(clarityCandidate) ? clarityCandidate :
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
 
-    {!hideNav && <Nav locale={locale} />}
+    {!hideNav && <Nav locale={locale} localeSwitchHref={localeSwitchHref} />}
 
     <main id="main-content" class={sectionClass}>
       <slot />

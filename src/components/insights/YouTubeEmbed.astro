@@ -1,0 +1,19 @@
+---
+// Responsive 16:9 embed. youtubeId is validated as 11 characters in the content schema.
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0`;
+---
+
+<div class="article-video">
+  <iframe
+    src={src}
+    title={title}
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+    loading="lazy"
+  ></iframe>
+</div>
