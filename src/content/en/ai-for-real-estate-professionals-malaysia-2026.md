@@ -105,7 +105,7 @@ If your agency is HRDCorp-registered, the training is typically 80–100% claima
 
 Real estate professionals who attend also earn **5 LPPEH CPD Hours** — usable for the next annual renewal cycle. The training is both the productivity upgrade and the CPD box ticked.
 
-For agencies sending 10+ agents, an in-house workshop at your office is the most efficient format. For individuals, the open-enrolment dates are listed on the [past training gallery](/#past-training).
+For agencies sending 10+ agents, an in-house workshop at your office is the most efficient format. For individuals, the next public session is Content to Closing: AI-Powered Real Estate Marketing on Tuesday, 12 January 2027, 10:00am – 4:30pm at Hartamas Training Centre, Petaling Jaya. Standard fee RM399 per pax; HRD Corp Claimable Course Fee RM559 per pax. Details: [AI training for real estate agents](/ai-training-real-estate-agents).
 
 ---
 

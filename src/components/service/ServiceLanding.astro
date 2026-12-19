@@ -18,6 +18,7 @@ import {
   courseSchema,
   landingCourseSchema,
   landingServiceSchema,
+  publicCourseEventSchema,
   getSiteUrl,
 } from '../../lib/seo';
 
@@ -32,14 +33,19 @@ const pageUrl = `${site}${path}`;
 
 const customLd = s.structuredData;
 const jsonLd = [
-  ...(customLd
+  ...(customLd?.publicEvent
     ? [
-        ...(customLd.course ? [landingCourseSchema({ ...customLd.course, url: pageUrl })] : []),
-        ...(customLd.service ? [landingServiceSchema({ ...customLd.service, url: pageUrl, audience: s.eyebrow })] : []),
+        ...(service === 'course' ? [courseSchema()] : []),
+        publicCourseEventSchema({ url: pageUrl, inLanguage: isZh ? ['zh'] : ['en', 'zh'] }),
       ]
-    : service === 'course'
-      ? [courseSchema()]
-      : [serviceSchema({ name: s.h1, description: s.description, url: pageUrl, audience: s.eyebrow })]),
+    : customLd
+      ? [
+          ...(customLd.course ? [landingCourseSchema({ ...customLd.course, url: pageUrl })] : []),
+          ...(customLd.service ? [landingServiceSchema({ ...customLd.service, url: pageUrl, audience: s.eyebrow })] : []),
+        ]
+      : service === 'course'
+        ? [courseSchema()]
+        : [serviceSchema({ name: s.h1, description: s.description, url: pageUrl, audience: s.eyebrow })]),
   faqSchema(s.faqs),
   breadcrumbSchema([
     { name: isZh ? '首页' : 'Home', url: homeUrl },
@@ -56,6 +62,12 @@ const closingHeading = s.closing?.heading ?? (isZh ? '想为团队安排培训?'
 const closingText = s.closing?.text ?? (isZh ? '30 分钟免费通话,了解您团队的需要。周一至周五 9:00–18:00 (MYT)。' : "A free 30-minute call to talk through your team's needs. Mon–Fri, 9:00–18:00 MYT.");
 const closingPrimary = s.closing?.primary ?? (isZh ? '预约免费咨询' : 'Book a free call');
 const closingSecondary = s.closing?.secondary ?? 'WhatsApp';
+const primaryHref = s.registerHref ?? localizedPath(locale, '/#booking');
+const primaryExternal = Boolean(s.registerHref);
+
+function relatedHref(href: string): string {
+  return href.startsWith('http') ? href : localizedPath(locale, href);
+}
 
 function asParts(value: string | InlinePart[]): ServiceItem {
   return value;
@@ -78,11 +90,33 @@ function asParts(value: string | InlinePart[]): ServiceItem {
         {s.badges.map((b) => <span class="badge badge--subtle">{b}</span>)}
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-        <a href={localizedPath(locale, '/#booking')} class="btn btn--primary btn--lg">{heroPrimary}</a>
+        <a
+          href={primaryHref}
+          class="btn btn--primary btn--lg"
+          target={primaryExternal ? '_blank' : undefined}
+          rel={primaryExternal ? 'noopener' : undefined}
+        >{heroPrimary}</a>
         <a href={waHref} class="btn btn--secondary btn--lg" target="_blank" rel="noopener">{heroSecondary}</a>
       </div>
     </div>
   </section>
+
+  {s.poster && (
+    <section class="section section--tight">
+      <div class="container-narrow" style="max-width: 860px;">
+        <figure class="svc-poster">
+          <img
+            src={s.poster.src}
+            alt={s.poster.alt}
+            width="800"
+            height="800"
+            loading="eager"
+          />
+          <figcaption>{s.poster.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+  )}
 
   <!-- Quick facts -->
   <section class="section section--alt section--tight">
@@ -161,7 +195,7 @@ function asParts(value: string | InlinePart[]): ServiceItem {
                   {f.parts ? (
                     <InlineText parts={f.parts} locale={locale} />
                   ) : linkAt >= 0 && f.link ? (
-                    <>{f.a.slice(0, linkAt)}<a href={localizedPath(locale, f.link.href)} style="color: var(--primary); font-weight: 500;">{f.link.label}</a>{f.a.slice(linkAt + f.link.label.length)}</>
+                    <>{f.a.slice(0, linkAt)}<a href={relatedHref(f.link.href)} style="color: var(--primary); font-weight: 500;" target={f.link.href.startsWith('http') ? '_blank' : undefined} rel={f.link.href.startsWith('http') ? 'noopener' : undefined}>{f.link.label}</a>{f.a.slice(linkAt + f.link.label.length)}</>
                   ) : f.a}
                 </p>
               </details>
@@ -174,7 +208,7 @@ function asParts(value: string | InlinePart[]): ServiceItem {
       <div>
         <h2 style="margin: 0 0 16px; font-size: clamp(1.25rem, 1vw + 1rem, 1.5rem);">{relatedHeading}</h2>
         <ul class="svc-list">
-          {s.related.map((r) => <li><a href={localizedPath(locale, r.href)} style="color: var(--primary); font-weight: 500;">{r.label}</a></li>)}
+          {s.related.map((r) => <li><a href={relatedHref(r.href)} style="color: var(--primary); font-weight: 500;" target={r.href.startsWith('http') ? '_blank' : undefined} rel={r.href.startsWith('http') ? 'noopener' : undefined}>{r.label}</a></li>)}
         </ul>
       </div>
     </div>
@@ -188,7 +222,12 @@ function asParts(value: string | InlinePart[]): ServiceItem {
         {closingText}
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
-        <a href={localizedPath(locale, '/#booking')} class="btn btn--primary">{closingPrimary}</a>
+        <a
+          href={primaryHref}
+          class="btn btn--primary"
+          target={primaryExternal ? '_blank' : undefined}
+          rel={primaryExternal ? 'noopener' : undefined}
+        >{closingPrimary}</a>
         <a href={waHref} class="btn btn--secondary" target="_blank" rel="noopener">{closingSecondary}</a>
       </div>
     </div>
@@ -196,6 +235,24 @@ function asParts(value: string | InlinePart[]): ServiceItem {
 </Base>
 
 <style>
+  .svc-poster { margin: 0; }
+  .svc-poster img {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--muted);
+  }
+  .svc-poster figcaption {
+    margin: 12px auto 0;
+    max-width: 560px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted-foreground);
+  }
   .svc-facts { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0; }
   @media (min-width: 640px) { .svc-facts { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1024px) { .svc-facts { grid-template-columns: 1fr 1fr 1fr; } }
