@@ -11,7 +11,12 @@ export const prerender = false;
 
 const SITE = 'https://www.reesetan.com';
 const SERVICES_UPDATED = '2026-11-29';
+const NEW_LANDING_UPDATED = '2026-12-19';
 const LEGAL_UPDATED = '2026-12-01';
+const NEW_LANDING_PATHS = new Set([
+  '/ai-video-editing-workshop-malaysia',
+  '/hrdc-claimable-ai-training-malaysia',
+]);
 
 const day = (d: Date) => publishDay(d);
 
@@ -40,8 +45,9 @@ export const GET: APIRoute = async () => {
 
   // Service landing pages (EN + ZH).
   for (const p of SERVICE_PATHS) {
-    entries.push({ loc: `${SITE}${p}`, lastmod: SERVICES_UPDATED, en: `${SITE}${p}`, zh: `${SITE}/zh${p}` });
-    entries.push({ loc: `${SITE}/zh${p}`, lastmod: SERVICES_UPDATED, en: `${SITE}${p}`, zh: `${SITE}/zh${p}` });
+    const lastmod = NEW_LANDING_PATHS.has(p) ? NEW_LANDING_UPDATED : SERVICES_UPDATED;
+    entries.push({ loc: `${SITE}${p}`, lastmod, en: `${SITE}${p}`, zh: `${SITE}/zh${p}` });
+    entries.push({ loc: `${SITE}/zh${p}`, lastmod, en: `${SITE}${p}`, zh: `${SITE}/zh${p}` });
   }
 
   for (const a of en) {

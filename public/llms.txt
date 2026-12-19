@@ -9,12 +9,20 @@
 
 ## Services
 - [Corporate AI Training](/corporate-ai-training) — In-house AI workshops for SME and corporate teams of 10+. HRD Corp Claimable. EN / 中文.
+- [HRD Corp Claimable AI Training Malaysia](/hrdc-claimable-ai-training-malaysia) — HRD Corp claimable corporate AI training in English or Mandarin, in-house from 10 pax. EN / 中文: /zh/hrdc-claimable-ai-training-malaysia
+- [AI Video Editing Workshop Malaysia](/ai-video-editing-workshop-malaysia) — 1-day hands-on AI video editing workshop and done-for-you AI video package. EN / 中文: /zh/ai-video-editing-workshop-malaysia
 - [AI Training for Real Estate Agents](/ai-training-real-estate-agents) — 5-hour AI course for property agents, managers and valuers. LPPEH 5 CPD Hours, HRD Corp Claimable.
-- [Hourly Consultation](/#services) — Focused deep-dive on AI workflow, productivity, or marketing strategy.
+- [Hourly Consultation](/consultation) — Focused deep-dive on AI workflow, productivity, or marketing strategy.
 - [Digital Marketing Strategy Review](/#services) — Audit + actionable roadmap for current campaigns.
 
 ## Training Programme
 - [Mastering AI: Smart Prompts, Sharp Writing, Solid Research](/training) — 5-hour hands-on workshop. 6 modules covering Gemini, NotebookLM, Canva AI, AI Agents, and Gamma. 5 deliverables: prompt templates, personal AI assistant, Canva template, Gamma deck, 5-task action plan.
+
+## Key Insights
+- [Camera-shy? Director Skills and AI for property agent short videos](/insights/ai-video-for-camera-shy-property-agents-malaysia)
+- [HRDC Claimable AI Course: 7 Checks Before You Book](/insights/hrdc-claimable-ai-course-checklist)
+- [AI training for SMEs in Malaysia: the practical guide](/insights/ai-training-malaysia-smes-guide)
+- Chinese versions of these articles live under /zh/insights/...
 
 ## Audience
 - SME owners & business founders
