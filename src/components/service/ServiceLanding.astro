@@ -2,14 +2,24 @@
 // src/components/service/ServiceLanding.astro
 // Shared layout for the service landing pages
 // (/corporate-ai-training, /ai-training-real-estate-agents, /training,
-// /consultation and /zh mirrors).
-// Content lives in src/lib/services.ts. Booking links to the homepage calendar
-// instead of embedding Cal.com, which keeps these pages light and fast.
+// /consultation, /ai-video-editing-workshop-malaysia,
+// /hrdc-claimable-ai-training-malaysia and /zh mirrors).
+// Content lives in src/lib/services.ts and src/lib/landing-copy.ts.
+// Booking links to the homepage calendar instead of embedding Cal.com,
+// which keeps these pages light and fast.
 import Base from '../../layouts/Base.astro';
 import InlineText from './InlineText.astro';
-import { getService, WHATSAPP_URL, type ServiceKey } from '../../lib/services';
+import { getService, WHATSAPP_URL, type ServiceKey, type InlinePart, type ServiceItem } from '../../lib/services';
 import { localizedPath, type Locale } from '../../lib/i18n';
-import { faqSchema, breadcrumbSchema, serviceSchema, courseSchema, getSiteUrl } from '../../lib/seo';
+import {
+  faqSchema,
+  breadcrumbSchema,
+  serviceSchema,
+  courseSchema,
+  landingCourseSchema,
+  landingServiceSchema,
+  getSiteUrl,
+} from '../../lib/seo';
 
 export interface Props { locale: Locale; service: ServiceKey }
 const { locale, service } = Astro.props;
@@ -18,13 +28,22 @@ const s = getService(locale, service);
 const site = getSiteUrl();
 const path = localizedPath(locale, s.path);
 const homeUrl = `${site}${localizedPath(locale, '/')}`;
+const pageUrl = `${site}${path}`;
 
+const customLd = s.structuredData;
 const jsonLd = [
-  service === 'course' ? courseSchema() : serviceSchema({ name: s.h1, description: s.description, url: `${site}${path}`, audience: s.eyebrow }),
+  ...(customLd
+    ? [
+        ...(customLd.course ? [landingCourseSchema({ ...customLd.course, url: pageUrl })] : []),
+        ...(customLd.service ? [landingServiceSchema({ ...customLd.service, url: pageUrl, audience: s.eyebrow })] : []),
+      ]
+    : service === 'course'
+      ? [courseSchema()]
+      : [serviceSchema({ name: s.h1, description: s.description, url: pageUrl, audience: s.eyebrow })]),
   faqSchema(s.faqs),
   breadcrumbSchema([
     { name: isZh ? '首页' : 'Home', url: homeUrl },
-    { name: s.breadcrumb, url: `${site}${path}` },
+    { name: s.breadcrumb, url: pageUrl },
   ]),
 ];
 
@@ -37,6 +56,10 @@ const closingHeading = s.closing?.heading ?? (isZh ? '想为团队安排培训?'
 const closingText = s.closing?.text ?? (isZh ? '30 分钟免费通话,了解您团队的需要。周一至周五 9:00–18:00 (MYT)。' : "A free 30-minute call to talk through your team's needs. Mon–Fri, 9:00–18:00 MYT.");
 const closingPrimary = s.closing?.primary ?? (isZh ? '预约免费咨询' : 'Book a free call');
 const closingSecondary = s.closing?.secondary ?? 'WhatsApp';
+
+function asParts(value: string | InlinePart[]): ServiceItem {
+  return value;
+}
 ---
 
 <Base title={s.title} description={s.description} path={path} jsonLd={jsonLd}>
@@ -48,7 +71,9 @@ const closingSecondary = s.closing?.secondary ?? 'WhatsApp';
       </nav>
       <span class="badge badge--outlined" style="margin-bottom: 12px;">{s.eyebrow}</span>
       <h1 style="margin: 0 0 20px; font-size: clamp(2rem, 3.5vw + 1rem, 3.25rem);">{s.h1}</h1>
-      <p style="font-size: 1.125rem; color: var(--muted-foreground); max-width: 65ch; margin: 0 0 24px;">{s.lead}</p>
+      <p style="font-size: 1.125rem; color: var(--muted-foreground); max-width: 65ch; margin: 0 0 24px;">
+        {typeof s.lead === 'string' ? s.lead : <InlineText parts={s.lead} locale={locale} />}
+      </p>
       <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px;">
         {s.badges.map((b) => <span class="badge badge--subtle">{b}</span>)}
       </div>
@@ -67,7 +92,9 @@ const closingSecondary = s.closing?.secondary ?? 'WhatsApp';
         {s.facts.map((f) => (
           <div class="card" style="padding: 16px;">
             <dt style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-foreground); margin-bottom: 4px;">{f.label}</dt>
-            <dd style="margin: 0; font-weight: 600;">{f.value}</dd>
+            <dd style="margin: 0; font-weight: 600;">
+              {typeof f.value === 'string' ? f.value : <InlineText parts={f.value} locale={locale} />}
+            </dd>
           </div>
         ))}
       </dl>
@@ -80,7 +107,11 @@ const closingSecondary = s.closing?.secondary ?? 'WhatsApp';
       {s.blocks.map((b) => (
         <div style="margin-bottom: 48px;">
           <h2 style="margin: 0 0 16px; font-size: clamp(1.5rem, 1.5vw + 1rem, 2rem);">{b.heading}</h2>
-          {b.intro && <p style="color: var(--muted-foreground); margin: 0 0 16px; max-width: 65ch;">{b.intro}</p>}
+          {b.intro && (
+            <p style="color: var(--muted-foreground); margin: 0 0 16px; max-width: 65ch;">
+              {typeof b.intro === 'string' ? b.intro : <InlineText parts={b.intro} locale={locale} />}
+            </p>
+          )}
           {b.items && (b.ordered ? (
             <ol class="svc-list">{b.items.map((item) => <li><InlineText parts={item} locale={locale} /></li>)}</ol>
           ) : (
@@ -90,6 +121,23 @@ const closingSecondary = s.closing?.secondary ?? 'WhatsApp';
             <div style="display: grid; gap: 12px; margin-top: 16px;">
               {b.tail.map((part) => part.kind === 'p' ? (
                 <p style="margin: 0; max-width: 65ch;"><InlineText parts={part.parts} locale={locale} /></p>
+              ) : part.kind === 'h3' ? (
+                <h3 style="margin: 8px 0 0; font-size: 1.25rem;">{part.text}</h3>
+              ) : part.kind === 'note' ? (
+                <p style="margin: 0; max-width: 65ch; font-style: italic; color: var(--muted-foreground);"><InlineText parts={part.parts} locale={locale} /></p>
+              ) : part.kind === 'table' ? (
+                <div class="svc-table-wrap">
+                  <table class="svc-table">
+                    <thead>
+                      <tr>{part.headers.map((h) => <th>{h}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {part.rows.map((row) => (
+                        <tr>{row.map((cell) => <td><InlineText parts={asParts(cell)} locale={locale} /></td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               ) : part.ordered ? (
                 <ol class="svc-list">{part.items.map((item) => <li><InlineText parts={item} locale={locale} /></li>)}</ol>
               ) : (
@@ -109,7 +157,13 @@ const closingSecondary = s.closing?.secondary ?? 'WhatsApp';
             return (
               <details style="border-bottom: 1px solid var(--border); padding: 16px 0;">
                 <summary style="cursor: pointer; font-weight: 600;">{f.q}</summary>
-                <p style="margin: 12px 0 0; color: var(--muted-foreground);">{linkAt >= 0 && f.link ? <>{f.a.slice(0, linkAt)}<a href={localizedPath(locale, f.link.href)} style="color: var(--primary); font-weight: 500;">{f.link.label}</a>{f.a.slice(linkAt + f.link.label.length)}</> : f.a}</p>
+                <p style="margin: 12px 0 0; color: var(--muted-foreground);">
+                  {f.parts ? (
+                    <InlineText parts={f.parts} locale={locale} />
+                  ) : linkAt >= 0 && f.link ? (
+                    <>{f.a.slice(0, linkAt)}<a href={localizedPath(locale, f.link.href)} style="color: var(--primary); font-weight: 500;">{f.link.label}</a>{f.a.slice(linkAt + f.link.label.length)}</>
+                  ) : f.a}
+                </p>
               </details>
             );
           })}
@@ -147,4 +201,28 @@ const closingSecondary = s.closing?.secondary ?? 'WhatsApp';
   @media (min-width: 1024px) { .svc-facts { grid-template-columns: 1fr 1fr 1fr; } }
   .svc-list { margin: 0; padding-left: 1.25rem; display: grid; gap: 10px; line-height: 1.6; }
   .svc-copy strong { font-weight: 600; }
+  .svc-table-wrap { overflow-x: auto; }
+  .svc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    border: 1px solid var(--border);
+  }
+  .svc-table th {
+    font-weight: 600;
+    text-align: left;
+    padding: 0.75em 1em;
+    border-bottom: 1px solid var(--border);
+    background: var(--primary-wash);
+    font-size: 0.8125rem;
+  }
+  .svc-table td {
+    padding: 0.75em 1em;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .svc-table tbody tr:last-child td { border-bottom: none; }
+  .svc-table td:first-child { font-weight: 500; }
 </style>

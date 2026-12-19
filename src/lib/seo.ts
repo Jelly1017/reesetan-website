@@ -330,6 +330,52 @@ export function contentWorkflowVideoSchema() {
   };
 }
 
+/** Course schema for a landing page. No price, rating or review markup. */
+export function landingCourseSchema(opts: {
+  name: string;
+  description: string;
+  url: string;
+  inLanguage?: string[];
+  timeRequired?: string;
+  teaches?: string[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    '@id': `${opts.url}#course`,
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    image: getOgImage(),
+    provider: { '@id': `${SITE_URL}#reesetan` },
+    inLanguage: opts.inLanguage ?? ['en', 'zh'],
+    ...(opts.timeRequired ? { timeRequired: opts.timeRequired } : {}),
+    ...(opts.teaches ? { teaches: opts.teaches } : {}),
+  };
+}
+
+/** Service schema for a landing page. No price, rating or review markup. */
+export function landingServiceSchema(opts: {
+  name: string;
+  description: string;
+  url: string;
+  audience: string;
+  serviceType?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${opts.url}#service`,
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    serviceType: opts.serviceType ?? 'AI service',
+    audience: { '@type': 'Audience', audienceType: opts.audience },
+    areaServed: { '@type': 'Country', name: 'Malaysia' },
+    provider: { '@id': `${SITE_URL}#training-business` },
+  };
+}
+
 /** Service schema — for the corporate and property training landing pages. */
 export function serviceSchema(opts: { name: string; description: string; url: string; audience: string }) {
   return {

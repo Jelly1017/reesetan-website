@@ -6,8 +6,9 @@
 // The consultation entries are the approved page copy. Do not reword them.
 
 import type { Locale } from './i18n';
+import { extraEn, extraZh, type ExtraServiceKey } from './landing-copy';
 
-export type ServiceKey = 'corporate' | 'property' | 'course' | 'consultation';
+export type ServiceKey = 'corporate' | 'property' | 'course' | 'consultation' | 'video' | 'hrdc';
 
 /** A run of visible text: plain, bold, or a link. Concatenated runs are the sentence. */
 export type InlinePart =
@@ -19,17 +20,27 @@ export type ServiceItem = string | InlinePart[];
 
 export interface ServiceTailParagraph { kind: 'p'; parts: InlinePart[] }
 export interface ServiceTailList { kind: 'list'; items: ServiceItem[]; ordered?: boolean }
-export type ServiceTail = ServiceTailParagraph | ServiceTailList;
+export interface ServiceTailHeading { kind: 'h3'; text: string }
+export interface ServiceTailTable { kind: 'table'; headers: string[]; rows: ServiceItem[][] }
+export interface ServiceTailNote { kind: 'note'; parts: InlinePart[] }
+export type ServiceTail =
+  | ServiceTailParagraph
+  | ServiceTailList
+  | ServiceTailHeading
+  | ServiceTailTable
+  | ServiceTailNote;
 
 export interface ServiceFaq {
   q: string;
   a: string;
   /** Renders `label` inside `a` as a link. `a` stays the plain text used in FAQPage JSON-LD. */
   link?: { label: string; href: string };
+  /** Rich answer with bold/links. When set, this is rendered instead of `a` / `link`. */
+  parts?: InlinePart[];
 }
 export interface ServiceBlock {
   heading: string;
-  intro?: string;
+  intro?: string | InlinePart[];
   items?: ServiceItem[];
   ordered?: boolean;
   tail?: ServiceTail[];
@@ -52,9 +63,9 @@ export interface ServiceCopy {
   description: string;       // meta description, ~150 chars
   eyebrow: string;
   h1: string;
-  lead: string;              // 2–3 sentences: the quotable direct answer
+  lead: string | InlinePart[]; // 2–3 sentences: the quotable direct answer
   badges: string[];
-  facts: Array<{ label: string; value: string }>;
+  facts: Array<{ label: string; value: string | InlinePart[] }>;
   blocks: ServiceBlock[];
   faqs: ServiceFaq[];
   related: ServiceLink[];    // internal links to articles and sister pages
@@ -67,6 +78,23 @@ export interface ServiceCopy {
   relatedHeading?: string;
   /** Bare wa.me link, with no prefilled message. */
   plainWhatsApp?: boolean;
+  /**
+   * Custom JSON-LD for this landing page. When set, replaces the default
+   * Service / Mastering AI Course schema. Never include price, rating or review.
+   */
+  structuredData?: {
+    course?: {
+      name: string;
+      description: string;
+      timeRequired?: string;
+      teaches?: string[];
+    };
+    service?: {
+      name: string;
+      description: string;
+      serviceType?: string;
+    };
+  };
 }
 
 const WA = 'https://wa.me/60163356790';
@@ -151,6 +179,8 @@ const en: Record<ServiceKey, ServiceCopy> = {
       { q: 'Does my team need paid AI tools?', a: 'No. The training uses free tools only, such as Gemini, NotebookLM, Canva AI and Gamma. Participants just bring a laptop or phone.' },
     ],
     related: [
+      { label: 'HRD Corp Claimable AI Training Malaysia', href: '/hrdc-claimable-ai-training-malaysia' },
+      { label: 'AI Video Editing Workshop Malaysia', href: '/ai-video-editing-workshop-malaysia' },
       { label: 'How to claim HRDCorp for AI training', href: '/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026' },
       { label: 'AI training for SMEs in Malaysia: the practical guide', href: '/insights/ai-training-malaysia-smes-guide' },
       { label: 'Why teams stop using AI, and how to stop it', href: '/insights/why-teams-stop-using-ai-malaysia' },
@@ -481,6 +511,8 @@ const zh: Record<ServiceKey, ServiceCopy> = {
       { q: '团队需要付费 AI 工具吗?', a: '不需要。课程只用免费工具,如 Gemini、NotebookLM、Canva AI 和 Gamma。带笔记本电脑或手机即可。' },
     ],
     related: [
+      { label: '马来西亚 HRDC 可报销 AI 培训', href: '/hrdc-claimable-ai-training-malaysia' },
+      { label: '马来西亚 AI 视频剪辑工作坊', href: '/ai-video-editing-workshop-malaysia' },
       { label: '如何为 AI 培训申请 HRDCorp 报销', href: '/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026' },
       { label: '马来西亚中小企业 AI 培训实战指南', href: '/insights/ai-training-malaysia-smes-guide' },
       { label: '为什么团队用了 AI 又放弃', href: '/insights/why-teams-stop-using-ai-malaysia' },
@@ -735,9 +767,17 @@ const zh: Record<ServiceKey, ServiceCopy> = {
 //   - Next public session date and venue.
 //   - Google review count and a link to the Google Business Profile.
 
-export function getService(locale: Locale, key: ServiceKey): ServiceCopy {
-  return (locale === 'zh' ? zh : en)[key];
+function isExtraService(key: ServiceKey): key is ExtraServiceKey {
+  return key === 'video' || key === 'hrdc';
 }
 
-export const SERVICE_PATHS = Object.values(en).map((s) => s.path);
+export function getService(locale: Locale, key: ServiceKey): ServiceCopy {
+  if (isExtraService(key)) return (locale === 'zh' ? extraZh : extraEn)[key];
+  return (locale === 'zh' ? zh : en)[key as Exclude<ServiceKey, ExtraServiceKey>];
+}
+
+export const SERVICE_PATHS = [
+  ...Object.values(en).map((s) => s.path),
+  ...Object.values(extraEn).map((s) => s.path),
+];
 export const WHATSAPP_URL = WA;
