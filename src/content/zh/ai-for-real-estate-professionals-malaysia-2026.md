@@ -105,7 +105,7 @@ canonical: https://www.reesetan.com/zh/insights/ai-for-real-estate-professionals
 
 参加培训的房地产从业者还可获得 **5 LPPEH CPD 学时**——可用于下个年度续期。培训既是生产力升级,也是 CPD 任务一次完成。
 
-10 人以上的中介公司可以选择内训(到您办公室)最高效。个人参加公开班,日期列在[过往培训页面](/zh/#past-training)。
+10 人以上的中介公司可以选择内训(到您办公室)最高效。个人可参加下一期公开课 Content to Closing: AI-Powered Real Estate Marketing:2027年1月12日（星期二）,上午 10:00 – 下午 4:30,地点在八打灵再也 Hartamas 培训中心。标准价每人 RM399;HRD Corp 可报销课程费每人 RM559。详情见[房地产经纪 AI 培训](/zh/ai-training-real-estate-agents)。
 
 ---
 

@@ -7,6 +7,7 @@
 
 import type { Locale } from './i18n';
 import { extraEn, extraZh, type ExtraServiceKey } from './landing-copy';
+import { PUBLIC_COURSE } from './public-course';
 
 export type ServiceKey = 'corporate' | 'property' | 'course' | 'consultation' | 'video' | 'hrdc';
 
@@ -94,7 +95,13 @@ export interface ServiceCopy {
       description: string;
       serviceType?: string;
     };
+    /** Emit Event + Course JSON-LD for the 12 January 2027 public session. */
+    publicEvent?: boolean;
   };
+  /** Official flyer shown on the landing page. */
+  poster?: { src: string; alt: string; caption: string };
+  /** External registration URL. When set, the hero primary button uses this link. */
+  registerHref?: string;
 }
 
 const WA = 'https://wa.me/60163356790';
@@ -192,25 +199,72 @@ const en: Record<ServiceKey, ServiceCopy> = {
 
   property: {
     path: '/ai-training-real-estate-agents',
-    title: 'AI Course for Real Estate Agents, LPPEH CPD | Reese Tan',
-    description: 'Hands-on AI course for Malaysian property agents, negotiators and valuers. LPPEH approved for 5 CPD hours and HRD Corp claimable. Free tools only.',
+    title: 'Content to Closing: AI-Powered Real Estate Marketing | Reese Tan',
+    description: 'Public Hartamas Academy course on 12 January 2027. 5 CPD Hours approved by LPPEH, HRD Corp claimable. RM399 / RM559 per pax.',
     eyebrow: 'For Property Professionals',
-    h1: 'AI Training for Real Estate Agents in Malaysia (LPPEH 5 CPD Hours)',
-    lead: 'A 5-hour, hands-on AI course for property agents, negotiators, property managers and valuers. It is LPPEH approved for 5 CPD hours and HRD Corp claimable, so you renew your CPD and your agency can claim the fee. You leave with AI workflows for listings, leads and content.',
-    badges: ['LPPEH 5 CPD Hours', 'HRD Corp Claimable', '5 hours', 'EN / 中文'],
+    h1: 'Content to Closing: AI-Powered Real Estate Marketing',
+    lead: 'The next public session is Tuesday, 12 January 2027, 10:00am – 4:30pm, at Hartamas Training Centre, Petaling Jaya. Organised by Hartamas Academy and taught by Ms. Reese Tan, Digital Marketing Strategist. It is approved for 5 CPD Hours by LPPEH and is HRD Corp claimable. Standard fee RM399 per pax; HRD Corp Claimable Course Fee RM559 per pax.',
+    badges: ['5 CPD Hours', 'Approved by LPPEH', 'HRD Corp Claimable', '12 January 2027', 'Hartamas Academy'],
     facts: [
-      { label: 'CPD', value: 'LPPEH approved, 5 CPD hours' },
-      { label: 'Funding', value: 'HRD Corp claimable for your agency' },
-      { label: 'Length', value: '5 hours, hands-on' },
+      { label: 'Course', value: PUBLIC_COURSE.title },
+      { label: 'Date', value: PUBLIC_COURSE.dateEn },
+      { label: 'Time', value: PUBLIC_COURSE.timeEn },
+      { label: 'Venue', value: PUBLIC_COURSE.venue },
+      { label: 'CPD', value: PUBLIC_COURSE.cpdEn },
+      { label: 'Funding', value: 'HRD Corp Claimable' },
+      { label: 'Organiser', value: PUBLIC_COURSE.organiser },
+      { label: 'Trainer', value: PUBLIC_COURSE.trainerEn },
+      { label: 'Audience', value: PUBLIC_COURSE.audience },
+      { label: 'Price', value: PUBLIC_COURSE.priceEn },
       { label: 'Language', value: 'English or Mandarin' },
-      { label: 'Public seat', value: 'RM 338 per person' },
-      { label: 'Venue', value: 'Hartamas Training Centre, Menara Prima, Petaling Jaya, or in-house at your agency' },
-      { label: 'Tools', value: 'Free tools only: Gemini, NotebookLM, Canva AI, Gamma, CapCut' },
+      {
+        label: 'Register',
+        value: [{ href: PUBLIC_COURSE.registerUrl, label: 'Hartamas Academy registration' }],
+      },
     ],
+    poster: {
+      src: PUBLIC_COURSE.posterSrc,
+      alt: 'Official Hartamas Academy poster for Content to Closing: AI-Powered Real Estate Marketing on 12 January 2027',
+      caption: 'Official flyer: Content to Closing, 12 January 2027, Hartamas Academy.',
+    },
+    registerHref: PUBLIC_COURSE.registerUrl,
+    heroCta: { primary: 'Register for 12 January 2027', secondary: 'WhatsApp me' },
+    closing: {
+      heading: 'Ready to join the 12 January 2027 session?',
+      text: 'Register with Hartamas Academy for Content to Closing: AI-Powered Real Estate Marketing. Tuesday, 12 January 2027, 10:00am – 4:30pm.',
+      primary: 'Register on Hartamas Academy',
+      secondary: 'WhatsApp',
+    },
+    structuredData: { publicEvent: true },
     blocks: [
+      {
+        heading: 'Next public session',
+        intro: 'Hartamas Academy public course. Register on the Hartamas Academy page.',
+        items: [
+          `Title: ${PUBLIC_COURSE.title}`,
+          `Date: ${PUBLIC_COURSE.dateEn}`,
+          `Time: ${PUBLIC_COURSE.timeEn}`,
+          `Venue: ${PUBLIC_COURSE.venue}`,
+          `Accreditation: ${PUBLIC_COURSE.cpdEn}. HRD Corp Claimable.`,
+          `Organiser: ${PUBLIC_COURSE.organiser}`,
+          `Trainer: ${PUBLIC_COURSE.trainerEn}`,
+          `Target audience: ${PUBLIC_COURSE.audience}`,
+          `Price: ${PUBLIC_COURSE.priceEn}`,
+        ],
+        tail: [
+          {
+            kind: 'p',
+            parts: [
+              { href: PUBLIC_COURSE.registerUrl, label: 'Register for the 12 January 2027 session' },
+              '.',
+            ],
+          },
+        ],
+      },
       {
         heading: 'Who is this course for?',
         items: [
+          'Target audience: EA / PEA / PM / V / REN / Public.',
           'Real estate agents and negotiators who want more listings and faster replies.',
           'Agency principals who want their team on the same AI workflow.',
           'Property managers and valuers who spend hours on reports and emails.',
@@ -242,14 +296,18 @@ const en: Record<ServiceKey, ServiceCopy> = {
       },
     ],
     faqs: [
-      { q: 'Is this AI course approved for LPPEH CPD hours?', a: 'Yes. The course is LPPEH approved for 5 CPD hours, recorded on your renewal.' },
-      { q: 'How much does the course cost?', a: 'A seat at a public session costs RM 338 per person. In-house sessions for your agency are quoted separately.' },
+      { q: 'Is this AI course approved for LPPEH CPD hours?', a: 'Yes. The 12 January 2027 session is approved for 5 CPD Hours by LPPEH.' },
+      { q: 'When and where is the next public session?', a: 'Tuesday, 12 January 2027, 10:00am – 4:30pm, at Hartamas Training Centre, Level 13, Block A, Menara Prima, Jalan PJU 1/37, Dataran Prima, 47301 Petaling Jaya, Selangor D.E.' },
+      { q: 'How much does the course cost?', a: 'RM399 per pax (Standard) / RM559 per pax (HRD Corp Claimable Course Fee). In-house sessions for your agency are quoted separately.' },
+      { q: 'Who can attend?', a: 'Target audience: EA / PEA / PM / V / REN / Public.' },
+      { q: 'How do I register?', a: 'Register on the Hartamas Academy page for Content to Closing: AI-Powered Real Estate Marketing.', link: { label: 'Hartamas Academy page', href: PUBLIC_COURSE.registerUrl } },
       { q: 'Can my agency claim the fee from HRD Corp?', a: 'Yes. The course is HRD Corp claimable, so an agency registered with HRD Corp can claim the fee while you earn your CPD hours.' },
       { q: 'Do I need to be good with technology?', a: 'No. The course is designed for people with no tech background. Bring a laptop or phone; every tool is free.' },
       { q: 'Can you run it in-house for my agency?', a: 'Yes. In-house sessions need a minimum of 10 participants and can run as a half day or full day, in English or Mandarin.' },
       { q: 'Which AI tools will I learn?', a: 'Free tools such as Gemini, NotebookLM, Canva AI, Gamma, CapCut and ChatGPT, applied to listings, leads and content.' },
     ],
     related: [
+      { label: 'Register on Hartamas Academy', href: PUBLIC_COURSE.registerUrl },
       { label: 'AI for real estate professionals in Malaysia: 2026 guide', href: '/insights/ai-for-real-estate-professionals-malaysia-2026' },
       { label: '7 free AI tools every Malaysian real estate agent needs', href: '/insights/7-free-ai-tools-malaysian-real-estate-agents-2026' },
       { label: 'How to write AI property descriptions that rank on PropertyGuru and iProperty', href: '/insights/ai-property-descriptions-propertyguru-iproperty-2026' },
@@ -263,18 +321,33 @@ const en: Record<ServiceKey, ServiceCopy> = {
   course: {
     path: '/training',
     title: 'Mastering AI Course, 5 Hours, HRDC Claimable | Reese Tan',
+    structuredData: { publicEvent: true },
     description: 'Mastering AI: Smart Prompts, Sharp Writing, Solid Research. A 5-hour hands-on AI course with 6 modules and 5 deliverables. HRD Corp claimable, LPPEH 5 CPD hours.',
     eyebrow: 'Flagship Programme',
     h1: 'Mastering AI: Smart Prompts, Sharp Writing, Solid Research',
     lead: 'Mastering AI is a 5-hour, hands-on AI course for working professionals. In one session you build real AI workflows with free tools, and leave with 5 finished deliverables. It is HRD Corp claimable and LPPEH approved for 5 CPD hours.',
     badges: ['5 hours', 'HRD Corp Claimable', 'LPPEH 5 CPD Hours', 'EN / 中文', 'Laptop or phone'],
+    poster: {
+      src: PUBLIC_COURSE.posterSrc,
+      alt: 'Official Hartamas Academy poster for Content to Closing: AI-Powered Real Estate Marketing on 12 January 2027',
+      caption: 'Official flyer for the next public session: Content to Closing, 12 January 2027.',
+    },
+    registerHref: PUBLIC_COURSE.registerUrl,
+    heroCta: { primary: 'Register for 12 January 2027', secondary: 'WhatsApp me' },
+    closing: {
+      heading: 'Join the next public session',
+      text: 'Content to Closing: AI-Powered Real Estate Marketing. Tuesday, 12 January 2027, 10:00am – 4:30pm at Hartamas Training Centre, Petaling Jaya.',
+      primary: 'Register on Hartamas Academy',
+      secondary: 'WhatsApp',
+    },
     facts: [
       { label: 'Length', value: '5 hours (half day), or a full day' },
       { label: 'Modules', value: '6 hands-on modules' },
       { label: 'Deliverables', value: '5, built in the room' },
       { label: 'Language', value: 'English or Mandarin' },
       { label: 'Venue', value: 'Hartamas Training Centre, Menara Prima, Petaling Jaya, or in-house' },
-      { label: 'Public seat', value: 'RM 338 per person' },
+      { label: 'Public seat', value: PUBLIC_COURSE.priceEn },
+      { label: 'Next public session', value: `${PUBLIC_COURSE.dateEn}, ${PUBLIC_COURSE.timeEn}` },
       { label: 'Certificate', value: 'Completion certificate for every participant' },
     ],
     blocks: [
@@ -310,7 +383,7 @@ const en: Record<ServiceKey, ServiceCopy> = {
         items: [
           'In-house for your company: minimum 10 participants, HRD Corp claimable.',
           'For property agencies: the same course with 5 LPPEH CPD hours.',
-          'Public sessions at Hartamas Training Centre, Petaling Jaya: RM 338 per person. WhatsApp Reese for the next date.',
+          `Next public session: ${PUBLIC_COURSE.title}, ${PUBLIC_COURSE.dateEn}, ${PUBLIC_COURSE.timeEn}, Hartamas Training Centre, Petaling Jaya. ${PUBLIC_COURSE.priceEn}.`,
         ],
       },
     ],
@@ -319,10 +392,11 @@ const en: Record<ServiceKey, ServiceCopy> = {
       { q: 'Is the Mastering AI course HRD Corp claimable?', a: 'Yes. It is HRD Corp claimable, and it is LPPEH approved for 5 CPD hours for property professionals.' },
       { q: 'Do I need any paid AI subscriptions?', a: 'No. Every exercise uses free tools such as Gemini, NotebookLM, Canva AI and Gamma. Bring a laptop or phone.' },
       { q: 'Is the course taught in Chinese?', a: 'It is available in English or Mandarin.' },
-      { q: 'How much is a public seat on the Mastering AI course?', a: 'A seat at a public session costs RM 338 per person. In-house workshops for your team are quoted separately.' },
+      { q: 'How much is a public seat?', a: `The next public Hartamas Academy session is ${PUBLIC_COURSE.title} on ${PUBLIC_COURSE.dateEn}. ${PUBLIC_COURSE.priceEn}. In-house workshops for your team are quoted separately.` },
       { q: 'Will I get a certificate?', a: 'Yes. Every participant receives a certificate of completion and a personal AI action plan.' },
     ],
     related: [
+      { label: 'Register: Content to Closing, 12 January 2027', href: PUBLIC_COURSE.registerUrl },
       { label: 'Corporate AI training for your team', href: '/corporate-ai-training' },
       { label: 'AI training for real estate agents (LPPEH CPD)', href: '/ai-training-real-estate-agents' },
       { label: 'How to claim HRDCorp for AI training', href: '/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026' },
@@ -524,25 +598,72 @@ const zh: Record<ServiceKey, ServiceCopy> = {
 
   property: {
     path: '/ai-training-real-estate-agents',
-    title: '房地产经纪 AI 培训,LPPEH 5 CPD 学时 | Reese Tan',
-    description: '为马来西亚房地产经纪、物业经理和估价师设计的实操 AI 课程。LPPEH 认可 5 CPD 学时,HRD Corp 可报销,只用免费工具。',
+    title: '从内容到成交：AI 房地产营销 | 陈俐亲 Reese Tan',
+    description: 'Hartamas Academy 公开课,2027年1月12日。LPPEH 认可 5 CPD 学时,HRD Corp 可报销。标准价每人 RM399 / 可报销课程费每人 RM559。',
     eyebrow: '地产从业者专属',
-    h1: '马来西亚房地产经纪 AI 培训(LPPEH 5 CPD 学时)',
-    lead: '为房地产经纪、物业经理和估价师设计的 5 小时实操 AI 课程。课程获 LPPEH 认可 5 CPD 学时,并可向 HRD Corp 报销:您完成 CPD,公司报销费用。学完就有用于房源、客户和内容的 AI 工作流。',
-    badges: ['LPPEH 5 CPD 学时', 'HRD Corp 可报销', '5 小时', 'EN / 中文'],
+    h1: 'Content to Closing: AI-Powered Real Estate Marketing',
+    lead: '下一期公开课为 2027年1月12日（星期二）,上午 10:00 至下午 4:30,地点在八打灵再也 Hartamas 培训中心。主办单位为 Hartamas Academy,讲师为陈俐亲（Reese Tan）,数字营销策略顾问。课程获 LPPEH 认可 5 CPD 学时,并可向 HRD Corp 报销。标准价每人 RM399;HRD Corp 可报销课程费每人 RM559。',
+    badges: ['5 CPD 学时', 'LPPEH 认可', 'HRD Corp 可报销', '2027年1月12日', 'Hartamas Academy'],
     facts: [
-      { label: 'CPD', value: 'LPPEH 认可,5 CPD 学时' },
-      { label: '资助', value: '公司可向 HRD Corp 报销' },
-      { label: '时长', value: '5 小时实操' },
+      { label: '课程', value: `${PUBLIC_COURSE.title}（${PUBLIC_COURSE.titleZh}）` },
+      { label: '日期', value: PUBLIC_COURSE.dateZh },
+      { label: '时间', value: PUBLIC_COURSE.timeZh },
+      { label: '地点', value: PUBLIC_COURSE.venue },
+      { label: 'CPD', value: PUBLIC_COURSE.cpdZh },
+      { label: '资助', value: 'HRD Corp 可报销' },
+      { label: '主办', value: PUBLIC_COURSE.organiser },
+      { label: '讲师', value: PUBLIC_COURSE.trainerZh },
+      { label: '对象', value: PUBLIC_COURSE.audienceZh },
+      { label: '费用', value: PUBLIC_COURSE.priceZh },
       { label: '语言', value: '中文或英文' },
-      { label: '公开班', value: '每人 RM 338' },
-      { label: '地点', value: '八打灵再也 Menara Prima 的 Hartamas 培训中心,或到公司内训' },
-      { label: '工具', value: '全部免费:Gemini、NotebookLM、Canva AI、Gamma、CapCut' },
+      {
+        label: '报名',
+        value: [{ href: PUBLIC_COURSE.registerUrl, label: 'Hartamas Academy 报名页' }],
+      },
     ],
+    poster: {
+      src: PUBLIC_COURSE.posterSrc,
+      alt: 'Hartamas Academy 官方海报：Content to Closing: AI-Powered Real Estate Marketing,2027年1月12日',
+      caption: '官方海报：Content to Closing,2027年1月12日,Hartamas Academy。',
+    },
+    registerHref: PUBLIC_COURSE.registerUrl,
+    heroCta: { primary: '报名 2027年1月12日课程', secondary: 'WhatsApp 询问' },
+    closing: {
+      heading: '要参加 2027年1月12日这一期吗?',
+      text: '请通过 Hartamas Academy 报名 Content to Closing: AI-Powered Real Estate Marketing。2027年1月12日（星期二）,上午 10:00 – 下午 4:30。',
+      primary: '前往 Hartamas Academy 报名',
+      secondary: 'WhatsApp',
+    },
+    structuredData: { publicEvent: true },
     blocks: [
+      {
+        heading: '下一期公开课',
+        intro: 'Hartamas Academy 公开课。请在 Hartamas Academy 页面报名。',
+        items: [
+          `课程名称：${PUBLIC_COURSE.title}（${PUBLIC_COURSE.titleZh}）`,
+          `日期：${PUBLIC_COURSE.dateZh}`,
+          `时间：${PUBLIC_COURSE.timeZh}`,
+          `地点：${PUBLIC_COURSE.venue}`,
+          `认证：${PUBLIC_COURSE.cpdZh}。HRD Corp 可报销。`,
+          `主办：${PUBLIC_COURSE.organiser}`,
+          `讲师：${PUBLIC_COURSE.trainerZh}`,
+          `对象：${PUBLIC_COURSE.audienceZh}`,
+          `费用：${PUBLIC_COURSE.priceZh}`,
+        ],
+        tail: [
+          {
+            kind: 'p',
+            parts: [
+              { href: PUBLIC_COURSE.registerUrl, label: '报名 2027年1月12日课程' },
+              '。',
+            ],
+          },
+        ],
+      },
       {
         heading: '这门课适合谁?',
         items: [
+          '对象：EA / PEA / PM / V / REN / 公众。',
           '想拿更多房源、更快回复客户的房地产经纪。',
           '想让整个团队用同一套 AI 工作流的公司负责人。',
           '每天花大量时间写报告和邮件的物业经理和估价师。',
@@ -574,14 +695,18 @@ const zh: Record<ServiceKey, ServiceCopy> = {
       },
     ],
     faqs: [
-      { q: '这门 AI 课程有 LPPEH CPD 学时吗?', a: '有。课程获 LPPEH 认可,可记录 5 CPD 学时。' },
-      { q: '课程费用多少?', a: '公开班每人 RM 338。到公司内训另行报价。' },
+      { q: '这门 AI 课程有 LPPEH CPD 学时吗?', a: '有。2027年1月12日这一期获 LPPEH 认可 5 CPD 学时。' },
+      { q: '下一期公开课何时何地举行?', a: '2027年1月12日（星期二）,上午 10:00 – 下午 4:30,地点：Hartamas Training Centre, Level 13, Block A, Menara Prima, Jalan PJU 1/37, Dataran Prima, 47301 Petaling Jaya, Selangor D.E。' },
+      { q: '课程费用多少?', a: '标准价每人 RM399 / HRD Corp 可报销课程费每人 RM559。到公司内训另行报价。' },
+      { q: '谁可以参加?', a: '对象：EA / PEA / PM / V / REN / 公众。' },
+      { q: '如何报名?', a: '请在 Hartamas Academy 的 Content to Closing: AI-Powered Real Estate Marketing 页面报名。', link: { label: 'Hartamas Academy 页面', href: PUBLIC_COURSE.registerUrl } },
       { q: '公司可以向 HRD Corp 报销吗?', a: '可以。课程可向 HRD Corp 报销,已注册 HRD Corp 的公司可报销费用,您同时拿到 CPD 学时。' },
       { q: '不擅长科技也能学吗?', a: '可以。课程专为没有技术背景的人设计。带笔记本电脑或手机即可,所有工具都免费。' },
       { q: '可以到我们公司内训吗?', a: '可以。内训最少 10 人,可安排半天或全天,中文或英文授课。' },
       { q: '会学哪些 AI 工具?', a: '免费工具如 Gemini、NotebookLM、Canva AI、Gamma、CapCut 和 ChatGPT,应用在房源、客户和内容上。' },
     ],
     related: [
+      { label: '前往 Hartamas Academy 报名', href: PUBLIC_COURSE.registerUrl },
       { label: 'AI 房地产从业者指南(2026)', href: '/insights/ai-for-real-estate-professionals-malaysia-2026' },
       { label: '马来西亚房地产经纪必备 7 个免费 AI 工具', href: '/insights/7-free-ai-tools-malaysian-real-estate-agents-2026' },
       { label: '用 AI 写出 PropertyGuru 和 iProperty 排名靠前的房源描述', href: '/insights/ai-property-descriptions-propertyguru-iproperty-2026' },
@@ -595,18 +720,33 @@ const zh: Record<ServiceKey, ServiceCopy> = {
   course: {
     path: '/training',
     title: 'Mastering AI 课程,5 小时 HRDC 可报销 | Reese Tan',
+    structuredData: { publicEvent: true },
     description: '掌握 AI:聪明的提示、锋利的写作、扎实的研究。5 小时实操 AI 课程,6 个模块、5 项成果。HRD Corp 可报销,LPPEH 5 CPD 学时。',
     eyebrow: '旗舰课程',
     h1: '掌握 AI:聪明的提示、锋利的写作、扎实的研究',
     lead: 'Mastering AI 是为职场人士设计的 5 小时实操 AI 课程。一次课用免费工具搭建真实的 AI 工作流,带走 5 项完成的成果。课程可向 HRD Corp 报销,并获 LPPEH 认可 5 CPD 学时。',
     badges: ['5 小时', 'HRD Corp 可报销', 'LPPEH 5 CPD 学时', 'EN / 中文', '笔记本或手机'],
+    poster: {
+      src: PUBLIC_COURSE.posterSrc,
+      alt: 'Hartamas Academy 官方海报：Content to Closing: AI-Powered Real Estate Marketing,2027年1月12日',
+      caption: '下一期公开课官方海报：Content to Closing,2027年1月12日。',
+    },
+    registerHref: PUBLIC_COURSE.registerUrl,
+    heroCta: { primary: '报名 2027年1月12日课程', secondary: 'WhatsApp 询问' },
+    closing: {
+      heading: '参加下一期公开课',
+      text: 'Content to Closing: AI-Powered Real Estate Marketing。2027年1月12日（星期二）,上午 10:00 – 下午 4:30,地点在八打灵再也 Hartamas 培训中心。',
+      primary: '前往 Hartamas Academy 报名',
+      secondary: 'WhatsApp',
+    },
     facts: [
       { label: '时长', value: '5 小时(半天),或全天' },
       { label: '模块', value: '6 个实操模块' },
       { label: '成果', value: '5 项,课堂内完成' },
       { label: '语言', value: '中文或英文' },
       { label: '地点', value: '八打灵再也 Menara Prima 的 Hartamas 培训中心,或企业内训' },
-      { label: '公开班', value: '每人 RM 338' },
+      { label: '公开班', value: PUBLIC_COURSE.priceZh },
+      { label: '下一期公开课', value: `${PUBLIC_COURSE.dateZh},${PUBLIC_COURSE.timeZh}` },
       { label: '证书', value: '每位学员获得完成证书' },
     ],
     blocks: [
@@ -642,7 +782,7 @@ const zh: Record<ServiceKey, ServiceCopy> = {
         items: [
           '企业内训:最少 10 人,HRD Corp 可报销。',
           '房地产公司:同一课程,附 5 LPPEH CPD 学时。',
-          '公开课在八打灵再也 Hartamas 培训中心举行,每人 RM 338。WhatsApp Reese 询问下一期日期。',
+          `下一期公开课：${PUBLIC_COURSE.title}（${PUBLIC_COURSE.titleZh}）,${PUBLIC_COURSE.dateZh},${PUBLIC_COURSE.timeZh},八打灵再也 Hartamas 培训中心。${PUBLIC_COURSE.priceZh}。`,
         ],
       },
     ],
@@ -651,10 +791,11 @@ const zh: Record<ServiceKey, ServiceCopy> = {
       { q: 'Mastering AI 课程可以 HRD Corp 报销吗?', a: '可以。课程可向 HRD Corp 报销,并为地产从业者提供 LPPEH 认可的 5 CPD 学时。' },
       { q: '需要付费 AI 订阅吗?', a: '不需要。所有练习都用免费工具,如 Gemini、NotebookLM、Canva AI 和 Gamma。带笔记本电脑或手机即可。' },
       { q: '课程用中文教吗?', a: '可选中文或英文授课。' },
-      { q: 'Mastering AI 公开班多少钱?', a: '公开班每人 RM 338。企业内训另行报价。' },
+      { q: '公开班多少钱?', a: `下一期 Hartamas Academy 公开课为 ${PUBLIC_COURSE.title},${PUBLIC_COURSE.dateZh}。${PUBLIC_COURSE.priceZh}。企业内训另行报价。` },
       { q: '有证书吗?', a: '有。每位学员获得完成证书和个人 AI 行动计划。' },
     ],
     related: [
+      { label: '报名：Content to Closing,2027年1月12日', href: PUBLIC_COURSE.registerUrl },
       { label: '为团队安排企业 AI 培训', href: '/corporate-ai-training' },
       { label: '房地产经纪 AI 培训(LPPEH CPD)', href: '/ai-training-real-estate-agents' },
       { label: '如何为 AI 培训申请 HRDCorp 报销', href: '/insights/how-to-claim-hrdcorp-ai-training-malaysia-2026' },
@@ -764,7 +905,6 @@ const zh: Record<ServiceKey, ServiceCopy> = {
 };
 
 // [CHECK] Not used on the pages because the site gives conflicting or no figures:
-//   - Next public session date and venue.
 //   - Google review count and a link to the Google Business Profile.
 
 function isExtraService(key: ServiceKey): key is ExtraServiceKey {
