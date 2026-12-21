@@ -19,6 +19,7 @@
 - [Mastering AI: Smart Prompts, Sharp Writing, Solid Research](/training) — 5-hour hands-on workshop. 6 modules covering Gemini, NotebookLM, Canva AI, AI Agents, and Gamma. 5 deliverables: prompt templates, personal AI assistant, Canva template, Gamma deck, 5-task action plan.
 
 ## Key Insights
+- [AI as a Learning Support Tool for College & TVET Trainees in Malaysia](/insights/ai-learning-support-tool-college-trainees-malaysia) — 中文: /zh/insights/ai-learning-support-tool-college-trainees-malaysia
 - [Camera-shy? Director Skills and AI for property agent short videos](/insights/ai-video-for-camera-shy-property-agents-malaysia)
 - [HRDC Claimable AI Course: 7 Checks Before You Book](/insights/hrdc-claimable-ai-course-checklist)
 - [AI training for SMEs in Malaysia: the practical guide](/insights/ai-training-malaysia-smes-guide)
