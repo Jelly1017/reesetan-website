@@ -1,6 +1,8 @@
 ---
 // src/components/sections/Training.astro
 // The Mastering AI flagship programme — 6 modules (bento) + 5 deliverables + USP strip + video.
+import { PUBLIC_COURSE } from '../../lib/public-course';
+
 export interface Props { locale: 'en' | 'zh'; }
 const { locale } = Astro.props;
 const isZh = locale === 'zh';
@@ -75,6 +77,20 @@ const usps = isZh ? [
       <span style="color: var(--muted-foreground);"> · </span>
       <a href={isZh ? '/zh/ai-training-real-estate-agents' : '/ai-training-real-estate-agents'} style="color: var(--primary); font-weight: 600;">{isZh ? '房地产经纪版(LPPEH CPD)→' : 'For property agents (LPPEH CPD) →'}</a>
     </p>
+
+    <div class="card" style="max-width: 860px; margin: 0 auto 48px; padding: 24px;">
+      <p class="badge badge--outlined" style="margin-bottom: 12px;">{isZh ? '下一期公开课' : 'Next public session'}</p>
+      <h3 style="margin: 0 0 8px;">{PUBLIC_COURSE.title}</h3>
+      <p style="margin: 0 0 16px; color: var(--muted-foreground);">
+        {isZh
+          ? `${PUBLIC_COURSE.titleZh}。${PUBLIC_COURSE.dateZh},${PUBLIC_COURSE.timeZh}。${PUBLIC_COURSE.venue}。${PUBLIC_COURSE.cpdZh},HRD Corp 可报销。对象:${PUBLIC_COURSE.audienceZh}。${PUBLIC_COURSE.priceZh}。`
+          : `${PUBLIC_COURSE.dateEn}, ${PUBLIC_COURSE.timeEn}. ${PUBLIC_COURSE.venue}. ${PUBLIC_COURSE.cpdEn}. HRD Corp Claimable. Target audience: ${PUBLIC_COURSE.audience}. ${PUBLIC_COURSE.priceEn}.`}
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a href={PUBLIC_COURSE.registerUrl} class="btn btn--primary" target="_blank" rel="noopener">{isZh ? '报名' : 'Register'}</a>
+        <a href={isZh ? '/zh/ai-training-real-estate-agents' : '/ai-training-real-estate-agents'} class="btn btn--secondary">{isZh ? '查看课程详情' : 'Course details'}</a>
+      </div>
+    </div>
 
     <!-- Format strip -->
     <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 64px;">

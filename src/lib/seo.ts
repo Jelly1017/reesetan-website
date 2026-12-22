@@ -4,6 +4,7 @@
 
 import type { Locale } from './i18n';
 import { toKlIso } from './publish';
+import { PUBLIC_COURSE } from './public-course';
 
 const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://www.reesetan.com';
 const SITE_NAME = 'Reese Tan';
@@ -137,7 +138,7 @@ export function personSchema() {
         url: SITE_URL,
         telephone: '+60163356790',
         image: getOgImage(),
-        priceRange: 'From RM338', // RM338 public seat; in-house workshops are quoted per group
+        priceRange: 'From RM399', // RM399 standard public seat; HRD Corp claimable fee RM559; in-house quoted per group
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Level 13, Block A, Menara Prima, Jalan PJU 1/37, Dataran Prima',
@@ -207,11 +208,114 @@ export function courseSchema() {
       },
       offers: {
         '@type': 'Offer',
-        price: '338',
+        price: '399',
         priceCurrency: 'MYR',
         availability: 'https://schema.org/InStock',
       },
     },
+  };
+}
+
+/** Event + Course JSON-LD for the 12 January 2027 Hartamas public session. */
+export function publicCourseEventSchema(opts: { url: string; inLanguage?: string[] }) {
+  const venue = {
+    '@type': 'Place',
+    name: 'Hartamas Training Centre',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Level 13, Block A, Menara Prima, Jalan PJU 1/37, Dataran Prima',
+      addressLocality: 'Petaling Jaya',
+      addressRegion: 'Selangor',
+      postalCode: '47301',
+      addressCountry: 'MY',
+    },
+  };
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Event',
+        '@id': `${opts.url}#event`,
+        name: PUBLIC_COURSE.title,
+        description:
+          'Public real estate AI marketing course. 5 CPD Hours approved by LPPEH. HRD Corp claimable. Target audience: EA / PEA / PM / V / REN / Public.',
+        url: PUBLIC_COURSE.registerUrl,
+        image: `${getSiteUrl()}${PUBLIC_COURSE.posterSrc}`,
+        startDate: PUBLIC_COURSE.startDate,
+        endDate: PUBLIC_COURSE.endDate,
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        eventStatus: 'https://schema.org/EventScheduled',
+        location: venue,
+        organizer: {
+          '@type': 'Organization',
+          name: PUBLIC_COURSE.organiser,
+          url: 'https://hartamasacademy.com/',
+        },
+        performer: {
+          '@type': 'Person',
+          name: 'Reese Tan',
+          jobTitle: 'Digital Marketing Strategist',
+        },
+        offers: [
+          {
+            '@type': 'Offer',
+            name: 'Standard',
+            price: '399',
+            priceCurrency: 'MYR',
+            availability: 'https://schema.org/InStock',
+            url: PUBLIC_COURSE.registerUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'HRD Corp Claimable Course Fee',
+            price: '559',
+            priceCurrency: 'MYR',
+            availability: 'https://schema.org/InStock',
+            url: PUBLIC_COURSE.registerUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'Course',
+        '@id': `${opts.url}#public-course`,
+        name: PUBLIC_COURSE.title,
+        description:
+          'AI-powered real estate marketing course for EA, PEA, PM, V, REN and the public. 5 CPD Hours approved by LPPEH. HRD Corp claimable.',
+        url: opts.url,
+        image: `${getSiteUrl()}${PUBLIC_COURSE.posterSrc}`,
+        provider: {
+          '@type': 'Organization',
+          name: PUBLIC_COURSE.organiser,
+        },
+        educationalCredentialAwarded: 'LPPEH 5 CPD Hours',
+        inLanguage: opts.inLanguage ?? ['en', 'zh'],
+        hasCourseInstance: {
+          '@type': 'CourseInstance',
+          courseMode: 'onsite',
+          startDate: PUBLIC_COURSE.startDate,
+          endDate: PUBLIC_COURSE.endDate,
+          location: venue,
+          instructor: { '@type': 'Person', name: 'Reese Tan' },
+          offers: [
+            {
+              '@type': 'Offer',
+              name: 'Standard',
+              price: '399',
+              priceCurrency: 'MYR',
+              url: PUBLIC_COURSE.registerUrl,
+            },
+            {
+              '@type': 'Offer',
+              name: 'HRD Corp Claimable Course Fee',
+              price: '559',
+              priceCurrency: 'MYR',
+              url: PUBLIC_COURSE.registerUrl,
+            },
+          ],
+        },
+      },
+    ],
   };
 }
 

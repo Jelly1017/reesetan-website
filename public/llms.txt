@@ -11,12 +11,13 @@
 - [Corporate AI Training](/corporate-ai-training) — In-house AI workshops for SME and corporate teams of 10+. HRD Corp Claimable. EN / 中文.
 - [HRD Corp Claimable AI Training Malaysia](/hrdc-claimable-ai-training-malaysia) — HRD Corp claimable corporate AI training in English or Mandarin, in-house from 10 pax. EN / 中文: /zh/hrdc-claimable-ai-training-malaysia
 - [AI Video Editing Workshop Malaysia](/ai-video-editing-workshop-malaysia) — 1-day hands-on AI video editing workshop and done-for-you AI video package. EN / 中文: /zh/ai-video-editing-workshop-malaysia
-- [AI Training for Real Estate Agents](/ai-training-real-estate-agents) — 5-hour AI course for property agents, managers and valuers. LPPEH 5 CPD Hours, HRD Corp Claimable.
+- [AI Training for Real Estate Agents](/ai-training-real-estate-agents) — Content to Closing: AI-Powered Real Estate Marketing. Next public session: Tuesday, 12 January 2027, 10:00am – 4:30pm, Hartamas Training Centre, Level 13, Block A, Menara Prima, Jalan PJU 1/37, Dataran Prima, 47301 Petaling Jaya, Selangor D.E. Organiser: Hartamas Academy. Trainer: Ms. Reese Tan (Digital Marketing Strategist). 5 CPD Hours approved by LPPEH. HRD Corp Claimable. Target audience: EA / PEA / PM / V / REN / Public. Price: RM399 per pax (Standard) / RM559 per pax (HRD Corp Claimable Course Fee). Register: https://hartamasacademy.com/event/content-to-closing-ai-powered-real-estate-marketing/
 - [Hourly Consultation](/consultation) — Focused deep-dive on AI workflow, productivity, or marketing strategy.
 - [Digital Marketing Strategy Review](/#services) — Audit + actionable roadmap for current campaigns.
 
 ## Training Programme
 - [Mastering AI: Smart Prompts, Sharp Writing, Solid Research](/training) — 5-hour hands-on workshop. 6 modules covering Gemini, NotebookLM, Canva AI, AI Agents, and Gamma. 5 deliverables: prompt templates, personal AI assistant, Canva template, Gamma deck, 5-task action plan.
+- Next public Hartamas Academy session: Content to Closing: AI-Powered Real Estate Marketing — Tuesday, 12 January 2027, 10:00am – 4:30pm, Hartamas Training Centre, Petaling Jaya. RM399 / RM559 HRD Corp Claimable. Register: https://hartamasacademy.com/event/content-to-closing-ai-powered-real-estate-marketing/
 
 ## Key Insights
 - [Will AI Replace My Job in Malaysia? The AI Skills Working Adults and Students Actually Need](/insights/will-ai-replace-my-job-malaysia-ai-skills) — 中文: /zh/insights/will-ai-replace-my-job-malaysia-ai-skills

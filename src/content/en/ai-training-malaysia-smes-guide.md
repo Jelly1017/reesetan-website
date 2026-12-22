@@ -25,7 +25,7 @@ Both are called "AI training". Only one may suit your team.
 **Quick snapshot**
 
 - **Free:** Rakyat Digital, the government platform, is fully government-funded from 16 September 2026.
-- **Short public workshop:** priced per seat, e.g. RM 338 for a 5-hour class.
+- **Short public workshop:** priced per seat. The next Hartamas Academy public session, Content to Closing: AI-Powered Real Estate Marketing on 12 January 2027, is RM399 per pax (Standard) / RM559 per pax (HRD Corp Claimable Course Fee).
 - **Two-day course:** about RM 2,500 to RM 3,500 per person (est., from prices two Malaysian providers published in November 2026).
 - **In-house:** quoted per group, at your office, on your own tasks.
 - **HRDC claimable:** yes, when both the provider and the course are registered with HRD Corp.
@@ -53,7 +53,7 @@ Reese Tan sees this from the inside. Reese is a full-time marketer with 15+ year
 ### 2. Short public workshops
 
 - **Best for:** one to five people, or a manager testing before booking a whole team.
-- **Cost:** priced per seat. Reese's 5-hour Mastering AI class is RM 338.
+- **Cost:** priced per seat. The next public Hartamas Academy session is RM399 per pax (Standard) / RM559 per pax (HRD Corp Claimable Course Fee).
 - **Good:** hands-on, and you leave with things you built.
 - **Watch out:** the examples are mixed, because the room is full of different industries.
 
@@ -105,7 +105,7 @@ Just you or a few people? Book a seat on a Mastering AI public class. [See the p
 ## FAQ
 
 **How much does AI training cost in Malaysia?**
-Free government courses cost nothing. Public workshop seats are priced per person, such as RM 338 for a 5-hour class. Two-day courses cost about RM 2,500 to RM 3,500 per person. In-house training is quoted per group.
+Free government courses cost nothing. Public workshop seats are priced per person. The next Hartamas Academy public session is RM399 per pax (Standard) / RM559 per pax (HRD Corp Claimable Course Fee). Two-day courses cost about RM 2,500 to RM 3,500 per person. In-house training is quoted per group.
 
 **Is AI training in Malaysia HRDC claimable?**
 Yes, when both the training provider and the course are registered with HRD Corp. Ask for the programme number before you book.
